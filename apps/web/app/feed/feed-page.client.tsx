@@ -77,9 +77,9 @@ function FeedItemCard({
             </span>
           ) : null}
           {item.featured ? (
-            <span className="inline-flex items-center gap-1 text-xs opacity-80" title="Pinned">
+            <span className="inline-flex items-center gap-1 text-xs opacity-80" title="Featured">
               <Pin className="h-3 w-3" aria-hidden="true" />
-              Pinned
+              Featured
             </span>
           ) : null}
         </div>

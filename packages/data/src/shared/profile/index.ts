@@ -186,9 +186,9 @@ export const FEED_SOURCES: FeedSource[] = [
 
 export const HOME = {
   title: PERSONAL.short_name,
-  header: "Technologist, Software Engineer & Entrepreneur",
+  header: "Hands-on Engineering Leader & Builder",
   public_email: "hello@benoror.com",
-  about_me: "I've spent 15+ years building software products and the teams behind them, from bootstrapped startups to growth-stage platforms. As VP of Engineering at Apptegy I helped scale a distributed org of 140+ engineers across the US and Mexico through Series C and led the org-wide rollout of AI-assisted engineering. Earlier, I served as CTO at HealthTree and Ecaresoft (Nimbo) and founded BaseQL, a developer tool acquired in 2024. Today I lead engineering teams while staying hands-on with code and architecture around agentic workflows, Ruby on Rails, TypeScript, and Python on AWS and Kubernetes.",
+  about_me: "I've spent 15+ years building software products and the teams behind them, from bootstrapped startups to growth-stage platforms. At Trivelta I moved data workloads from AWS Athena to ClickHouse (OLAP): 60x faster, 10x cheaper, saving roughly $50k/month. Before that I spent six years at Apptegy, the last 4.5 as VP of Engineering, helping scale a distributed org of 140+ engineers across the US and Mexico through Series C and leading the org-wide rollout of AI-assisted engineering. Earlier, I served as CTO at HealthTree and Ecaresoft (Nimbo) and founded BaseQL, a developer tool acquired in 2024. Today I lead engineering teams while staying hands-on with code and architecture around agentic engineering, domain-driven design, Ruby on Rails, TypeScript, Python, ClickHouse, and AWS and Kubernetes.",
 };
 
 export const SKILLS = [
@@ -198,6 +198,7 @@ export const SKILLS = [
   { name: 'Agentic Workflows', slug: 'multi-agent-orchestration' },
   { name: 'Full-stack Development', slug: 'backend' },
   { name: 'Systems Design', slug: 'technical-leadership' },
+  { name: 'Domain-Driven Design', slug: 'technical-leadership' },
   { name: 'Backend Architecture', slug: 'backend' },
   { name: 'Frontend UI/UX', slug: 'frontend' },
   { name: 'Product & UX', slug: 'product' },

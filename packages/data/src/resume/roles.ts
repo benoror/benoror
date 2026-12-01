@@ -9,11 +9,13 @@ export const TRIVELTA: IRole[] = [
     description: 'Promoted to lead three engineering teams: PAM (player account management), TCM (Trivelta Client Management), and Data Engineering. Retain fractional responsibility as PAM Tech Lead and developer for selected platform initiatives.',
     achievements: [
       {
+        description: 'Moved data workloads from AWS Athena to [ClickHouse](#backend-other) (OLAP): 60x faster, 10x cheaper, saving roughly $50k/month.'
+      }, {
         description: 'Lead a 10-person engineering group, with five direct reports (two Tech Leads and three Engineers) and five additional Engineers managed through the team leads.'
       }, {
         description: 'Own cross-team priorities, roadmap execution, delivery, and technical alignment across PAM, TCM, and Data Engineering.'
       }, {
-        description: 'Remain hands-on as fractional PAM Tech Lead and developer for high-leverage work involving [ClickHouse](#backend-other), an RBAC-scoped MCP connector, and migration to [Amazon EKS](#kubernetes).'
+        description: 'Remain hands-on as fractional PAM Tech Lead and developer for high-leverage work involving an RBAC-scoped MCP connector and migration to [Amazon EKS](#kubernetes).'
       }, {
         hidden: true,
         description: 'Designing and building a read-only MCP connector for [Trivelta PAM](https://trivelta.com/pam): a curated, permission-bound tool surface over PAM analytics so authorized admins can analyze operator data through standard AI clients without privilege gain beyond existing RBAC, product gates, and audit posture.'
@@ -28,6 +30,7 @@ export const TRIVELTA: IRole[] = [
       { name: 'Delivery Management', slug: 'technical-leadership' },
       { name: 'Architecture', slug: 'technical-leadership' },
       { name: 'ClickHouse', slug: 'backend-other' },
+      { name: 'AWS Athena', slug: 'databases' },
       { name: 'MCP', slug: 'multi-agent-orchestration' },
       { name: 'Amazon EKS', slug: 'kubernetes' },
       { name: 'AI Product Development', slug: 'ai-product-features' },
@@ -75,7 +78,7 @@ export const APPTEGY: IRole[] = [
     location: 'Monterrey, MX 🇲🇽',
     startDate: 'Apr 2021',
     endDate: 'Nov 2025',
-    description: 'Led engineering through high-growth scale, combining organization design, talent development, delivery systems, technical strategy, and cross-functional execution.',
+    description: 'Six years at Apptegy, the last 4.5 as VP of Engineering. Led engineering through high-growth scale, combining organization design, talent development, delivery systems, technical strategy, and cross-functional execution.',
     achievements: [
       {
         description: 'Helped hire, organize, and lead 140+ engineers across the U.S. and Mexico, developing managers and engineers through coaching, feedback, performance management, and clear accountability.'

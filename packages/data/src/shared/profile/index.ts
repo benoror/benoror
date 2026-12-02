@@ -188,13 +188,11 @@ export const HOME = {
   title: PERSONAL.short_name,
   header: "Hands-on Engineering Leader & Builder",
   public_email: "hello@benoror.com",
-  about_me: `I've spent 15+ years building software products and the teams behind them, from bootstrapped startups to growth-stage platforms. Right now at Trivelta, I lead the backoffice teams, highlighting MCP/AI engineering and moving our data workloads from AWS Athena to ClickHouse (OLAP): 60x faster, 10x cheaper, saving roughly $50k/month.
+  about_me: `I'm Ben Orozco, a hands-on engineering leader and builder based in Monterrey.
 
-At Apptegy, I spent nearly six years, almost five as VP of Engineering, scaling a distributed org of 140+ engineers across the US and Mexico through Series C, and led the org-wide rollout of AI-assisted engineering. Earlier, I was CTO at HealthTree and Ecaresoft (Nimbo), and founded BaseQL, a developer tool acquired in 2024.
+These days a lot of my building time goes into agentic engineering: pushing the domain language into the codebases (DDD) and building verification loops so AI agents ship reliable software alongside engineers. I care about teams that own problems instead of following steps, simplicity that scales, and shipping things people actually use.
 
-Today I lead engineering teams while staying hands-on with code and architecture, especially around agentic workflows: pushing the domain language into the codebases (DDD) and building verification loops so AI agents ship reliable software alongside engineers.
-
-What I care about: teams that own problems instead of following steps, simplicity that scales, and shipping things people actually use.`,
+I led engineering at Apptegy, was CTO at HealthTree and Ecaresoft (Nimbo), and founded BaseQL, a developer tool that was acquired. On the side I ship Inbundly and host Pursuit of Polymathy.`,
 };
 
 export const SKILLS = [

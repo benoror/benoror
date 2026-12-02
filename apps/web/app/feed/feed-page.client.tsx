@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Pin, Rss, Video } from "lucide-react"
+import { Check, ChevronDown, Pin, Rss, Video } from "lucide-react"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import OutrunGrid from "@/components/outrun-hero-background"
@@ -11,9 +11,17 @@ import { PlatformIcon } from "@/components/ui/platform-icon"
 import { LINKS } from "@workspace/data/shared/profile"
 import { useAppTheme } from "@/hooks/use-app-theme"
 import type { AggregatedFeed, AggregatedFeedItem } from "@/lib/feed"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@workspace/ui/components/dropdown-menu"
 import { detectFeedPlatform, getFeedPlatformLabel, type FeedPlatform } from "@/lib/feed/platform"
 import type { FeedSourceOption } from "@/lib/feed/filter"
-import { getFilterChipClass, getFilterTextClasses } from "@/lib/theme/filter-chip"
+import { getFilterTextClasses, getFilterTriggerClass } from "@/lib/theme/filter-chip"
 import { getClasses } from "./feed-page.theme"
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
@@ -158,40 +166,53 @@ function FeedSourceFilterControls({ filter }: { filter: FeedSourceFilter }) {
 
   if (filter.options.length < 2) return null
 
+  const activeOption = filter.options.find((option) => option.platform === filter.active)
+  const triggerLabel = activeOption ? `Source: ${activeOption.label}` : "Source: All"
+
+  const itemClass = `flex items-center gap-2 ${text.item}`
+
   return (
-    <nav aria-label="Filter feed by source" className="space-y-2">
-      <p className={`text-sm font-medium ${text.label}`}>Source</p>
-      <ul className="flex flex-wrap gap-2">
-        <li>
-          <Link
-            href={getFeedHref(1, null)}
-            scroll={false}
-            aria-current={filter.active === null ? "true" : undefined}
-            className={getFilterChipClass(themeKind, filter.active === null)}
-          >
-            All
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          aria-label={`Filter feed by source, currently ${activeOption ? activeOption.label : "All"}`}
+          className={getFilterTriggerClass(themeKind, filter.active !== null)}
+        >
+          {triggerLabel}
+          <ChevronDown className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className={`z-80 max-h-80 w-64 overflow-y-auto ${text.menu}`}>
+        <DropdownMenuLabel>Source</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild className={itemClass}>
+          <Link href={getFeedHref(1, null)} scroll={false} aria-current={filter.active === null ? "true" : undefined}>
+            <span className="flex h-4 w-4 items-center justify-center" aria-hidden="true">
+              {filter.active === null ? <Check className="h-3.5 w-3.5" /> : null}
+            </span>
+            <span className="flex-1">All</span>
             <span className="text-xs opacity-70">{filter.totalItems}</span>
           </Link>
-        </li>
-        {filter.options.map((option) => {
-          const isActive = filter.active === option.platform
-          return (
-            <li key={option.platform}>
-              <Link
-                href={getFeedHref(1, option.platform)}
-                scroll={false}
-                aria-current={isActive ? "true" : undefined}
-                className={getFilterChipClass(themeKind, isActive)}
-              >
-                <PlatformIcon platform={option.platform} size={16} />
-                {option.label}
-                <span className="text-xs opacity-70">{option.count}</span>
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
-    </nav>
+        </DropdownMenuItem>
+        {filter.options.map((option) => (
+          <DropdownMenuItem key={option.platform} asChild className={itemClass}>
+            <Link
+              href={getFeedHref(1, option.platform)}
+              scroll={false}
+              aria-current={filter.active === option.platform ? "true" : undefined}
+            >
+              <span className="flex h-4 w-4 items-center justify-center" aria-hidden="true">
+                {filter.active === option.platform ? <Check className="h-3.5 w-3.5" /> : null}
+              </span>
+              <PlatformIcon platform={option.platform} size={16} />
+              <span className="flex-1 truncate">{option.label}</span>
+              <span className="text-xs opacity-70">{option.count}</span>
+            </Link>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }
 
@@ -275,8 +296,10 @@ export function FeedPageClient({
             </div>
 
             <div className="space-y-4">
-              <h2 className={`text-2xl font-semibold tracking-tight ${classes.heading}`}>Latest Items</h2>
-              <FeedSourceFilterControls filter={sourceFilter} />
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className={`text-2xl font-semibold tracking-tight ${classes.heading}`}>Latest Items</h2>
+                <FeedSourceFilterControls filter={sourceFilter} />
+              </div>
               {feed.items.length === 0 ? (
                 <p className={classes.body}>
                   {sourceFilter.active ? "Nothing from this source yet." : "No feed items available right now."}

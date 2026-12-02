@@ -1,9 +1,17 @@
 "use client"
 
-import { Search, X } from "lucide-react"
+import { ChevronDown, Search, X } from "lucide-react"
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@workspace/ui/components/dropdown-menu"
 import { Input } from "@workspace/ui/components/input"
 import { useAppTheme } from "@/hooks/use-app-theme"
-import { getFilterChipClass, getFilterTextClasses } from "@/lib/theme/filter-chip"
+import { getFilterTextClasses, getFilterTriggerClass } from "@/lib/theme/filter-chip"
 import {
   hasActiveFilters,
   toggleValue,
@@ -29,6 +37,75 @@ interface PortfolioFiltersProps {
   onClear: () => void
 }
 
+function FacetDropdown({
+  label,
+  selected,
+  options,
+  onToggle,
+  triggerClass,
+  menuClass,
+  itemClass,
+}: {
+  label: string
+  selected: string[]
+  options: PortfolioFacetOption[]
+  onToggle: (value: string) => void
+  triggerClass: string
+  menuClass: string
+  itemClass: string
+}) {
+  const triggerLabel = selected.length > 0 ? `${label} (${selected.length})` : label
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          aria-label={
+            selected.length > 0
+              ? `${label}, ${selected.length} selected`
+              : `Filter by ${label.toLowerCase()}`
+          }
+          className={triggerClass}
+        >
+          {triggerLabel}
+          <ChevronDown className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className={`z-80 max-h-72 w-64 overflow-y-auto ${menuClass}`}>
+        <DropdownMenuLabel>{label}</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        {options.map((option) => (
+          <DropdownMenuCheckboxItem
+            key={option.value}
+            checked={selected.includes(option.value)}
+            // Keep the menu open so several values can be checked in one pass.
+            onSelect={(event) => event.preventDefault()}
+            onCheckedChange={() => onToggle(option.value)}
+            className={itemClass}
+          >
+            <span className="flex-1 truncate">{option.value}</span>
+            <span className="text-xs opacity-70">{option.count}</span>
+          </DropdownMenuCheckboxItem>
+        ))}
+        {selected
+          .filter((value) => !options.some((option) => option.value === value))
+          .map((value) => (
+            <DropdownMenuCheckboxItem
+              key={value}
+              checked
+              onSelect={(event) => event.preventDefault()}
+              onCheckedChange={() => onToggle(value)}
+              className={itemClass}
+            >
+              <span className="flex-1 truncate">{value}</span>
+            </DropdownMenuCheckboxItem>
+          ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
 export default function PortfolioFilterBar({ filters, options, total, shown, onChange, onClear }: PortfolioFiltersProps) {
   const { themeKind } = useAppTheme()
   const text = getFilterTextClasses(themeKind)
@@ -40,9 +117,9 @@ export default function PortfolioFilterBar({ filters, options, total, shown, onC
   )
 
   return (
-    <section aria-label="Filter portfolio" className="mb-8 space-y-4 px-2 md:px-8">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="relative w-full sm:max-w-sm">
+    <section aria-label="Filter portfolio" className="mb-8 px-2 md:px-8">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+        <div className="relative w-full lg:max-w-sm lg:flex-none">
           <Search
             aria-hidden="true"
             className={`pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 ${text.count}`}
@@ -60,77 +137,35 @@ export default function PortfolioFilterBar({ filters, options, total, shown, onC
             className={`pl-9 ${text.input}`}
           />
         </div>
-        <p role="status" aria-live="polite" className={`text-sm ${text.count}`}>
-          {shown === total ? `${total} items` : `${shown} of ${total} items`}
-        </p>
-        {active ? (
-          <button
-            type="button"
-            onClick={onClear}
-            className={`inline-flex items-center gap-1 text-sm underline underline-offset-4 cursor-pointer ${text.label}`}
-          >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
-            Clear filters
-          </button>
-        ) : null}
+
+        <div className="flex flex-wrap items-center gap-2 lg:ml-auto lg:justify-end">
+          {facets.map((key) => (
+            <FacetDropdown
+              key={key}
+              label={FACET_LABELS[key]}
+              selected={filters[key]}
+              options={options[key]}
+              onToggle={(value) => onChange({ ...filters, [key]: toggleValue(filters[key], value) })}
+              triggerClass={getFilterTriggerClass(themeKind, filters[key].length > 0)}
+              menuClass={text.menu}
+              itemClass={text.item}
+            />
+          ))}
+          <p role="status" aria-live="polite" className={`text-sm ${text.count}`}>
+            {shown === total ? `${total} items` : `${shown} of ${total} items`}
+          </p>
+          {active ? (
+            <button
+              type="button"
+              onClick={onClear}
+              className={`inline-flex items-center gap-1 text-sm underline underline-offset-4 cursor-pointer ${text.label}`}
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+              Clear
+            </button>
+          ) : null}
+        </div>
       </div>
-
-      {facets.map((key) => {
-        const selected = filters[key]
-        const group = (
-          <div className="flex flex-wrap gap-2">
-            {options[key].map((option) => {
-              const isOn = selected.includes(option.value)
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  aria-pressed={isOn}
-                  onClick={() => onChange({ ...filters, [key]: toggleValue(selected, option.value) })}
-                  className={getFilterChipClass(themeKind, isOn)}
-                >
-                  {option.value}
-                  <span className="text-xs opacity-70">{option.count}</span>
-                </button>
-              )
-            })}
-            {/* Keep selections from the URL visible even when they are not in this tab's options. */}
-            {selected
-              .filter((value) => !options[key].some((option) => option.value === value))
-              .map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed
-                  onClick={() => onChange({ ...filters, [key]: toggleValue(selected, value) })}
-                  className={getFilterChipClass(themeKind, true)}
-                >
-                  {value}
-                </button>
-              ))}
-          </div>
-        )
-
-        // Tech has the most chips, so keep it collapsed on small screens' first view.
-        if (key === "tag") {
-          return (
-            <details key={key} open={selected.length > 0} className="group">
-              <summary className={`cursor-pointer text-sm font-medium ${text.label}`}>
-                {FACET_LABELS[key]}
-                {selected.length > 0 ? ` (${selected.length} selected)` : ""}
-              </summary>
-              <div className="pt-2">{group}</div>
-            </details>
-          )
-        }
-
-        return (
-          <fieldset key={key} className="space-y-2">
-            <legend className={`text-sm font-medium ${text.label}`}>{FACET_LABELS[key]}</legend>
-            {group}
-          </fieldset>
-        )
-      })}
     </section>
   )
 }

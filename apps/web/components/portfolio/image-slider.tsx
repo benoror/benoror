@@ -153,7 +153,7 @@ export default function ImageSlider({
           ) : (
             <Image
               src={currentSource}
-              alt={`${alt} - image ${currentIndex + 1} of ${imageList.length}`}
+              alt={imageList.length > 1 ? `${alt} - image ${currentIndex + 1} of ${imageList.length}` : alt}
               fetchPriority={prioritizeFirstImage && currentIndex === 0 ? "high" : undefined}
               fill
               priority={prioritizeFirstImage && currentIndex === 0}

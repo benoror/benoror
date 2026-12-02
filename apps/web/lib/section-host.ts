@@ -15,6 +15,7 @@ const PASSTHROUGH_PREFIXES = [
 ];
 
 const PODCAST_HOST = "podcast.benoror.com";
+const PORTFOLIO_HOST = "portfolio.benoror.com";
 
 export type SectionHostRoute =
   | { action: "next" }
@@ -43,7 +44,7 @@ export function getSectionHostRoute(
     return { action: "next" };
   }
 
-  if (host === PODCAST_HOST) {
+  if (host === PODCAST_HOST || host === PORTFOLIO_HOST) {
     if (
       pathname === sectionRoot ||
       pathname.startsWith(`${sectionRoot}/`)

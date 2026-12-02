@@ -1,3 +1,4 @@
+import { LINKS } from "../../../shared/profile/index.js";
 import {
   projectsItems,
   publicationsItems,
@@ -7,6 +8,7 @@ import {
 import type { ChatbotSection, PortfolioSectionItem } from "../schema.js";
 
 function mapPortfolioItem(item: PortfolioItem): PortfolioSectionItem {
+  const websiteUrl = LINKS.website.url.replace(/\/$/, "");
   return {
     id: item.id,
     title: item.title,
@@ -16,6 +18,7 @@ function mapPortfolioItem(item: PortfolioItem): PortfolioSectionItem {
     circa: item.circa,
     venue: item.venue,
     url: item.url,
+    pageUrl: `${websiteUrl}/portfolio/${item.id}`,
     techStack: item.techStack,
     links: item.links,
   };

@@ -2,12 +2,14 @@
 
 import { useState } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { motion } from "framer-motion"
 import { ExternalLink, Github, Youtube, ClipboardPlus, Presentation } from "lucide-react"
 import type { PortfolioItem } from "@workspace/data/web/portfolio"
 import ImageSlider from "./image-slider"
 import { Badge } from "@workspace/ui/components/badge"
 import { useAppTheme } from "@/hooks/use-app-theme"
+import { getPortfolioItemPath } from "@/lib/portfolio"
 import { getClasses } from "./portfolio-card.theme"
 
 interface PortfolioCardProps {
@@ -19,6 +21,7 @@ export default function PortfolioCard({ item, prioritizeImage = false }: Portfol
   const { themeKind } = useAppTheme()
   const classes = getClasses(themeKind)
   const [isHovered, setIsHovered] = useState(false)
+  const detailHref = getPortfolioItemPath(item.id)
 
   // Determine if we should use the slider (if multiple images are provided)
   const useSlider = item.images.length > 0
@@ -42,7 +45,7 @@ export default function PortfolioCard({ item, prioritizeImage = false }: Portfol
           {useSlider ? (
             <ImageSlider
               images={item.images}
-              alt={item.title}
+              alt={item.imageAlt ?? item.title}
               autoplayInterval={3000}
               className="h-full"
               prioritizeFirstImage={prioritizeImage}
@@ -50,32 +53,31 @@ export default function PortfolioCard({ item, prioritizeImage = false }: Portfol
           ) : (
             <Image
               src={item.images[0] || "/placeholder.svg"}
-              alt={item.title}
+              alt={item.imageAlt ?? item.title}
               fill
               sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, calc(100vw - 6rem)"
               className="object-fill justify-start"
             />
           )}
         </motion.div>
-        {item.links?.video ? (
-          <a
-            href={item.links.video}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Watch demo video for ${item.title}`}
-            className="absolute inset-0 z-[5]"
-          />
-        ) : null}
+        <Link
+          href={detailHref}
+          className="absolute inset-0 z-[5]"
+        >
+          <span className="sr-only">View {item.title}</span>
+        </Link>
 
-        <div className={`absolute h-16 w-16 top-4 left-4 rounded-full border-2 ring-2 flex items-center justify-center ${classes.iconWrap}`}>
-          <Image
-            src={item.icon || "/placeholder.svg"}
-            alt={item.title}
-            fill
-            sizes="64px"
-            className="rounded-full p-2"
-          />
-        </div>
+        {item.icon ? (
+          <div className={`absolute h-16 w-16 top-4 left-4 rounded-full border-2 ring-2 flex items-center justify-center ${classes.iconWrap}`}>
+            <Image
+              src={item.icon}
+              alt=""
+              fill
+              sizes="64px"
+              className="rounded-full p-2"
+            />
+          </div>
+        ) : null}
 
         <div className={`absolute inset-0 ${classes.imageOverlay}`} />
         <div className="absolute bottom-0 left-0 p-4">
@@ -99,7 +101,7 @@ export default function PortfolioCard({ item, prioritizeImage = false }: Portfol
         <h3
           className={`text-xl font-semibold transition-colors ${classes.title}`}
         >
-          <a href={item.url} target="_blank" className="hover:no-underline">{item.title}</a>
+          <Link href={detailHref} className="hover:no-underline">{item.title}</Link>
         </h3>
         {item.venue ? <p className={`-mt-2 text-xs font-medium ${classes.venue}`}>{item.venue}</p> : null}
         <p className={`text-sm leading-relaxed line-clamp-2 min-h-[2.8rem] ${classes.description}`}>{item.description}</p>
@@ -183,13 +185,13 @@ export default function PortfolioCard({ item, prioritizeImage = false }: Portfol
               </a>
             )}
           </div>
-          <motion.button
+          <motion.div
             className={`text-sm font-medium transition-colors ${classes.link}`}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <a href={item.url} target="_blank" className="hover:no-underline">View</a>
-          </motion.button>
+            <Link href={detailHref} className="hover:no-underline">View</Link>
+          </motion.div>
         </div>
       </div>
     </motion.div>

@@ -107,7 +107,9 @@ export interface ResumeSectionData {
 export type PortfolioSectionItem = Pick<
   PortfolioItem,
   "id" | "title" | "category" | "role" | "description" | "circa" | "venue" | "url" | "techStack" | "links"
->;
+> & {
+  pageUrl: string;
+};
 
 export interface PortfolioSectionData {
   overview: string;

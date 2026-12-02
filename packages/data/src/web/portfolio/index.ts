@@ -5,6 +5,8 @@ export type PortfolioItem = {
   description: string;
   circa?: string;
   images: string[];
+  /** Optional alt for the card image. Defaults to the item title. */
+  imageAlt?: string;
   icon?: string;
   techStack: string[];
   url?: string;
@@ -411,8 +413,8 @@ export const talksItems: PortfolioItem[] = [
     },
     description:
       "Is software quality worth the cost, and do we really have to choose between priorities and quality? Covers what quality means, how to talk about tech debt, and habits that make teams faster and better: planning, first-principles thinking, atomic commits, TDD, peer review, Kaizen, and Lean/Kanban.",
-    images: ["/images/portfolio/talks/quality-vs-cadence.jpg"],
-    icon: "/images/portfolio/icons/show-and-tell.png",
+    images: ["/images/portfolio/talks/quality-vs-cadence.webp"],
+    imageAlt: "Title slide for Quality vs Cadence in Software Development",
     techStack: ["Software Quality", "Tech Debt", "Lean", "Code Review"],
   },
   {
@@ -430,8 +432,8 @@ export const talksItems: PortfolioItem[] = [
     },
     description:
       "A ground-up intro to APIs and Web APIs: protocols, the client-server model, HTTP, REST resources and verbs, and a quick live demo with the browser, Postman or Insomnia, cURL, and code.",
-    images: ["/images/portfolio/talks/rest-apis.jpg"],
-    icon: "/images/portfolio/icons/show-and-tell.png",
+    images: ["/images/portfolio/talks/rest-apis.webp"],
+    imageAlt: "Title slide for REST APIs: What they are? How they work?",
     techStack: ["REST", "HTTP", "APIs", "Web"],
   },
   {
@@ -449,8 +451,8 @@ export const talksItems: PortfolioItem[] = [
     },
     description:
       "How blockchains work as a shared ledger, smart contracts in Bitcoin Script and the Ethereum Virtual Machine, and real examples: crowdfunding, ERC-20 tokens, DeFi, NFTs, and Stacks.",
-    images: ["/images/portfolio/talks/smart-contracts.jpg"],
-    icon: "/images/portfolio/icons/show-and-tell.png",
+    images: ["/images/portfolio/talks/smart-contracts.webp"],
+    imageAlt: "Title slide for A Brief Intro to Smart Contracts in Blockchains, with an Ancient Aliens meme",
     techStack: ["Blockchain", "Ethereum", "Smart Contracts", "Bitcoin"],
   },
   {
@@ -494,8 +496,8 @@ export const talksItems: PortfolioItem[] = [
     },
     description:
       "How to make your reviewers happy and your code better: semantic and atomic commits that tell a story, branch naming, pull request templates, and constructive peer review.",
-    images: ["/images/portfolio/talks/git-etiquette.jpg"],
-    icon: "/images/portfolio/icons/show-and-tell.png",
+    images: ["/images/portfolio/talks/git-etiquette.webp"],
+    imageAlt: "Title slide for Git Etiquette, over a Gillray cartoon of a shocked dinner party",
     techStack: ["Git", "Code Review", "Pull Requests"],
   },
   {
@@ -513,8 +515,8 @@ export const talksItems: PortfolioItem[] = [
     },
     description:
       "Rewriting history in Git: reset, commit --amend, rebase and interactive rebase, pull --rebase, and reflog to get out of trouble. Golden rule: never push rewritten history to public branches.",
-    images: ["/images/portfolio/talks/git-back-to-the-future.jpg"],
-    icon: "/images/portfolio/icons/show-and-tell.png",
+    images: ["/images/portfolio/talks/git-back-to-the-future.webp"],
+    imageAlt: "Title slide for Git Back to the Future, over the Back to the Future movie poster",
     techStack: ["Git", "Rebase", "Reflog"],
   },
   {
@@ -532,8 +534,8 @@ export const talksItems: PortfolioItem[] = [
     },
     description:
       "An introduction to Git: why version control, centralized vs. distributed, the stages from add to push and pull, branches, and a live demo.",
-    images: ["/images/portfolio/talks/git-your-shit-together.jpg"],
-    icon: "/images/portfolio/icons/show-and-tell.png",
+    images: ["/images/portfolio/talks/git-your-shit-together.webp"],
+    imageAlt: "Title slide for Intro to Git (a.k.a. Git Your Shit Together)",
     techStack: ["Git", "Version Control", "GitHub"],
   },
   {

@@ -52,3 +52,27 @@ test("keeps the existing portfolio host rewrite unchanged", () => {
     pathname: "/portfolio",
   });
 });
+
+test("rewrites portfolio item paths on the portfolio host to the internal route", () => {
+  assert.deepEqual(
+    getSectionHostRoute("portfolio.benoror.com", "/smart-contracts"),
+    {
+      action: "rewrite",
+      pathname: "/portfolio/smart-contracts",
+    },
+  );
+});
+
+test("redirects internal portfolio paths to clean subdomain URLs", () => {
+  assert.deepEqual(getSectionHostRoute("portfolio.benoror.com", "/portfolio"), {
+    action: "redirect",
+    pathname: "/",
+  });
+  assert.deepEqual(
+    getSectionHostRoute("portfolio.benoror.com", "/portfolio/smart-contracts"),
+    {
+      action: "redirect",
+      pathname: "/smart-contracts",
+    },
+  );
+});

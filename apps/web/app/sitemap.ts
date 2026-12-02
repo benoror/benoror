@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next"
 import { LINKS } from "@workspace/data/shared/profile"
+import { portfolioItems } from "@workspace/data/web/portfolio"
 import { getPodcast, getPodcastEpisodeUrl, PODCAST_CANONICAL_URL } from "@/lib/podcast"
+import { getPortfolioItemSlug, getPortfolioItemUrl } from "@/lib/portfolio"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const websiteUrl = LINKS.website.url.replace(/\/$/, "")
@@ -11,6 +13,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(episode.publishedAt),
     changeFrequency: "monthly",
     priority: 0.8,
+  }))
+  const portfolioItemEntries: MetadataRoute.Sitemap = portfolioItems.map((item) => ({
+    url: getPortfolioItemUrl(getPortfolioItemSlug(item)),
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.7,
   }))
 
   return [
@@ -57,5 +65,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     ...episodeEntries,
+    ...portfolioItemEntries,
   ]
 }

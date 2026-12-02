@@ -1,0 +1,79 @@
+import assert from "node:assert/strict"
+import { test } from "node:test"
+import { portfolioItems } from "@workspace/data/web/portfolio"
+import {
+  getPortfolioIndexPath,
+  getPortfolioItem,
+  getPortfolioItemPath,
+  getPortfolioItemSlug,
+  getPortfolioSlugs,
+  getSlidesEmbedUrl,
+  getYouTubeEmbedUrl,
+  isDirectVideoUrl,
+} from "./portfolio.ts"
+
+test("every portfolio item has a unique, stable, URL-safe slug from its id", () => {
+  const slugs = getPortfolioSlugs()
+  assert.equal(slugs.length, portfolioItems.length)
+  assert.equal(new Set(slugs).size, portfolioItems.length)
+  assert.ok(slugs.includes("quality-vs-cadence"))
+  assert.ok(slugs.includes("wabridge"))
+  assert.ok(slugs.includes("mba-thesis"))
+  assert.equal(getPortfolioItemSlug(portfolioItems[0]!), portfolioItems[0]!.id)
+})
+
+test("lookup and paths", () => {
+  const item = getPortfolioItem("smart-contracts")
+  assert.equal(item?.title, "A Brief Intro to Smart Contracts in Blockchains")
+  assert.equal(getPortfolioItemPath("smart-contracts"), "/portfolio/smart-contracts")
+  assert.equal(getPortfolioIndexPath("talks"), "/portfolio?tab=talks")
+  assert.equal(getPortfolioIndexPath("projects"), "/portfolio")
+  assert.equal(getPortfolioItem("no-such-item"), undefined)
+})
+
+test("YouTube embed URLs use youtube-nocookie and handle watch, short, and playlist links", () => {
+  assert.equal(
+    getYouTubeEmbedUrl("https://www.youtube.com/watch?v=eAJ8aoIgKig"),
+    "https://www.youtube-nocookie.com/embed/eAJ8aoIgKig",
+  )
+  assert.equal(
+    getYouTubeEmbedUrl("https://youtu.be/l92O7tqq0iw"),
+    "https://www.youtube-nocookie.com/embed/l92O7tqq0iw",
+  )
+  assert.equal(
+    getYouTubeEmbedUrl("https://www.youtube.com/playlist?list=PLI5et9ejV-eQ"),
+    "https://www.youtube-nocookie.com/embed/videoseries?list=PLI5et9ejV-eQ",
+  )
+  assert.equal(
+    getYouTubeEmbedUrl("https://github.com/benoror/wabridge/raw/main/demo.mp4"),
+    undefined,
+  )
+  assert.equal(getYouTubeEmbedUrl("not a url"), undefined)
+})
+
+test("slides.com URLs become embed URLs; Google Slides are left alone", () => {
+  assert.equal(
+    getSlidesEmbedUrl("https://slides.com/benoror/quality-vs-cadence"),
+    "https://slides.com/benoror/quality-vs-cadence/embed",
+  )
+  assert.equal(
+    getSlidesEmbedUrl("https://slides.com/benoror/quality-vs-cadence/embed"),
+    "https://slides.com/benoror/quality-vs-cadence/embed",
+  )
+  assert.equal(
+    getSlidesEmbedUrl(
+      "https://docs.google.com/presentation/d/1NoKRGYIL5W_yuAcLBjnwaE9pY3SSEKCAftRqam0puPM/edit",
+    ),
+    undefined,
+  )
+})
+
+test("direct video files are detected for a native player", () => {
+  assert.equal(
+    isDirectVideoUrl(
+      "https://github.com/benoror/wabridge/raw/main/docs/media/demo.mp4",
+    ),
+    true,
+  )
+  assert.equal(isDirectVideoUrl("https://www.youtube.com/watch?v=abc"), false)
+})

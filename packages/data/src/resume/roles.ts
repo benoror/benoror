@@ -9,7 +9,7 @@ export const TRIVELTA: IRole[] = [
     description: 'Promoted to lead three engineering teams: PAM (player account management), TCM (Trivelta Client Management), and Data Engineering. Retain fractional responsibility as PAM Tech Lead and developer for selected platform initiatives.',
     achievements: [
       {
-        description: 'Moved data workloads from AWS Athena to [ClickHouse](#backend-other) (OLAP): 60x faster, 10x cheaper, saving roughly $50k/month.'
+        description: 'Led the move of data workloads from AWS Athena to [ClickHouse](#backend-other) (OLAP): 60x faster, 10x cheaper, saving roughly $50k/month.'
       }, {
         description: 'Lead a 10-person engineering group, with five direct reports (two Tech Leads and three Engineers) and five additional Engineers managed through the team leads.'
       }, {
@@ -78,7 +78,7 @@ export const APPTEGY: IRole[] = [
     location: 'Monterrey, MX 🇲🇽',
     startDate: 'Apr 2021',
     endDate: 'Nov 2025',
-    description: 'Six years at Apptegy, the last 4.5 as VP of Engineering. Led engineering through high-growth scale, combining organization design, talent development, delivery systems, technical strategy, and cross-functional execution.',
+    description: 'Nearly six years at Apptegy, almost five of them as VP of Engineering. Led engineering through high-growth scale, combining organization design, talent development, delivery systems, technical strategy, and cross-functional execution.',
     achievements: [
       {
         description: 'Helped hire, organize, and lead 140+ engineers across the U.S. and Mexico, developing managers and engineers through coaching, feedback, performance management, and clear accountability.'

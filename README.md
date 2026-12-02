@@ -9,7 +9,7 @@
 
 ## About me
 
-I'm Ben Orozco, a hands-on engineering leader and builder based in Monterrey. I was VP of Engineering at Apptegy, where I helped scale a 140+ person org through Series C, and I've been CTO at HealthTree and Ecaresoft (Nimbo) and founder of BaseQL (acquired 2024). At Trivelta I moved data workloads from AWS Athena to ClickHouse (OLAP): 60x faster, 10x cheaper, saving roughly $50k/month. Right now I'm deep into agentic engineering and DDD, shipping [Inbundly](https://inbundly.com), and hosting the [Pursuit of Polymathy](https://podcast.benoror.com) podcast.
+I'm Ben Orozco, a hands-on engineering leader and builder based in Monterrey. At Trivelta I led the move of data workloads from AWS Athena to ClickHouse (OLAP): 60x faster, 10x cheaper, saving roughly $50k/month. Before that I spent nearly six years at Apptegy, almost five of them as VP of Engineering, helping scale a 140+ person org through Series C. I've been CTO at HealthTree and Ecaresoft (Nimbo) and founder of BaseQL (acquired 2024). Right now I'm deep into agentic engineering and DDD, shipping [Inbundly](https://inbundly.com), and hosting the [Pursuit of Polymathy](https://podcast.benoror.com) podcast.
 
 - 📑 Resume: [resume.benoror.com](https://resume.benoror.com/) [<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/PDF_file_icon.svg/960px-PDF_file_icon.svg.png" height="14">](https://resume.benoror.com/Ben%20Orozco%20-%20Resume.pdf) [Ben Orozco - Resume.pdf](https://resume.benoror.com/Ben%20Orozco%20-%20Resume.pdf) [<img src="https://www.markdownguide.org/assets/images/markdown-mark-white.svg" height="10">](https://resume.benoror.com/resume.md) [resume.md](https://resume.benoror.com/resume.md)
 - 📝 Notes: [notes.benoror.com](http://notes.benoror.com/)

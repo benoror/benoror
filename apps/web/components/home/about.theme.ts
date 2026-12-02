@@ -7,7 +7,11 @@ export function getClasses(themeKind: AppThemeKind) {
     panel: getGlassPanelClass(themeKind, "regular"),
     heading: pickBlueThemeValue(themeKind, "text-sky-100", "text-sky-900"),
     body: pickBlueThemeValue(themeKind, "text-sky-200", "text-sky-700"),
-    linkHover: pickBlueThemeValue(themeKind, "hover:text-sky-300", "hover:text-sky-600"),
+    link: pickBlueThemeValue(
+      themeKind,
+      "text-sky-100 hover:text-white",
+      "text-sky-800 hover:text-sky-950",
+    ),
     linkFocus: pickThemeValue(themeKind, {
       outrun: "focus-visible:ring-cyan-300/60",
       dark: "focus-visible:ring-sky-300/60",

@@ -33,7 +33,7 @@ function AboutParagraph({
             href={match[2]}
             target="_blank"
             showIcon={false}
-            className={`transition-colors hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 ${linkClassName}`}
+            className={`underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 ${linkClassName}`}
           >
             {match[1]}
           </ExternalLink>
@@ -65,7 +65,7 @@ export default function About() {
                 key={index}
                 text={paragraph}
                 className={`leading-relaxed text-left md:text-justify ${classes.body}`}
-                linkClassName={`${classes.linkHover} ${classes.linkFocus}`}
+                linkClassName={`${classes.link} ${classes.linkFocus}`}
               />
             ))}
           </div>
@@ -79,7 +79,7 @@ export default function About() {
                     <ExternalLink
                       href={`${LINKS.resume.url}#${skill.slug}`}
                       target="_blank"
-                      className={`transition-colors hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 ${classes.linkHover} ${classes.linkFocus}`}
+                      className={`underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 ${classes.link} ${classes.linkFocus}`}
                     >
                       {skill.name}
                     </ExternalLink>

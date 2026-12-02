@@ -6,6 +6,43 @@ import ExternalLink from "@/components/ui/external-link"
 import { useAppTheme } from "@/hooks/use-app-theme"
 import { getClasses } from "./about.theme"
 
+
+const MARKDOWN_LINK = /(\[[^\]]+\]\([^)]+\))/g
+
+function AboutParagraph({
+  text,
+  className,
+  linkClassName,
+}: {
+  text: string
+  className: string
+  linkClassName: string
+}) {
+  const parts = text.split(MARKDOWN_LINK)
+  return (
+    <p className={className}>
+      {parts.map((part, index) => {
+        const match = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part)
+        if (!match) {
+          return part
+        }
+
+        return (
+          <ExternalLink
+            key={`${match[2]}-${index}`}
+            href={match[2]}
+            target="_blank"
+            showIcon={false}
+            className={`transition-colors hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 ${linkClassName}`}
+          >
+            {match[1]}
+          </ExternalLink>
+        )
+      })}
+    </p>
+  )
+}
+
 export default function About() {
   const { themeKind } = useAppTheme()
   const classes = getClasses(themeKind)
@@ -24,9 +61,12 @@ export default function About() {
 
           <div className="space-y-4">
             {HOME.about_me.split("\n\n").map((paragraph, index) => (
-              <p key={index} className={`leading-relaxed text-left md:text-justify ${classes.body}`}>
-                {paragraph}
-              </p>
+              <AboutParagraph
+                key={index}
+                text={paragraph}
+                className={`leading-relaxed text-left md:text-justify ${classes.body}`}
+                linkClassName={`${classes.linkHover} ${classes.linkFocus}`}
+              />
             ))}
           </div>
 

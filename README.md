@@ -11,9 +11,9 @@
 
 I'm Ben Orozco, a hands-on engineering leader and builder based in Monterrey.
 
-These days a lot of my building time goes into agentic engineering: pushing the domain language into the codebases (DDD) and building verification loops so AI agents ship reliable software alongside engineers. I care about teams that own problems instead of following steps, simplicity that scales, and shipping things people actually use.
+These days a lot of my building time goes into agentic engineering: pushing the domain language into the codebases ([DDD](https://martinfowler.com/bliki/DomainDrivenDesign.html)) and building verification loops so AI agents ship reliable software alongside engineers. I care about teams that own problems instead of following steps, simplicity that scales, and shipping things people actually use.
 
-I led engineering at Apptegy, was CTO at HealthTree and Ecaresoft (Nimbo), and founded BaseQL, a developer tool that was acquired. On the side I ship [Inbundly](https://inbundly.com) and host the [Pursuit of Polymathy](https://podcast.benoror.com) podcast.
+I led engineering at [Apptegy](https://www.apptegy.com), was CTO at [HealthTree](https://www.healthtree.org) and [Ecaresoft](https://www.ecaresoft.com) ([Nimbo](https://www.nimbo-x.com)), and founded [BaseQL](https://www.baseql.com), a developer tool that was acquired. On the side I ship [Inbundly](https://inbundly.com) and host [Pursuit of Polymathy Podcast](https://podcast.benoror.com).
 
 - 📑 Resume: [resume.benoror.com](https://resume.benoror.com/) [<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/PDF_file_icon.svg/960px-PDF_file_icon.svg.png" height="14">](https://resume.benoror.com/Ben%20Orozco%20-%20Resume.pdf) [Ben Orozco - Resume.pdf](https://resume.benoror.com/Ben%20Orozco%20-%20Resume.pdf) [<img src="https://www.markdownguide.org/assets/images/markdown-mark-white.svg" height="10">](https://resume.benoror.com/resume.md) [resume.md](https://resume.benoror.com/resume.md)
 - 📝 Notes: [notes.benoror.com](http://notes.benoror.com/)

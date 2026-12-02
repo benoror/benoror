@@ -86,9 +86,9 @@ export default function FeedExcerptClient({ items }: { items: FeedExcerptItem[] 
                         </a>
                       ) : null}
                       {item.featured ? (
-                        <span className="inline-flex items-center gap-1 text-xs opacity-80" title="Pinned">
+                        <span className="inline-flex items-center gap-1 text-xs opacity-80" title="Featured">
                           <Pin className="h-3 w-3" aria-hidden="true" />
-                          Pinned
+                          Featured
                         </span>
                       ) : null}
                       {item.alsoSharedTo && item.alsoSharedTo.length > 0 ? (

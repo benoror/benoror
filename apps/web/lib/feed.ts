@@ -77,7 +77,7 @@ export type AggregatedFeedItem = {
     sourceName: string
     link: string
   }>
-  /** Pinned social post shown as its own item. */
+  /** Hand-picked social post shown as its own item (labelled Featured, not X-pinned). */
   featured?: boolean
   hasVideo?: boolean
 }

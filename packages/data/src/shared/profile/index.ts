@@ -188,7 +188,13 @@ export const HOME = {
   title: PERSONAL.short_name,
   header: "Hands-on Engineering Leader & Builder",
   public_email: "hello@benoror.com",
-  about_me: "I've spent 15+ years building software products and the teams behind them, from bootstrapped startups to growth-stage platforms. At Trivelta I led the move of data workloads from AWS Athena to ClickHouse (OLAP): 60x faster, 10x cheaper, saving roughly $50k/month. Before that I spent nearly six years at Apptegy, almost five of them as VP of Engineering, helping scale a distributed org of 140+ engineers across the US and Mexico through Series C and leading the org-wide rollout of AI-assisted engineering. Earlier, I served as CTO at HealthTree and Ecaresoft (Nimbo) and founded BaseQL, a developer tool acquired in 2024. Today I lead engineering teams while staying hands-on with code and architecture around agentic engineering, domain-driven design, Ruby on Rails, TypeScript, Python, ClickHouse, and AWS and Kubernetes.",
+  about_me: `I've spent 15+ years building software products and the teams behind them, from bootstrapped startups to growth-stage platforms. Right now at Trivelta, I lead the backoffice teams, highlighting MCP/AI engineering and moving our data workloads from AWS Athena to ClickHouse (OLAP): 60x faster, 10x cheaper, saving roughly $50k/month.
+
+At Apptegy, I spent nearly six years, almost five as VP of Engineering, scaling a distributed org of 140+ engineers across the US and Mexico through Series C, and led the org-wide rollout of AI-assisted engineering. Earlier, I was CTO at HealthTree and Ecaresoft (Nimbo), and founded BaseQL, a developer tool acquired in 2024.
+
+Today I lead engineering teams while staying hands-on with code and architecture, especially around agentic workflows: pushing the domain language into the codebases (DDD) and building verification loops so AI agents ship reliable software alongside engineers.
+
+What I care about: teams that own problems instead of following steps, simplicity that scales, and shipping things people actually use.`,
 };
 
 export const SKILLS = [

@@ -9,7 +9,13 @@
 
 ## About me
 
-I'm Ben Orozco, a hands-on engineering leader and builder based in Monterrey. At Trivelta I led the move of data workloads from AWS Athena to ClickHouse (OLAP): 60x faster, 10x cheaper, saving roughly $50k/month. Before that I spent nearly six years at Apptegy, almost five of them as VP of Engineering, helping scale a 140+ person org through Series C. I've been CTO at HealthTree and Ecaresoft (Nimbo) and founder of BaseQL (acquired 2024). Right now I'm deep into agentic engineering and DDD, shipping [Inbundly](https://inbundly.com), and hosting the [Pursuit of Polymathy](https://podcast.benoror.com) podcast.
+I've spent 15+ years building software products and the teams behind them, from bootstrapped startups to growth-stage platforms. Right now at Trivelta, I lead the backoffice teams, highlighting MCP/AI engineering and moving our data workloads from AWS Athena to ClickHouse (OLAP): 60x faster, 10x cheaper, saving roughly $50k/month.
+
+At Apptegy, I spent nearly six years, almost five as VP of Engineering, scaling a distributed org of 140+ engineers across the US and Mexico through Series C, and led the org-wide rollout of AI-assisted engineering. Earlier, I was CTO at HealthTree and Ecaresoft (Nimbo), and founded BaseQL, a developer tool acquired in 2024.
+
+Today I lead engineering teams while staying hands-on with code and architecture, especially around agentic workflows: pushing the domain language into the codebases (DDD) and building verification loops so AI agents ship reliable software alongside engineers.
+
+What I care about: teams that own problems instead of following steps, simplicity that scales, and shipping things people actually use.
 
 - 📑 Resume: [resume.benoror.com](https://resume.benoror.com/) [<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/PDF_file_icon.svg/960px-PDF_file_icon.svg.png" height="14">](https://resume.benoror.com/Ben%20Orozco%20-%20Resume.pdf) [Ben Orozco - Resume.pdf](https://resume.benoror.com/Ben%20Orozco%20-%20Resume.pdf) [<img src="https://www.markdownguide.org/assets/images/markdown-mark-white.svg" height="10">](https://resume.benoror.com/resume.md) [resume.md](https://resume.benoror.com/resume.md)
 - 📝 Notes: [notes.benoror.com](http://notes.benoror.com/)

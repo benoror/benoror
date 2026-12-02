@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { BASE_COVER_LETTER } from '@workspace/data/resume/cover-letters';
 import { ABOUT } from '@workspace/data/resume';
 import { getCoverLetter, getResumeVariant } from '@workspace/data/resume/variants';
-import { getAbsoluteCoverLetterUrl, getAbsoluteResumeMarkdownUrl, getAbsoluteResumeUrl, getCoverLetterPath, getResumeMarkdownPath, getResumePath } from '@/lib/resumeUrls';
+import { COVER_LETTER_PDF_PATH, getAbsoluteCoverLetterUrl, getAbsoluteResumeMarkdownUrl, getAbsoluteResumeUrl, getCoverLetterPath, getResumeMarkdownPath, getResumePath, RESUME_PDF_PATH } from '@/lib/resumeUrls';
 
 const BASE_RESUME_TITLE = `${ABOUT.name} - Resume`;
 const BASE_RESUME_DESCRIPTION = `Resume of ${ABOUT.name}`;
@@ -21,6 +21,7 @@ export function buildResumeMetadata(slug?: string): Metadata {
       canonical,
       types: {
         'text/markdown': getResumeMarkdownPath(slug),
+        ...(slug ? {} : { 'application/pdf': RESUME_PDF_PATH }),
       },
     },
     openGraph: {
@@ -49,6 +50,7 @@ export function buildCoverLetterMetadata(slug?: string): Metadata {
     description,
     alternates: {
       canonical: getCoverLetterPath(slug),
+      types: slug ? undefined : { 'application/pdf': COVER_LETTER_PDF_PATH },
     },
     openGraph: {
       type: 'article',

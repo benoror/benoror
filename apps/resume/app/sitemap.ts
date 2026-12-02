@@ -51,10 +51,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${resumeUrl}/Ben%20Orozco%20-%20Resume.pdf`,
+      url: `${resumeUrl}/pdf/Ben%20Orozco%20-%20Resume.pdf`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
+    },
+    {
+      url: `${resumeUrl}/pdf/Ben%20Orozco%20-%20Cover%20Letter.pdf`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     ...variantEntries,
     ...coverLetterEntries,

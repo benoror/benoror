@@ -1,22 +1,69 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useMemo, useState } from "react"
+import type { PortfolioItem } from "@workspace/data/web/portfolio"
+import PortfolioFilterBar from "@/components/portfolio/portfolio-filters"
+import {
+  applyFilters,
+  EMPTY_FILTERS,
+  getFacetOptions,
+  parseFilters,
+  serializeFilters,
+  type PortfolioFilters,
+} from "@/lib/portfolio-filters"
 import PortfolioGrid from "@/components/portfolio/portfolio-grid"
 import OutrunGrid from "@/components/outrun-hero-background"
 import { motion } from "framer-motion"
 import { useAppTheme } from "@/hooks/use-app-theme"
 import { getClasses } from "./portfolio-page.theme"
 
+type PortfolioTab = "projects" | "publications" | "talks"
+
+const DEFAULT_TAB: PortfolioTab = "projects"
+const isPortfolioTab = (value: string | null): value is PortfolioTab =>
+  value === "projects" || value === "publications" || value === "talks"
+
 interface PortfolioClientTabsProps {
-  projects: any[]; // Adjust types as per your actual portfolio item structure
-  publications: any[];
-  talks: any[];
+  projects: PortfolioItem[]
+  publications: PortfolioItem[]
+  talks: PortfolioItem[]
 }
 
 export default function PortfolioClientTabs({ projects, publications, talks }: PortfolioClientTabsProps) {
   const { themeKind } = useAppTheme()
   const classes = getClasses(themeKind)
-  const [activeTab, setActiveTab] = useState<"projects" | "publications" | "talks">("projects")
+  // The page is prerendered with the default view (all projects). Tab and filters are then restored from the
+  // URL on mount and written back with replaceState, so a filtered view can be shared without a server render.
+  const [activeTab, setActiveTab] = useState<PortfolioTab>(DEFAULT_TAB)
+  const [filters, setFilters] = useState<PortfolioFilters>(EMPTY_FILTERS)
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const tabParam = params.get("tab")
+    if (isPortfolioTab(tabParam)) setActiveTab(tabParam)
+    setFilters(parseFilters(params))
+  }, [])
+
+  const syncUrl = (tab: PortfolioTab, next: PortfolioFilters) => {
+    const query = serializeFilters(next, tab, DEFAULT_TAB)
+    window.history.replaceState(null, "", query ? `${window.location.pathname}?${query}` : window.location.pathname)
+  }
+
+  const itemsByTab: Record<PortfolioTab, PortfolioItem[]> = { projects, publications, talks }
+  const tabItems = itemsByTab[activeTab]
+  const facetOptions = useMemo(() => getFacetOptions(tabItems), [tabItems])
+  const filteredItems = useMemo(() => applyFilters(tabItems, filters), [tabItems, filters])
+
+  const handleFiltersChange = (next: PortfolioFilters) => {
+    setFilters(next)
+    syncUrl(activeTab, next)
+  }
+  const handleTabChange = (tab: PortfolioTab) => {
+    setActiveTab(tab)
+    setFilters(EMPTY_FILTERS)
+    syncUrl(tab, EMPTY_FILTERS)
+  }
+  const handleClear = () => handleFiltersChange(EMPTY_FILTERS)
 
   const tabs = [
     { id: "projects", label: "Projects", count: projects.length },
@@ -35,7 +82,8 @@ export default function PortfolioClientTabs({ projects, publications, talks }: P
             {tabs.map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as "projects" | "publications" | "talks")}
+                onClick={() => handleTabChange(tab.id as PortfolioTab)}
+                aria-pressed={activeTab === tab.id}
                 className={classes.tab(activeTab === tab.id)}
               >
                 {tab.label}
@@ -54,43 +102,30 @@ export default function PortfolioClientTabs({ projects, publications, talks }: P
             ))}
           </div>
 
+          <PortfolioFilterBar
+            key={activeTab}
+            filters={filters}
+            options={facetOptions}
+            total={tabItems.length}
+            shown={filteredItems.length}
+            onChange={handleFiltersChange}
+            onClear={handleClear}
+          />
+
           {/* Main Content */}
-          <div className={`min-h-[50vh]`}>
-            {activeTab === "projects" && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 20 }}
-                transition={{ duration: 0.3 }}
-                key="projects"
-              >
-                <PortfolioGrid items={projects} />
-              </motion.div>
-            )}
-
-            {activeTab === "publications" && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 20 }}
-                transition={{ duration: 0.3 }}
-                key="publications"
-              >
-                <PortfolioGrid items={publications} />
-              </motion.div>
-            )}
-
-            {activeTab === "talks" && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 20 }}
-                transition={{ duration: 0.3 }}
-                key="talks"
-              >
-                <PortfolioGrid items={talks} />
-              </motion.div>
-            )}
+          <div className="min-h-[50vh]">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              key={activeTab}
+            >
+              {filteredItems.length > 0 ? (
+                <PortfolioGrid items={filteredItems} />
+              ) : (
+                <p className="px-8 text-center opacity-80">Nothing matches those filters. Try clearing one.</p>
+              )}
+            </motion.div>
           </div>
         </div>
       </div>

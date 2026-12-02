@@ -42,7 +42,7 @@ export default function PortfolioCard({ item, prioritizeImage = false }: Portfol
           {useSlider ? (
             <ImageSlider
               images={item.images}
-              alt={item.title}
+              alt={item.imageAlt ?? item.title}
               autoplayInterval={3000}
               className="h-full"
               prioritizeFirstImage={prioritizeImage}
@@ -50,7 +50,7 @@ export default function PortfolioCard({ item, prioritizeImage = false }: Portfol
           ) : (
             <Image
               src={item.images[0] || "/placeholder.svg"}
-              alt={item.title}
+              alt={item.imageAlt ?? item.title}
               fill
               sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, calc(100vw - 6rem)"
               className="object-fill justify-start"
@@ -67,15 +67,17 @@ export default function PortfolioCard({ item, prioritizeImage = false }: Portfol
           />
         ) : null}
 
-        <div className={`absolute h-16 w-16 top-4 left-4 rounded-full border-2 ring-2 flex items-center justify-center ${classes.iconWrap}`}>
-          <Image
-            src={item.icon || "/placeholder.svg"}
-            alt={item.title}
-            fill
-            sizes="64px"
-            className="rounded-full p-2"
-          />
-        </div>
+        {item.icon ? (
+          <div className={`absolute h-16 w-16 top-4 left-4 rounded-full border-2 ring-2 flex items-center justify-center ${classes.iconWrap}`}>
+            <Image
+              src={item.icon}
+              alt=""
+              fill
+              sizes="64px"
+              className="rounded-full p-2"
+            />
+          </div>
+        ) : null}
 
         <div className={`absolute inset-0 ${classes.imageOverlay}`} />
         <div className="absolute bottom-0 left-0 p-4">

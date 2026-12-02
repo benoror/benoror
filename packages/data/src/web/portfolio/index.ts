@@ -8,10 +8,15 @@ export type PortfolioItem = {
   icon?: string;
   techStack: string[];
   url?: string;
+  /** Event or organization where a talk was given, e.g. "Apptegy Show & Tell". */
+  venue?: string;
   links?: {
     github?: string;
     video?: string;
+    slides?: string;
     other?: string;
+    /** Extra videos beyond the primary `video` link (walkthroughs, related talks). */
+    videos?: { label: string; url: string }[];
   };
   role: string;
   section: "projects" | "publications" | "talks";
@@ -78,6 +83,7 @@ export const projectsItems: PortfolioItem[] = [
     techStack: ["JavaScript", "Manifest V3", "Webpack", "Jest", "Chrome", "Firefox"],
     links: {
       github: "https://github.com/benoror/inbundly",
+      video: "https://www.youtube.com/watch?v=6EjHeNCD-N4",
       other: "https://chromewebstore.google.com/detail/pbfjicjmcpogjlbpljebhhgkgfhbdcga",
     },
   },
@@ -185,6 +191,16 @@ export const projectsItems: PortfolioItem[] = [
       github: "https://github.com/BaseQL",
       video: "https://youtu.be/l92O7tqq0iw",
       other: "https://docs.baseql.com",
+      videos: [
+        {
+          label: "BaseQL 2.0: Google Sheets and the free Airtable plan",
+          url: "https://www.youtube.com/watch?v=cnkvVJaE47c",
+        },
+        {
+          label: "Installing the BaseQL GraphQL Airtable Custom Block locally",
+          url: "https://www.youtube.com/watch?v=edb68AsfJXA",
+        },
+      ],
     },
   },
   {
@@ -266,6 +282,8 @@ export const projectsItems: PortfolioItem[] = [
       "💛 Encrypted & decentralized personal health records. Built on Blockstack and powered by Blockchain",
     links: {
       github: "https://github.com/Sundly/sundly",
+      video: "https://www.youtube.com/watch?v=4T-O8kAqW_Q",
+      other: "https://medium.com/sundly/import-apple-health-7c335fcf3546",
     },
     techStack: ["Node.js", "React", "Blockstack"],
   },
@@ -302,6 +320,12 @@ export const projectsItems: PortfolioItem[] = [
     links: {
       github: "https://github.com/benoror/ember-postgrest-dynamic-ui",
       video: "https://www.youtube.com/watch?v=BJz3ROHPwKU",
+      videos: [
+        {
+          label: "Serverless web app with Node.js, Ember.js and PaaS services",
+          url: "https://www.youtube.com/watch?v=Iy_9nKa9DMU",
+        },
+      ],
     },
   },
   {
@@ -373,6 +397,63 @@ export const talksItems: PortfolioItem[] = [
     techStack: ["Cryptocurrency", "Blockchain", "Digital Assets"],
   },
   {
+    id: "quality-vs-cadence",
+    title: "Quality vs Cadence in Software Development",
+    section: "talks",
+    category: "Talk",
+    role: "🎙️ Expositor",
+    circa: "Jul 2021",
+    venue: "Apptegy Show & Tell",
+    url: "https://slides.com/benoror/quality-vs-cadence",
+    links: {
+      video: "https://www.youtube.com/watch?v=4nUC6nChJZU",
+      slides: "https://slides.com/benoror/quality-vs-cadence",
+    },
+    description:
+      "Is software quality worth the cost, and do we really have to choose between priorities and quality? Covers what quality means, how to talk about tech debt, and habits that make teams faster and better: planning, first-principles thinking, atomic commits, TDD, peer review, Kaizen, and Lean/Kanban.",
+    images: ["/images/portfolio/talks/quality-vs-cadence.jpg"],
+    icon: "/images/portfolio/icons/show-and-tell.png",
+    techStack: ["Software Quality", "Tech Debt", "Lean", "Code Review"],
+  },
+  {
+    id: "rest-apis",
+    title: "REST APIs: What They Are and How They Work",
+    section: "talks",
+    category: "Talk",
+    role: "🎙️ Expositor",
+    circa: "May 2021",
+    venue: "Apptegy Show & Tell",
+    url: "https://slides.com/benoror/rest-apis",
+    links: {
+      video: "https://www.youtube.com/watch?v=Ca2M_X93ou0",
+      slides: "https://slides.com/benoror/rest-apis",
+    },
+    description:
+      "A ground-up intro to APIs and Web APIs: protocols, the client-server model, HTTP, REST resources and verbs, and a quick live demo with the browser, Postman or Insomnia, cURL, and code.",
+    images: ["/images/portfolio/talks/rest-apis.jpg"],
+    icon: "/images/portfolio/icons/show-and-tell.png",
+    techStack: ["REST", "HTTP", "APIs", "Web"],
+  },
+  {
+    id: "smart-contracts",
+    title: "A Brief Intro to Smart Contracts in Blockchains",
+    section: "talks",
+    category: "Talk",
+    role: "🎙️ Expositor",
+    circa: "Apr 2021",
+    venue: "Apptegy Show & Tell",
+    url: "https://slides.com/benoror/blockchains-smart-contracts",
+    links: {
+      video: "https://www.youtube.com/watch?v=eAJ8aoIgKig",
+      slides: "https://slides.com/benoror/blockchains-smart-contracts",
+    },
+    description:
+      "How blockchains work as a shared ledger, smart contracts in Bitcoin Script and the Ethereum Virtual Machine, and real examples: crowdfunding, ERC-20 tokens, DeFi, NFTs, and Stacks.",
+    images: ["/images/portfolio/talks/smart-contracts.jpg"],
+    icon: "/images/portfolio/icons/show-and-tell.png",
+    techStack: ["Blockchain", "Ethereum", "Smart Contracts", "Bitcoin"],
+  },
+  {
     id: "alerts-scaling",
     title: "Scaling Critical Alerts: From 30min to 30sec",
     section: "talks",
@@ -399,6 +480,63 @@ export const talksItems: PortfolioItem[] = [
     ],
   },
   {
+    id: "git-etiquette",
+    title: "Git Etiquette: Make Your Reviewers Happy",
+    section: "talks",
+    category: "Talk",
+    role: "🎙️ Expositor",
+    circa: "Nov 2020",
+    venue: "Apptegy Show & Tell",
+    url: "https://slides.com/benoror/git-etiquette",
+    links: {
+      video: "https://www.youtube.com/watch?v=vEFBTVg8yqg",
+      slides: "https://slides.com/benoror/git-etiquette",
+    },
+    description:
+      "How to make your reviewers happy and your code better: semantic and atomic commits that tell a story, branch naming, pull request templates, and constructive peer review.",
+    images: ["/images/portfolio/talks/git-etiquette.jpg"],
+    icon: "/images/portfolio/icons/show-and-tell.png",
+    techStack: ["Git", "Code Review", "Pull Requests"],
+  },
+  {
+    id: "git-back-to-the-future",
+    title: "Git Back to the Future",
+    section: "talks",
+    category: "Talk",
+    role: "🎙️ Expositor",
+    circa: "Oct 2020",
+    venue: "Apptegy Show & Tell",
+    url: "https://slides.com/benoror/git-back-to-the-future",
+    links: {
+      video: "https://www.youtube.com/watch?v=pO6iAeyJG9I",
+      slides: "https://slides.com/benoror/git-back-to-the-future",
+    },
+    description:
+      "Rewriting history in Git: reset, commit --amend, rebase and interactive rebase, pull --rebase, and reflog to get out of trouble. Golden rule: never push rewritten history to public branches.",
+    images: ["/images/portfolio/talks/git-back-to-the-future.jpg"],
+    icon: "/images/portfolio/icons/show-and-tell.png",
+    techStack: ["Git", "Rebase", "Reflog"],
+  },
+  {
+    id: "git-your-shit-together",
+    title: "Intro to Git (a.k.a. Git Your Shit Together)",
+    section: "talks",
+    category: "Talk",
+    role: "🎙️ Expositor",
+    circa: "Aug 2020",
+    venue: "Apptegy Show & Tell",
+    url: "https://slides.com/benoror/git-your-shit-together",
+    links: {
+      video: "https://www.youtube.com/watch?v=Eb_njELf9sU",
+      slides: "https://slides.com/benoror/git-your-shit-together",
+    },
+    description:
+      "An introduction to Git: why version control, centralized vs. distributed, the stages from add to push and pull, branches, and a live demo.",
+    images: ["/images/portfolio/talks/git-your-shit-together.jpg"],
+    icon: "/images/portfolio/icons/show-and-tell.png",
+    techStack: ["Git", "Version Control", "GitHub"],
+  },
+  {
     id: "fiets",
     title: "FIETS Expo",
     section: "talks",
@@ -417,6 +555,61 @@ export const talksItems: PortfolioItem[] = [
       "/images/portfolio/fiets2.jpg",
       "/images/portfolio/fiets3.png",
     ],
+  },
+  {
+    id: "blockstack-workshop",
+    title: "Workshop: Building Decentralized Apps with Blockstack",
+    section: "talks",
+    category: "Workshop",
+    role: "🎙️ Expositor",
+    circa: "Jul 2018",
+    venue: "Ecaresoft Hack Week",
+    url: "https://docs.google.com/presentation/d/1y3mQibLNdGeQsAWcNJAYusNreznbPwYd0Tk7lnudY94/edit?usp=sharing",
+    links: {
+      video: "https://www.youtube.com/watch?v=YoYJ6-mudtk",
+      slides: "https://docs.google.com/presentation/d/1y3mQibLNdGeQsAWcNJAYusNreznbPwYd0Tk7lnudY94/edit?usp=sharing",
+    },
+    description:
+      "A hands-on workshop on building decentralized apps with Blockstack, part of the Ecaresoft Hack Week workshops. The same stack behind Sundly.",
+    images: ["/images/portfolio/talks/blockstack-workshop.jpg"],
+    icon: "/images/portfolio/icons/Nimbo.png",
+    techStack: ["Blockstack", "Decentralization", "Blockchain"],
+  },
+  {
+    id: "serverless-ember-paas",
+    title: "Serverless Web App with Node.js, Ember.js and PaaS Services",
+    section: "talks",
+    category: "Demo",
+    role: "🎙️ Expositor",
+    circa: "Sep 2016",
+    venue: "Nimbo (Ecaresoft)",
+    url: "https://www.youtube.com/watch?v=Iy_9nKa9DMU",
+    links: {
+      video: "https://www.youtube.com/watch?v=Iy_9nKa9DMU",
+    },
+    description:
+      "A short walkthrough of a serverless CMS and blog built from free PaaS services (Airtable, Hyperdev, Surge.sh) with Ember.js and Node.js, written up on The Backlog by Nimbo-X.",
+    images: ["/images/portfolio/talks/serverless-ember-paas.jpg"],
+    icon: "/images/portfolio/icons/Nimbo.png",
+    techStack: ["Ember.js", "Node.js", "Airtable", "Surge.sh"],
+  },
+  {
+    id: "ember-postgrest-talk",
+    title: "Ember PostgREST Dynamic UI",
+    section: "talks",
+    category: "Talk",
+    role: "🎙️ Expositor",
+    circa: "Jul 2016",
+    venue: "Ecaresoft Hack Week",
+    url: "https://www.youtube.com/watch?v=BJz3ROHPwKU",
+    links: {
+      video: "https://www.youtube.com/watch?v=BJz3ROHPwKU",
+    },
+    description:
+      "My Hack Week project at Ecaresoft: a dynamic UI powered by PostgREST and Ember Formly. See also the ember-postgrest-dynamic-ui project.",
+    images: ["/images/portfolio/talks/ember-postgrest-talk.jpg"],
+    icon: "/images/portfolio/icons/Nimbo.png",
+    techStack: ["Ember.js", "PostgREST", "PostgreSQL"],
   },
 ];
 

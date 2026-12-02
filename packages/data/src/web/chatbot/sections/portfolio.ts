@@ -14,6 +14,7 @@ function mapPortfolioItem(item: PortfolioItem): PortfolioSectionItem {
     role: item.role,
     description: item.description,
     circa: item.circa,
+    venue: item.venue,
     url: item.url,
     techStack: item.techStack,
     links: item.links,

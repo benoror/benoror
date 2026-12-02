@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Pin, Rss, Video } from "lucide-react"
+import { Check, ChevronDown, Pin, Rss, Video } from "lucide-react"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import OutrunGrid from "@/components/outrun-hero-background"
@@ -11,7 +11,17 @@ import { PlatformIcon } from "@/components/ui/platform-icon"
 import { LINKS } from "@workspace/data/shared/profile"
 import { useAppTheme } from "@/hooks/use-app-theme"
 import type { AggregatedFeed, AggregatedFeedItem } from "@/lib/feed"
-import { detectFeedPlatform, getFeedPlatformLabel } from "@/lib/feed/platform"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@workspace/ui/components/dropdown-menu"
+import { detectFeedPlatform, getFeedPlatformLabel, type FeedPlatform } from "@/lib/feed/platform"
+import type { FeedSourceOption } from "@/lib/feed/filter"
+import { getFilterTextClasses, getFilterTriggerClass } from "@/lib/theme/filter-chip"
 import { getClasses } from "./feed-page.theme"
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
@@ -136,13 +146,83 @@ type FeedPagination = {
   totalItems: number
 }
 
-const getPageHref = (page: number) => (page <= 1 ? "/feed" : `/feed?page=${page}`)
+type FeedSourceFilter = {
+  options: FeedSourceOption[]
+  active: FeedPlatform | null
+  totalItems: number
+}
+
+const getFeedHref = (page: number, source: FeedPlatform | null) => {
+  const params = new URLSearchParams()
+  if (source) params.set("source", source)
+  if (page > 1) params.set("page", String(page))
+  const query = params.toString()
+  return query ? `/feed?${query}` : "/feed"
+}
+
+function FeedSourceFilterControls({ filter }: { filter: FeedSourceFilter }) {
+  const { themeKind } = useAppTheme()
+  const text = getFilterTextClasses(themeKind)
+
+  if (filter.options.length < 2) return null
+
+  const activeOption = filter.options.find((option) => option.platform === filter.active)
+  const triggerLabel = activeOption ? `Source: ${activeOption.label}` : "Source: All"
+
+  const itemClass = `flex items-center gap-2 ${text.item}`
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          aria-label={`Filter feed by source, currently ${activeOption ? activeOption.label : "All"}`}
+          className={getFilterTriggerClass(themeKind, filter.active !== null)}
+        >
+          {triggerLabel}
+          <ChevronDown className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className={`z-80 max-h-80 w-64 overflow-y-auto ${text.menu}`}>
+        <DropdownMenuLabel>Source</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild className={itemClass}>
+          <Link href={getFeedHref(1, null)} scroll={false} aria-current={filter.active === null ? "true" : undefined}>
+            <span className="flex h-4 w-4 items-center justify-center" aria-hidden="true">
+              {filter.active === null ? <Check className="h-3.5 w-3.5" /> : null}
+            </span>
+            <span className="flex-1">All</span>
+            <span className="text-xs opacity-70">{filter.totalItems}</span>
+          </Link>
+        </DropdownMenuItem>
+        {filter.options.map((option) => (
+          <DropdownMenuItem key={option.platform} asChild className={itemClass}>
+            <Link
+              href={getFeedHref(1, option.platform)}
+              scroll={false}
+              aria-current={filter.active === option.platform ? "true" : undefined}
+            >
+              <span className="flex h-4 w-4 items-center justify-center" aria-hidden="true">
+                {filter.active === option.platform ? <Check className="h-3.5 w-3.5" /> : null}
+              </span>
+              <PlatformIcon platform={option.platform} size={16} />
+              <span className="flex-1 truncate">{option.label}</span>
+              <span className="text-xs opacity-70">{option.count}</span>
+            </Link>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
 
 function FeedPaginationControls({
   pagination,
+  source,
   classes,
 }: {
   pagination: FeedPagination
+  source: FeedPlatform | null
   classes: ReturnType<typeof getClasses>
 }) {
   if (pagination.totalPages <= 1) {
@@ -152,7 +232,7 @@ function FeedPaginationControls({
   return (
     <nav aria-label="Feed pagination" className="flex flex-wrap items-center justify-between gap-3 pt-2">
       <Link
-        href={getPageHref(Math.max(1, pagination.currentPage - 1))}
+        href={getFeedHref(Math.max(1, pagination.currentPage - 1), source)}
         aria-disabled={pagination.currentPage <= 1}
         className={`text-sm underline underline-offset-4 ${pagination.currentPage <= 1 ? "pointer-events-none opacity-50" : classes.link}`}
       >
@@ -164,7 +244,7 @@ function FeedPaginationControls({
       </span>
 
       <Link
-        href={getPageHref(Math.min(pagination.totalPages, pagination.currentPage + 1))}
+        href={getFeedHref(Math.min(pagination.totalPages, pagination.currentPage + 1), source)}
         aria-disabled={pagination.currentPage >= pagination.totalPages}
         className={`text-sm underline underline-offset-4 ${pagination.currentPage >= pagination.totalPages ? "pointer-events-none opacity-50" : classes.link}`}
       >
@@ -174,7 +254,15 @@ function FeedPaginationControls({
   )
 }
 
-export function FeedPageClient({ feed, pagination }: { feed: AggregatedFeed; pagination: FeedPagination }) {
+export function FeedPageClient({
+  feed,
+  pagination,
+  sourceFilter,
+}: {
+  feed: AggregatedFeed
+  pagination: FeedPagination
+  sourceFilter: FeedSourceFilter
+}) {
   const { themeKind } = useAppTheme()
   const classes = getClasses(themeKind)
   const sourceById = new Map(feed.sources.map((source) => [source.id, source]))
@@ -208,9 +296,14 @@ export function FeedPageClient({ feed, pagination }: { feed: AggregatedFeed; pag
             </div>
 
             <div className="space-y-4">
-              <h2 className={`text-2xl font-semibold tracking-tight ${classes.heading}`}>Latest Items</h2>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className={`text-2xl font-semibold tracking-tight ${classes.heading}`}>Latest Items</h2>
+                <FeedSourceFilterControls filter={sourceFilter} />
+              </div>
               {feed.items.length === 0 ? (
-                <p className={classes.body}>No feed items available right now.</p>
+                <p className={classes.body}>
+                  {sourceFilter.active ? "Nothing from this source yet." : "No feed items available right now."}
+                </p>
               ) : (
                 <>
                   <ul className="space-y-3">
@@ -227,7 +320,7 @@ export function FeedPageClient({ feed, pagination }: { feed: AggregatedFeed; pag
                       )
                     })}
                   </ul>
-                  <FeedPaginationControls pagination={pagination} classes={classes} />
+                  <FeedPaginationControls pagination={pagination} source={sourceFilter.active} classes={classes} />
                 </>
               )}
             </div>

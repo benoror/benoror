@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { ExternalLink, Github, Youtube, ClipboardPlus } from "lucide-react"
+import { ExternalLink, Github, Youtube, ClipboardPlus, Presentation } from "lucide-react"
 import type { PortfolioItem } from "@workspace/data/web/portfolio"
 import ImageSlider from "./image-slider"
 import { Badge } from "@workspace/ui/components/badge"
@@ -101,6 +101,7 @@ export default function PortfolioCard({ item, prioritizeImage = false }: Portfol
         >
           <a href={item.url} target="_blank" className="hover:no-underline">{item.title}</a>
         </h3>
+        {item.venue ? <p className={`-mt-2 text-xs font-medium ${classes.venue}`}>{item.venue}</p> : null}
         <p className={`text-sm leading-relaxed line-clamp-2 min-h-[2.8rem] ${classes.description}`}>{item.description}</p>
 
         <div className="flex flex-wrap gap-2">
@@ -113,7 +114,7 @@ export default function PortfolioCard({ item, prioritizeImage = false }: Portfol
 
         <div className={`flex justify-between pt-3 border-t mt-3 ${classes.divider}`}>
           <div className="flex space-x-3">
-            {item.url && (
+            {item.url && item.url !== item.links?.video && (
               <a
                 href={item.url}
                 target="_blank"
@@ -135,6 +136,17 @@ export default function PortfolioCard({ item, prioritizeImage = false }: Portfol
                 <Github size={18} />
               </a>
             )}
+            {item?.links?.slides && item.links.slides !== item.url && (
+              <a
+                href={item.links.slides}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`transition-colors ${classes.link}`}
+                aria-label={`Slides for ${item.title}`}
+              >
+                <Presentation size={18} />
+              </a>
+            )}
             {item?.links?.video && (
               <a
                 href={item?.links?.video}
@@ -146,6 +158,19 @@ export default function PortfolioCard({ item, prioritizeImage = false }: Portfol
                 <Youtube size={18} />
               </a>
             )}
+            {item?.links?.videos?.map((video) => (
+              <a
+                key={video.url}
+                href={video.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`transition-colors ${classes.link}`}
+                aria-label={`Video: ${video.label}`}
+                title={video.label}
+              >
+                <Youtube size={18} />
+              </a>
+            ))}
             {item?.links?.other && (
               <a
                 href={item?.links?.other}

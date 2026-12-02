@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { getAggregatedFeed } from "@/lib/feed"
+import { filterFeedItemsByPlatform, getFeedSourceOptions, isFeedPlatform } from "@/lib/feed/filter"
 import { FeedPageClient } from "./feed-page.client"
 
 export const metadata: Metadata = {
@@ -33,6 +34,7 @@ const ITEMS_PER_PAGE = 10
 type FeedPageProps = {
   searchParams?: Promise<{
     page?: string
+    source?: string
   }>
 }
 
@@ -47,7 +49,11 @@ export default async function FeedPage({ searchParams }: FeedPageProps) {
   const feed = await getAggregatedFeed()
   const resolvedSearchParams = await searchParams
   const requestedPage = toPositiveInt(resolvedSearchParams?.page) ?? 1
-  const totalPages = Math.max(1, Math.ceil(feed.items.length / ITEMS_PER_PAGE))
+  const sourceOptions = getFeedSourceOptions(feed.items)
+  const requestedSource = resolvedSearchParams?.source
+  const activeSource = isFeedPlatform(requestedSource, sourceOptions) ? requestedSource : null
+  const filteredItems = filterFeedItemsByPlatform(feed.items, activeSource)
+  const totalPages = Math.max(1, Math.ceil(filteredItems.length / ITEMS_PER_PAGE))
   const currentPage = Math.min(requestedPage, totalPages)
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE
   const endIndex = startIndex + ITEMS_PER_PAGE
@@ -56,14 +62,15 @@ export default async function FeedPage({ searchParams }: FeedPageProps) {
     <FeedPageClient
       feed={{
         ...feed,
-        items: feed.items.slice(startIndex, endIndex),
+        items: filteredItems.slice(startIndex, endIndex),
       }}
       pagination={{
         currentPage,
         totalPages,
         itemsPerPage: ITEMS_PER_PAGE,
-        totalItems: feed.items.length,
+        totalItems: filteredItems.length,
       }}
+      sourceFilter={{ options: sourceOptions, active: activeSource, totalItems: feed.items.length }}
     />
   )
 }

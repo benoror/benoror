@@ -106,7 +106,7 @@ export interface ResumeSectionData {
 
 export type PortfolioSectionItem = Pick<
   PortfolioItem,
-  "id" | "title" | "category" | "role" | "description" | "circa" | "url" | "techStack" | "links"
+  "id" | "title" | "category" | "role" | "description" | "circa" | "venue" | "url" | "techStack" | "links"
 >;
 
 export interface PortfolioSectionData {

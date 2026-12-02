@@ -25,6 +25,11 @@ export function getClasses(themeKind: AppThemeKind) {
       dark: "text-sky-50 hover:text-sky-200",
       light: "text-sky-900 hover:text-sky-700",
     }),
+    venue: pickThemeValue(themeKind, {
+      outrun: "text-cyan-300",
+      dark: "text-sky-300",
+      light: "text-sky-600",
+    }),
     description: pickThemeValue(themeKind, {
       outrun: "text-sky-100/95",
       dark: "text-sky-100",

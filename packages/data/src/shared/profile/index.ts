@@ -33,9 +33,19 @@ export const LINKS = {
   },
   resume_pdf: {
     url: isProductionDeployment
-      ? "https://resume.benoror.com/Ben%20Orozco%20-%20Resume.pdf"
-      : "http://localhost:3001/Ben%20Orozco%20-%20Resume.pdf",
+      ? "https://resume.benoror.com/pdf/Ben%20Orozco%20-%20Resume.pdf"
+      : "http://localhost:3001/pdf/Ben%20Orozco%20-%20Resume.pdf",
     legend: "Resume (PDF)",
+  },
+  cover_letter: {
+    url: isProductionDeployment ? "https://resume.benoror.com/cover-letter" : "http://localhost:3001/cover-letter",
+    legend: "Cover Letter",
+  },
+  cover_letter_pdf: {
+    url: isProductionDeployment
+      ? "https://resume.benoror.com/pdf/Ben%20Orozco%20-%20Cover%20Letter.pdf"
+      : "http://localhost:3001/pdf/Ben%20Orozco%20-%20Cover%20Letter.pdf",
+    legend: "Cover Letter (PDF)",
   },
   resume_markdown: {
     url: isProductionDeployment ? "https://resume.benoror.com/resume.md" : "http://localhost:3001/resume.md",

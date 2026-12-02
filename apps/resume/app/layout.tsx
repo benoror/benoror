@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     canonical: "/",
     types: {
       "text/markdown": "/resume.md",
-      "application/pdf": "/Ben%20Orozco%20-%20Resume.pdf",
+      "application/pdf": "/pdf/Ben%20Orozco%20-%20Resume.pdf",
     },
   },
   openGraph: {

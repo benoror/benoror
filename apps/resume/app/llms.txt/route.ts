@@ -11,6 +11,8 @@ function buildLlmsTxt(): string {
     `- HTML resume: ${LINKS.resume.url}`,
     `- Markdown resume: ${LINKS.resume_markdown.url}`,
     `- PDF resume: ${LINKS.resume_pdf.url}`,
+    `- HTML cover letter: ${LINKS.cover_letter.url}`,
+    `- PDF cover letter: ${LINKS.cover_letter_pdf.url}`,
     "",
     "Navigation anchors for sections:",
     `- About: ${LINKS.resume.url}#about`,

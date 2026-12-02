@@ -98,6 +98,8 @@ export interface ResumeSectionData {
     recipient?: string;
     summary?: string;
     keyThemes: string[];
+    pageUrl?: string;
+    pdfUrl?: string;
   };
   variants: ResumeChatbotVariant[];
 }

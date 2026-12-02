@@ -1,5 +1,6 @@
 import { ABOUT, COMPANIES, EDUCATION, LANGUAGES, SKILLS } from "../../../resume/index.js";
 import { BASE_COVER_LETTER } from "../../../resume/cover-letters.js";
+import { LINKS } from "../../../shared/profile/index.js";
 import { getResumeDocument, RESUME_VARIANTS } from "../../../resume/variants/index.js";
 import type { IAchievement, IRole, ISkill } from "../../../resume/schema.js";
 import type {
@@ -168,6 +169,8 @@ export function buildResumeSection(): ChatbotSection {
         recipient: BASE_COVER_LETTER.recipient,
         summary: BASE_COVER_LETTER.summary,
         keyThemes: BASE_COVER_LETTER.paragraphs,
+        pageUrl: LINKS.cover_letter.url,
+        pdfUrl: LINKS.cover_letter_pdf.url,
       },
       variants,
     },

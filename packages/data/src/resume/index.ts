@@ -8,13 +8,13 @@ const ABOUT: IResumeAbout = {
   header: 'Hands-on Engineering Leader & Builder · CTO / VP Engineering · Agentic Engineering & DDD · 15+ years shipping · Founder (BaseQL, acquired)',
   location: 'Monterrey, MX 🇲🇽',
   public_email: gmailAlias(PERSONAL.private_email, 'cv'),
-  about_me: `I've spent 15+ years building software products and the teams behind them, from bootstrapped startups to growth-stage platforms. Right now at Trivelta, I lead the backoffice teams, highlighting MCP/AI engineering and moving our data workloads from AWS Athena to ClickHouse (OLAP): 60x faster, 10x cheaper, saving roughly $50k/month.
+  about_me: `I've spent 15+ years building software products and the teams behind them, from bootstrapped startups to growth-stage platforms. Right now at Trivelta, I lead the backoffice teams, highlighting AI engineering including MCP connectors and moving our data workloads from AWS Athena to ClickHouse (OLAP): 60x faster, 10x cheaper, saving roughly $50k/month.
 
-At Apptegy, I spent nearly six years, almost five as VP of Engineering, scaling a distributed org of 140+ engineers across the US and Mexico through Series C, and led the org-wide rollout of AI-assisted engineering. Earlier, I was CTO at HealthTree and Ecaresoft (Nimbo), and founded BaseQL, a developer tool acquired in 2024.
+At Apptegy, I spent nearly six years, almost five as VP of Engineering, scaling a distributed org of 140+ engineers across the US and Mexico through Series C, and led the org-wide rollout of AI-assisted engineering tools. Earlier, I was CTO at HealthTree and Ecaresoft (Nimbo), and founded BaseQL, a developer tool acquired in 2024.
 
 Today I lead engineering teams while staying hands-on with code and architecture, especially around agentic workflows: pushing the domain language into the codebases (DDD) and building verification loops so AI agents ship reliable software alongside engineers.
 
-What I care about: teams that own problems instead of following steps, simplicity that scales, and shipping things people actually use.`
+What I care about: people-first technical leadership, teams that own problems instead of following steps, simplicity that scales, and shipping things users actually use.`
 };
 
 const COMPANIES = [

@@ -5,7 +5,7 @@ import { APPTEGY, BASEQL, BROKERLIT, COTIZAHOY, ECARESOFT, HEALTHTREE, NICMX, OP
 
 const ABOUT: IResumeAbout = {
   name: PERSONAL.short_name,
-  header: 'Hands-on Engineering Leader & Builder · CTO / VP Engineering · Agentic Engineering & DDD · 15+ years shipping · Founder (BaseQL, acquired)',
+  header: 'Hands-on Engineering Leader & Builder · Founder · CTO / VP Engineering · Agentic Engineering & DDD · 15+ years shipping',
   location: 'Monterrey, MX 🇲🇽',
   public_email: gmailAlias(PERSONAL.private_email, 'cv'),
   about_me: `I've spent 15+ years building software products and the teams behind them, from bootstrapped startups to growth-stage platforms. Right now at Trivelta, I lead the backoffice teams, highlighting AI engineering including MCP connectors and moving our data workloads from AWS Athena to ClickHouse (OLAP): 60x faster, 10x cheaper, saving roughly $50k/month.

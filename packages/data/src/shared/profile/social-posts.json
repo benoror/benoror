@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-09",
+    "platform": "linkedin",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536558689357287425/",
+    "title": "Making intent checkable",
+    "alsoOn": [
+      "https://x.com/benoror/status/2130792051528896750"
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "platform": "linkedin",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535001668090830848/",
+    "title": "Feature flags are semantic complexity, not implementation complexity",
+    "alsoOn": [
+      "https://x.com/benoror/status/2129008809519845692"
+    ]
+  },
+  {
     "date": "2026-11-17",
     "platform": "linkedin",
     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7528495887443054594/",

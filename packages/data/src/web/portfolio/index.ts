@@ -62,9 +62,10 @@ export const projectsItems: PortfolioItem[] = [
     techStack: ["Go", "WhatsApp", "JSONL", "Local-first", "Open Source"],
     links: {
       github: "https://github.com/benoror/wabridge",
-      other: "https://github.com/benoror/wabridge/releases/tag/v0.0.1-alpha",
       video:
         "https://github.com/benoror/wabridge/raw/main/docs/media/wabridge-v0.0.1-alpha-wake-loop-grok-example-square.mp4",
+      other:
+        "https://benoror.bearblog.dev/wabridge-beta-whatsapp-for-ai-agents-that-sleep/",
     },
   },
   {

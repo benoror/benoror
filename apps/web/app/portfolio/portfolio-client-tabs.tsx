@@ -17,19 +17,24 @@ import { motion } from "framer-motion"
 import { useAppTheme } from "@/hooks/use-app-theme"
 import { getClasses } from "./portfolio-page.theme"
 
-type PortfolioTab = "projects" | "publications" | "talks"
+/** Canonical portfolio tabs. Legacy `talks` / `publications` query values map to Media. */
+type PortfolioTab = "projects" | "media"
 
 const DEFAULT_TAB: PortfolioTab = "projects"
-const isPortfolioTab = (value: string | null): value is PortfolioTab =>
-  value === "projects" || value === "publications" || value === "talks"
+const MEDIA_TAB_ALIASES = new Set(["media", "talks", "publications"])
+
+const resolvePortfolioTab = (value: string | null): PortfolioTab | null => {
+  if (value === "projects") return "projects"
+  if (value && MEDIA_TAB_ALIASES.has(value)) return "media"
+  return null
+}
 
 interface PortfolioClientTabsProps {
   projects: PortfolioItem[]
-  publications: PortfolioItem[]
-  talks: PortfolioItem[]
+  media: PortfolioItem[]
 }
 
-export default function PortfolioClientTabs({ projects, publications, talks }: PortfolioClientTabsProps) {
+export default function PortfolioClientTabs({ projects, media }: PortfolioClientTabsProps) {
   const { themeKind } = useAppTheme()
   const classes = getClasses(themeKind)
   // The page is prerendered with the default view (all projects). Tab and filters are then restored from the
@@ -40,8 +45,18 @@ export default function PortfolioClientTabs({ projects, publications, talks }: P
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const tabParam = params.get("tab")
-    if (isPortfolioTab(tabParam)) setActiveTab(tabParam)
+    const resolved = resolvePortfolioTab(tabParam)
+    if (resolved) setActiveTab(resolved)
     setFilters(parseFilters(params))
+    // Canonicalize legacy ?tab=talks|publications to ?tab=media without losing filters.
+    if (tabParam === "talks" || tabParam === "publications") {
+      const query = serializeFilters(parseFilters(params), "media", DEFAULT_TAB)
+      window.history.replaceState(
+        null,
+        "",
+        query ? `${window.location.pathname}?${query}` : window.location.pathname,
+      )
+    }
   }, [])
 
   const syncUrl = (tab: PortfolioTab, next: PortfolioFilters) => {
@@ -49,7 +64,7 @@ export default function PortfolioClientTabs({ projects, publications, talks }: P
     window.history.replaceState(null, "", query ? `${window.location.pathname}?${query}` : window.location.pathname)
   }
 
-  const itemsByTab: Record<PortfolioTab, PortfolioItem[]> = { projects, publications, talks }
+  const itemsByTab: Record<PortfolioTab, PortfolioItem[]> = { projects, media }
   const tabItems = itemsByTab[activeTab]
   const facetOptions = useMemo(() => getFacetOptions(tabItems), [tabItems])
   const filteredItems = useMemo(() => applyFilters(tabItems, filters), [tabItems, filters])
@@ -66,9 +81,8 @@ export default function PortfolioClientTabs({ projects, publications, talks }: P
   const handleClear = () => handleFiltersChange(EMPTY_FILTERS)
 
   const tabs = [
-    { id: "projects", label: "Projects", count: projects.length },
-    { id: "talks", label: "Talks", count: talks.length },
-    { id: "publications", label: "Publications", count: publications.length },
+    { id: "projects" as const, label: "Projects", count: projects.length },
+    { id: "media" as const, label: "Media", count: media.length },
   ]
 
   return (
@@ -82,7 +96,7 @@ export default function PortfolioClientTabs({ projects, publications, talks }: P
             {tabs.map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => handleTabChange(tab.id as PortfolioTab)}
+                onClick={() => handleTabChange(tab.id)}
                 aria-pressed={activeTab === tab.id}
                 className={classes.tab(activeTab === tab.id)}
               >

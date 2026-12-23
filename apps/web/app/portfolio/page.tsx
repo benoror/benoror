@@ -5,13 +5,15 @@ import PortfolioClientTabs from "./portfolio-client-tabs" // New client componen
 
 export default function PortfolioPage() {
   const projects = portfolioItems.filter((item) => item.section === "projects")
-  const publications = portfolioItems.filter((item) => item.section === "publications")
-  const talks = portfolioItems.filter((item) => item.section === "talks")
+  // Media folds talks + publications; item.section stays talks|publications for data/chatbot.
+  const media = portfolioItems.filter(
+    (item) => item.section === "talks" || item.section === "publications",
+  )
 
   return (
     <main className="min-h-screen flex flex-col"> {/* Classes handled by client component now */}
       <Navbar />
-      <PortfolioClientTabs projects={projects} publications={publications} talks={talks} />
+      <PortfolioClientTabs projects={projects} media={media} />
       <Footer />
     </main>
   )

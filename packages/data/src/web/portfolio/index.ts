@@ -1,3 +1,38 @@
+export type PortfolioVersion = {
+  version: string;
+  date?: string;
+  status?: string;
+  notes: string;
+  /** Optional bullet highlights shown inside a version tab panel. */
+  highlights?: string[];
+  url?: string;
+  urlLabel?: string;
+};
+
+export type PortfolioSpec = {
+  label: string;
+  value: string;
+};
+
+export type PortfolioGalleryImage = {
+  src: string;
+  alt: string;
+  caption: string;
+  /** Intrinsic pixel size so mixed portrait/landscape tiles keep natural aspect. */
+  width: number;
+  height: number;
+};
+
+export type PortfolioModel3D = {
+  label: string;
+  src: string;
+  format?: "glb" | "gltf" | "stl";
+  version?: string;
+  fileSize?: string;
+  dimensions?: string;
+  note?: string;
+};
+
 export type PortfolioItem = {
   id: string;
   title: string;
@@ -22,27 +57,211 @@ export type PortfolioItem = {
   };
   role: string;
   section: "projects" | "publications" | "talks";
+  /** Optional status badge shown on the detail page only (e.g. "v0.0.2-alpha · CAD only"). */
+  status?: string;
+  /** Optional version history for the detail page. */
+  versions?: PortfolioVersion[];
+  /** Optional compact specs for the detail page. */
+  specs?: PortfolioSpec[];
+  /**
+   * Optional captioned gallery for the detail page (full-frame object-contain).
+   * When set, the detail page prefers this over the legacy multi-image slider.
+   */
+  gallery?: PortfolioGalleryImage[];
+  /** Optional click-to-load interactive 3D models for the detail page. */
+  models3d?: PortfolioModel3D[];
 };
 
 export const projectsItems: PortfolioItem[] = [
   {
-    id: "pursuit-of-polymathy",
-    title: "Pursuit of Polymathy",
+    id: "controller-tower",
+    title: "Active 8 Controller Tower",
     section: "projects",
-    category: "Podcast",
-    role: "🎙️ Host",
+    category: "3D Print",
+    role: "🛠️ Maker",
     circa: "2026",
-    url: "https://podcast.benoror.com",
-    images: ["/images/portfolio/pursuit-of-polymathy.jpg"],
-    icon: "/images/portfolio/pursuit-of-polymathy.jpg",
+    images: ["/images/portfolio/controller-tower/cover_16x9.jpg"],
+    imageAlt:
+      "Active 8 Controller Tower top-tier concept illustration (v0.0.2-alpha, CAD only, not a photo of a physical print)",
     description:
-      "An AI-generated podcast where I explore ideas across software, AI, science, and entrepreneurship. Four episodes are available on Spotify, Apple Podcasts, and YouTube.",
-    techStack: ["AI", "Podcasting", "Spotify", "Apple Podcasts", "YouTube"],
-    links: {
-      video: "https://www.youtube.com/playlist?list=PLI5et9ejV-eQ",
-      other:
-        "https://podcasts.apple.com/us/podcast/pursuit-of-polymathy/id6837809487",
-    },
+      "A back-to-back tower that holds and displays 8 game controllers across 4 tiers, with a curved headset rest on top. Fully parametric in build123d and designed for a Bambu Lab P2S Combo so every part fits the 256 mm bed and prints support-free. The current version, v0.0.2-alpha, is CAD-only (not yet sliced or physically printed), with fit checked in CAD using controller stand-ins built from published specs and photos.",
+    techStack: ["3D Printing", "build123d", "Parametric CAD", "Bambu Lab P2S"],
+    status: "v0.0.2-alpha · CAD only",
+    versions: [
+      {
+        version: "v0.0.1-alpha",
+        date: "Dec 20, 2026",
+        status: "Digital baseline",
+        notes:
+          "First parametric tower baseline. Digital only: unsliced and not physically printed. Boxy fork cradles, plain octagonal spine, flat weighted base, single pyramid top cap, and 12° showcase tilt. Controller fit used estimated envelopes before realistic stand-in checks.",
+        highlights: [
+          "Assembled size: 180 x 238 x 614 mm (W x D x H)",
+          "Showcase tilt: 12°",
+          "Tier pitch: 140 mm",
+          "Boxy forks, plain octagonal spine, pyramid top cap",
+          "Estimated controller envelopes (pre stand-in fit checks)",
+        ],
+        url: "https://drive.google.com/drive/folders/1j_bl82lFObcsNvx0rG3SEpn2ho3WgeLe",
+        urlLabel: "v0.0.1-alpha files (Drive)",
+      },
+      {
+        version: "v0.0.2-alpha",
+        date: "Dec 22, 2026",
+        status: "CAD only",
+        notes:
+          "Locked CAD revision. Still CAD-only: unsliced and not physically printed. Sculpted tapered forks, fluted spine with accent collar rings, stepped plinth, and a 90°-rotated curved U headset rest with a 40 mm taller neck. Renders show colorway S2a; the planned physical print switches Joy-Con spacers to PETG Black while the headset-rest neck stays Silver. Beta follows physical E2E print tests on the Bambu Lab P2S Combo.",
+        highlights: [
+          "Assembled size: 180 x 253 x 645.1 mm (W x D x H)",
+          "Showcase tilt: 20°",
+          "Tier pitch: 124 mm",
+          "Front retention lip: 8.5 mm (sized for 5° Xbox 360 removal clearance)",
+          "Joy-Con spacers: 18 mm with front stop",
+          "Headset rest: 90° curved U, +40 mm neck",
+          "S2a render colorway (PETG Black spine and forks; PLA Silk+ Silver base, collars, spacers, headset rest)",
+          "Print colorway: Joy-Con spacers switch to PETG Black; headset-rest neck stays Silver",
+        ],
+        url: "https://drive.google.com/drive/folders/1Ci6CJGZb8S0VZ7DiyRF4cTYNPSIvrSW6",
+        urlLabel: "v0.0.2-alpha files (Drive)",
+      },
+    ],
+    specs: [
+      {
+        label: "Design",
+        value: "Parametric build123d (Python), params.py single source of truth",
+      },
+      { label: "Layout", value: "Back-to-back, 4 tiers, 8 controllers" },
+      {
+        label: "Front (bottom to top)",
+        value:
+          "Switch 2 Pro, 8BitDo Pro 2, Wii Classic Controller Pro, Switch 1 Joy-Con Grip",
+      },
+      {
+        label: "Back (bottom to top)",
+        value:
+          "Switch 1 Pro, Wii U Pro, Xbox 360 Wireless, Switch 2 Joy-Con 2 Grip",
+      },
+      {
+        label: "Top",
+        value: "Curved U headset rest turned 90°, 40 mm taller neck",
+      },
+      { label: "Showcase tilt", value: "20°" },
+      {
+        label: "Front retention lip",
+        value: "8.5 mm (sized for 5° Xbox 360 removal clearance)",
+      },
+      {
+        label: "Joy-Con spacers",
+        value:
+          "18 mm with front stop (reduces forward slide from ~27 mm to 3.2 mm / 2.6 mm)",
+      },
+      { label: "Tier spacing", value: "124 mm" },
+      {
+        label: "Render colorway (S2a)",
+        value:
+          "PETG Black spine & forks; PLA Silk+ Silver base, collars, spacers & headset rest",
+      },
+      {
+        label: "Planned print colorway",
+        value:
+          "Same S2a, except Joy-Con spacers in PETG Black (headset-rest neck stays Silver)",
+      },
+      {
+        label: "Assembled size",
+        value: "180.0 × 253.0 × 645.1 mm (W × D × H)",
+      },
+      {
+        label: "Printer & fit",
+        value:
+          "Bambu Lab P2S Combo; all parts fit 256 mm bed, support-free, zero CAD clashes",
+      },
+      {
+        label: "Assembly",
+        value:
+          "Gravity and friction fit, no screws or glue; ~330 cm³ ballast pocket in base",
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/portfolio/controller-tower/closeup_top_20deg_v1_a_share.jpg",
+        alt: "Concept illustration, top tier closeup, not a photo of a physical print",
+        caption:
+          "Concept illustration, top tier closeup, not a photo of a physical print",
+        width: 1600,
+        height: 1280,
+      },
+      {
+        src: "/images/portfolio/controller-tower/closeup_top_20deg_v1_b_share.jpg",
+        alt: "Concept illustration, alternate top tier closeup, not a photo of a physical print",
+        caption:
+          "Concept illustration, alternate top tier closeup, not a photo of a physical print",
+        width: 1600,
+        height: 1280,
+      },
+      {
+        src: "/images/portfolio/controller-tower/full_three_quarter_S2a.png",
+        alt: "CAD render, front three-quarter view (S2a colorway)",
+        caption: "CAD render, front three-quarter view (S2a colorway)",
+        width: 1100,
+        height: 1700,
+      },
+      {
+        src: "/images/portfolio/controller-tower/back_three_quarter_S2a.png",
+        alt: "CAD render, back three-quarter view (S2a colorway)",
+        caption: "CAD render, back three-quarter view (S2a colorway)",
+        width: 1100,
+        height: 1700,
+      },
+      {
+        src: "/images/portfolio/controller-tower/top_tier_closeup_S2a.png",
+        alt: "CAD render, top tier closeup (S2a colorway)",
+        caption: "CAD render, top tier closeup (S2a colorway)",
+        width: 1800,
+        height: 1500,
+      },
+      {
+        src: "/images/portfolio/controller-tower/hero_20deg_v1_a_share.jpg",
+        alt: "Concept illustration, front view, not a photo of a physical print",
+        caption:
+          "Concept illustration, front view, not a photo of a physical print",
+        width: 1600,
+        height: 2400,
+      },
+      {
+        src: "/images/portfolio/controller-tower/hero_20deg_v1_b_share.jpg",
+        alt: "Concept illustration, alternate front angle, not a photo of a physical print",
+        caption:
+          "Concept illustration, alternate front angle, not a photo of a physical print",
+        width: 1067,
+        height: 1600,
+      },
+      {
+        src: "/images/portfolio/controller-tower/hero_back_20deg_v1_a_share.jpg",
+        alt: "Concept illustration, back view, not a photo of a physical print",
+        caption:
+          "Concept illustration, back view, not a photo of a physical print",
+        width: 1600,
+        height: 2400,
+      },
+      {
+        src: "/images/portfolio/controller-tower/hero_back_20deg_v1_b_share.jpg",
+        alt: "Concept illustration, alternate back angle, not a photo of a physical print",
+        caption:
+          "Concept illustration, alternate back angle, not a photo of a physical print",
+        width: 1600,
+        height: 2400,
+      },
+    ],
+    models3d: [
+      {
+        label: "Active 8 Controller Tower (assembly)",
+        src: "/models/controller-tower/controller_tower_v0.0.2-alpha.glb",
+        format: "glb",
+        version: "v0.0.2-alpha",
+        fileSize: "1.6 MB",
+        dimensions: "180 x 253 x 645.1 mm",
+        note: "Locked CAD assembly in print colorway (PETG Black and PLA Silk+ Silver).",
+      },
+    ],
   },
   {
     id: "wabridge",
@@ -386,6 +605,7 @@ export const talksItems: PortfolioItem[] = [
     category: "Talk",
     role: "🎙️ Expositor",
     circa: "2023",
+    venue: "Rotary Club",
     url: "https://slides.com/benoror/cryptomonedasrotary",
     links: {
       other: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7097279672626864128/",
@@ -463,6 +683,7 @@ export const talksItems: PortfolioItem[] = [
     category: "Talk",
     role: "🎙️ Expositor",
     circa: "2020",
+    venue: "Apptegy",
     url: "https://docs.google.com/presentation/d/1NoKRGYIL5W_yuAcLBjnwaE9pY3SSEKCAftRqam0puPM/edit?usp=sharing",
     description:
       "Re-architecting Apptegy's multi-channel school alerting engine for COVID-era crisis response and 12x+ growth — extracting a Rails Outpost relay (Citadel pattern) with Sidekiq priority queues, provider adapters (Twilio, Sendgrid, push, social), translation/TTS pipelines, and async analytics webhooks. Cut critical SMS delivery from 30+ minutes to ~30 seconds (~60x throughput).",
@@ -546,6 +767,7 @@ export const talksItems: PortfolioItem[] = [
     category: "Talk",
     role: "🎙️ Expositor",
     circa: "2018",
+    venue: "FIETS Expo",
     url: "https://docs.google.com/presentation/d/1FXGuXHmGeYZS_PDIT9KlvQVDfr6AhLkifOqBvlaoXw8/edit?usp=sharing",
     links: {
       video: "https://youtu.be/OJasOQlvGYs",
@@ -617,6 +839,25 @@ export const talksItems: PortfolioItem[] = [
 ];
 
 export const publicationsItems: PortfolioItem[] = [
+  {
+    id: "pursuit-of-polymathy",
+    title: "Pursuit of Polymathy",
+    section: "publications",
+    category: "Podcast",
+    role: "🎙️ Host",
+    circa: "2026",
+    url: "https://podcast.benoror.com",
+    images: ["/images/portfolio/pursuit-of-polymathy.jpg"],
+    icon: "/images/portfolio/pursuit-of-polymathy.jpg",
+    description:
+      "An AI-generated podcast where I explore ideas across software, AI, science, and entrepreneurship. Four episodes are available on Spotify, Apple Podcasts, and YouTube.",
+    techStack: ["AI", "Podcasting", "Spotify", "Apple Podcasts", "YouTube"],
+    links: {
+      video: "https://www.youtube.com/playlist?list=PLI5et9ejV-eQ",
+      other:
+        "https://podcasts.apple.com/us/podcast/pursuit-of-polymathy/id6837809487",
+    },
+  },
   {
     id: "mba-thesis",
     title: "Balanced Scorecard in SAP BO Design Studio & HANA",

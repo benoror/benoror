@@ -1,5 +1,7 @@
 "use client"
 
+import { useState } from "react"
+import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "next/link"
 import {
@@ -14,7 +16,13 @@ import {
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import OutrunGrid from "@/components/outrun-hero-background"
-import ImageSlider from "@/components/portfolio/image-slider"
+import ImageSlider, { type ImageSliderSlide } from "@/components/portfolio/image-slider"
+import VersionTabs from "@/components/portfolio/version-tabs"
+
+const ModelViewer3D = dynamic(
+  () => import("@/components/portfolio/model-viewer-3d"),
+  { ssr: false },
+)
 import { Badge } from "@workspace/ui/components/badge"
 import { useAppTheme } from "@/hooks/use-app-theme"
 import { getClasses } from "../../podcast/podcast-page.theme"
@@ -123,6 +131,48 @@ function collectExternalLinks(item: PortfolioItem): ExternalLinkItem[] {
   return links
 }
 
+function buildHeroSlides(item: PortfolioItem): ImageSliderSlide[] {
+  const coverAlt = item.imageAlt ?? item.title
+  const coverSrc = item.images[0]
+
+  if (item.gallery && item.gallery.length > 0) {
+    const gallerySlides: ImageSliderSlide[] = item.gallery.map((image) => ({
+      src: image.src,
+      alt: image.alt,
+      caption: image.caption,
+      fit: "contain",
+    }))
+
+    const coverAlreadyInGallery = coverSrc
+      ? item.gallery.some((image) => image.src === coverSrc)
+      : false
+
+    if (coverSrc && !coverAlreadyInGallery) {
+      return [
+        {
+          src: coverSrc,
+          alt: coverAlt,
+          caption: coverAlt,
+          fit: "cover",
+        },
+        ...gallerySlides,
+      ]
+    }
+
+    return gallerySlides
+  }
+
+  if (item.images.length > 1) {
+    return item.images.map((src, index) => ({
+      src,
+      alt: coverAlt,
+      fit: index === 0 ? "cover" : "contain",
+    }))
+  }
+
+  return []
+}
+
 export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) {
   const { themeKind } = useAppTheme()
   const classes = getClasses(themeKind)
@@ -132,8 +182,14 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
   const directVideo = isDirectVideoUrl(item.links?.video) ? item.links?.video : undefined
   const slidesEmbedUrl = getSlidesEmbedUrl(item.links?.slides ?? item.url)
   const externalLinks = collectExternalLinks(item)
-  const galleryImages = item.images.length > 1 ? item.images : []
+  const heroSlides = buildHeroSlides(item)
+  const useHeroSlider = heroSlides.length > 1
+  const [heroIndex, setHeroIndex] = useState(0)
+  const activeCaption = useHeroSlider ? heroSlides[heroIndex]?.caption : undefined
   const metaParts = [item.category, item.venue, item.circa, item.role].filter(Boolean)
+  const versions = item.versions ?? []
+  const specs = item.specs ?? []
+  const models3d = item.models3d ?? []
 
   return (
     <main className={`min-h-screen flex flex-col ${classes.page}`}>
@@ -152,7 +208,34 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
             </Link>
 
             <article className="space-y-10">
-              {cover ? (
+              {useHeroSlider ? (
+                <div className="space-y-3">
+                  <div
+                    className={`relative aspect-video w-full overflow-hidden rounded-2xl ring-1 ${classes.coverRing}`}
+                  >
+                    <ImageSlider
+                      slides={heroSlides}
+                      alt={coverAlt}
+                      autoplayInterval={2500}
+                      className="h-full"
+                      prioritizeFirstImage
+                      showControls
+                      fit="cover"
+                      sizes="(min-width: 1024px) 72rem, 100vw"
+                      requireInteractionForAutoplay={false}
+                      onIndexChange={setHeroIndex}
+                    />
+                  </div>
+                  {activeCaption ? (
+                    <p
+                      className={`text-sm leading-relaxed ${classes.meta}`}
+                      aria-live="polite"
+                    >
+                      {activeCaption}
+                    </p>
+                  ) : null}
+                </div>
+              ) : cover ? (
                 <div
                   className={`relative aspect-video w-full overflow-hidden rounded-2xl ring-1 ${classes.coverRing}`}
                 >
@@ -162,7 +245,7 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
                     fill
                     priority
                     sizes="(min-width: 1024px) 72rem, 100vw"
-                    className="object-contain bg-black/20"
+                    className="object-cover"
                   />
                 </div>
               ) : null}
@@ -185,6 +268,14 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
                 >
                   {item.title}
                 </h1>
+                {item.status ? (
+                  <Badge
+                    variant="secondary"
+                    className={`rounded-full border px-3 py-1 text-sm font-medium ${classes.chip}`}
+                  >
+                    {item.status}
+                  </Badge>
+                ) : null}
                 {externalLinks.length > 0 ? (
                   <div className="flex flex-wrap gap-2.5">
                     {externalLinks.map((link) => (
@@ -215,6 +306,29 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
                   </div>
                 ) : null}
               </section>
+
+              {versions.length > 0 ? <VersionTabs versions={versions} /> : null}
+
+              {specs.length > 0 ? (
+                <section className="space-y-4" aria-label="Specs">
+                  <h2 className={`text-2xl font-semibold tracking-tight ${classes.heading}`}>
+                    Specs
+                  </h2>
+                  <dl
+                    className={`overflow-hidden rounded-2xl border divide-y divide-current/10 ${classes.card}`}
+                  >
+                    {specs.map((spec) => (
+                      <div
+                        key={spec.label}
+                        className="grid gap-1 px-4 py-3 sm:grid-cols-[minmax(10rem,14rem)_1fr] sm:gap-4 sm:px-5"
+                      >
+                        <dt className={`text-sm font-semibold ${classes.heading}`}>{spec.label}</dt>
+                        <dd className={`text-sm leading-relaxed ${classes.body}`}>{spec.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              ) : null}
 
               {directVideo ? (
                 <section className="space-y-4" aria-label="Demo video">
@@ -275,22 +389,7 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
                 </section>
               ) : null}
 
-              {galleryImages.length > 0 ? (
-                <section className="space-y-4" aria-label="Gallery">
-                  <h2 className={`text-2xl font-semibold tracking-tight ${classes.heading}`}>
-                    Gallery
-                  </h2>
-                  <div className="relative aspect-video w-full overflow-hidden rounded-2xl">
-                    <ImageSlider
-                      images={galleryImages}
-                      alt={coverAlt}
-                      autoplayInterval={4000}
-                      className="h-full"
-                      prioritizeFirstImage
-                    />
-                  </div>
-                </section>
-              ) : null}
+              {models3d.length > 0 ? <ModelViewer3D models={models3d} /> : null}
             </article>
           </div>
         </div>

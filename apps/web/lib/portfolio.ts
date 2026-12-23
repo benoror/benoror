@@ -23,7 +23,8 @@ export function getPortfolioItemUrl(slug: string): string {
 /** Index path that restores the tab the item belongs to (default tab omitted). */
 export function getPortfolioIndexPath(section?: PortfolioItem["section"]): string {
   if (!section || section === "projects") return "/portfolio"
-  return `/portfolio?tab=${section}`
+  // Talks and publications share the Media tab; canonicalize to ?tab=media.
+  return "/portfolio?tab=media"
 }
 
 export function getPortfolioItem(slug: string): PortfolioItem | undefined {

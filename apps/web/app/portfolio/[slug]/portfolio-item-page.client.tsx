@@ -16,6 +16,7 @@ import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import OutrunGrid from "@/components/outrun-hero-background"
 import ImageSlider, { type ImageSliderSlide } from "@/components/portfolio/image-slider"
+import ModelViewer3D from "@/components/portfolio/model-viewer-3d"
 import { Badge } from "@workspace/ui/components/badge"
 import { useAppTheme } from "@/hooks/use-app-theme"
 import { getClasses } from "../../podcast/podcast-page.theme"
@@ -155,6 +156,7 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
   const metaParts = [item.category, item.venue, item.circa, item.role].filter(Boolean)
   const versions = item.versions ?? []
   const specs = item.specs ?? []
+  const models3d = item.models3d ?? []
 
   return (
     <main className={`min-h-screen flex flex-col ${classes.page}`}>
@@ -399,6 +401,8 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
                   />
                 </section>
               ) : null}
+
+              {models3d.length > 0 ? <ModelViewer3D models={models3d} /> : null}
             </article>
           </div>
         </div>

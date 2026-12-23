@@ -21,6 +21,16 @@ export type PortfolioGalleryImage = {
   height: number;
 };
 
+export type PortfolioModel3D = {
+  label: string;
+  src: string;
+  format?: "glb" | "gltf" | "stl";
+  version?: string;
+  fileSize?: string;
+  dimensions?: string;
+  note?: string;
+};
+
 export type PortfolioItem = {
   id: string;
   title: string;
@@ -56,6 +66,8 @@ export type PortfolioItem = {
    * When set, the detail page prefers this over the legacy multi-image slider.
    */
   gallery?: PortfolioGalleryImage[];
+  /** Optional click-to-load interactive 3D models for the detail page. */
+  models3d?: PortfolioModel3D[];
 };
 
 export const projectsItems: PortfolioItem[] = [
@@ -218,6 +230,17 @@ export const projectsItems: PortfolioItem[] = [
           "Concept illustration, alternate back angle, not a photo of a physical print",
         width: 1600,
         height: 2400,
+      },
+    ],
+    models3d: [
+      {
+        label: "Active 8 Controller Tower (assembly)",
+        src: "/models/controller-tower/controller_tower_v0.0.2-alpha.glb",
+        format: "glb",
+        version: "v0.0.2-alpha",
+        fileSize: "1.6 MB",
+        dimensions: "180 x 253 x 645.1 mm",
+        note: "Locked CAD assembly in print colorway (PETG Black and PLA Silk+ Silver).",
       },
     ],
   },

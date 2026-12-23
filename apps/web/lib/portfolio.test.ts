@@ -48,6 +48,12 @@ test("controller-tower is a flat projects item with CAD-only detail fields", () 
   )
   assert.equal(item?.versions?.length, 2)
   assert.ok((item?.specs?.length ?? 0) > 0)
+  assert.equal(item?.models3d?.length, 1)
+  assert.equal(
+    item?.models3d?.[0]?.src,
+    "/models/controller-tower/controller_tower_v0.0.2-alpha.glb",
+  )
+  assert.equal(item?.models3d?.[0]?.version, "v0.0.2-alpha")
   assert.equal(getPortfolioItemPath("controller-tower"), "/portfolio/controller-tower")
   assert.match(item?.description ?? "", /CAD-only/)
   assert.ok(!(item?.links?.video))

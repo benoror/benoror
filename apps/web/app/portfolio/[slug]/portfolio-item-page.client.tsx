@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "next/link"
 import {
@@ -16,8 +17,12 @@ import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import OutrunGrid from "@/components/outrun-hero-background"
 import ImageSlider, { type ImageSliderSlide } from "@/components/portfolio/image-slider"
-import ModelViewer3D from "@/components/portfolio/model-viewer-3d"
 import VersionTabs from "@/components/portfolio/version-tabs"
+
+const ModelViewer3D = dynamic(
+  () => import("@/components/portfolio/model-viewer-3d"),
+  { ssr: false },
+)
 import { Badge } from "@workspace/ui/components/badge"
 import { useAppTheme } from "@/hooks/use-app-theme"
 import { getClasses } from "../../podcast/podcast-page.theme"

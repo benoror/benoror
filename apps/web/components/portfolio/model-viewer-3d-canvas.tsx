@@ -45,8 +45,13 @@ export default function ModelViewer3DCanvas({
 }: ModelViewer3DCanvasProps) {
   const hostRef = useRef<HTMLDivElement | null>(null)
   const resetViewRef = useRef<(() => void) | null>(null)
+  const onReadyRef = useRef(onReady)
+  const onErrorRef = useRef(onError)
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading")
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+
+  onReadyRef.current = onReady
+  onErrorRef.current = onError
 
   useEffect(() => {
     resetViewRef.current?.()
@@ -72,7 +77,7 @@ export default function ModelViewer3DCanvas({
       if (cancelled) return
       setStatus("error")
       setErrorMessage(message)
-      onError?.(message)
+      onErrorRef.current?.(message)
     }
 
     const boot = async () => {
@@ -249,7 +254,7 @@ export default function ModelViewer3DCanvas({
 
         if (!cancelled) {
           setStatus("ready")
-          onReady?.()
+          onReadyRef.current?.()
         }
       } catch (error) {
         const message =
@@ -290,7 +295,7 @@ export default function ModelViewer3DCanvas({
       }
       host.replaceChildren()
     }
-  }, [model.src, model.format, model.label, onError, onReady])
+  }, [model.src, model.format, model.label])
 
   return (
     <div className={`relative h-full w-full ${className ?? ""}`}>

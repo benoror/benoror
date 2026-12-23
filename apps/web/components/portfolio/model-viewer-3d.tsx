@@ -13,7 +13,7 @@ const ModelViewer3DCanvas = dynamic(
     ssr: false,
     loading: () => (
       <div className="flex h-full min-h-[20rem] items-center justify-center">
-        <p className="text-sm opacity-80">Preparing viewer...</p>
+        <p className="text-sm opacity-80">Loading 3D viewer...</p>
       </div>
     ),
   },
@@ -27,15 +27,12 @@ export default function ModelViewer3D({ models }: ModelViewer3DProps) {
   const { themeKind } = useAppTheme()
   const classes = getClasses(themeKind)
   const [selectedIndex, setSelectedIndex] = useState(0)
-  const [viewerActive, setViewerActive] = useState(false)
   const [resetToken, setResetToken] = useState(0)
+  const [remountToken, setRemountToken] = useState(0)
   const [loadError, setLoadError] = useState<string | null>(null)
 
   const selected = models[selectedIndex] ?? models[0]
   const hasMultiple = models.length > 1
-  const downloadCaption = selected?.fileSize
-    ? `Loads on demand (${selected.fileSize} download)`
-    : "Loads on demand"
 
   if (!selected) return null
 
@@ -51,13 +48,12 @@ export default function ModelViewer3D({ models }: ModelViewer3DProps) {
     setLoadError(null)
   }
 
-  const handleLoad = () => {
+  const handleRetry = () => {
     setLoadError(null)
-    setViewerActive(true)
+    setRemountToken((value) => value + 1)
   }
 
-  const handleUnload = () => {
-    setViewerActive(false)
+  const handleReady = () => {
     setLoadError(null)
   }
 
@@ -109,58 +105,45 @@ export default function ModelViewer3D({ models }: ModelViewer3DProps) {
           </div>
         ) : null}
 
-        {!viewerActive ? (
-          <div className="space-y-3">
+        <div className="space-y-3">
+          <div
+            className={`relative aspect-[4/3] w-full overflow-hidden rounded-xl ring-1 ${classes.coverRing} bg-slate-950/80`}
+          >
+            <ModelViewer3DCanvas
+              key={`${selected.src}-${selectedIndex}-${remountToken}`}
+              model={selected}
+              resetToken={resetToken}
+              onError={setLoadError}
+              onReady={handleReady}
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={handleLoad}
-              className={`inline-flex items-center justify-center rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 ${classes.chip} ${classes.linkFocus}`}
+              onClick={() => setResetToken((value) => value + 1)}
+              className={`inline-flex items-center justify-center rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 ${classes.chip} ${classes.linkFocus}`}
             >
-              Load 3D viewer
+              Reset view
             </button>
-            <p className={`text-xs ${classes.meta}`}>{downloadCaption}</p>
             {loadError ? (
-              <p className={`text-sm ${classes.body}`}>{loadError}</p>
-            ) : null}
-          </div>
-        ) : (
-          <div className="space-y-3">
-            <div
-              className={`relative aspect-[4/3] w-full overflow-hidden rounded-xl ring-1 ${classes.coverRing} bg-slate-950/80`}
-            >
-              <ModelViewer3DCanvas
-                key={`${selected.src}-${selectedIndex}`}
-                model={selected}
-                resetToken={resetToken}
-                onError={setLoadError}
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => setResetToken((value) => value + 1)}
+                onClick={handleRetry}
                 className={`inline-flex items-center justify-center rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 ${classes.chip} ${classes.linkFocus}`}
               >
-                Reset view
+                Retry
               </button>
-              <button
-                type="button"
-                onClick={handleUnload}
-                className={`inline-flex items-center justify-center rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 ${classes.chip} ${classes.linkFocus}`}
-              >
-                Unload
-              </button>
-              <span className={`text-xs ${classes.meta}`}>
-                Drag to orbit, scroll to zoom
-              </span>
-            </div>
-
-            {loadError ? (
-              <p className={`text-sm ${classes.body}`}>{loadError}</p>
             ) : null}
+            <span className={`text-xs ${classes.meta}`}>
+              Drag to orbit, scroll to zoom
+            </span>
           </div>
-        )}
+
+          {loadError ? (
+            <p className={`text-sm ${classes.body}`}>{loadError}</p>
+          ) : null}
+        </div>
       </div>
     </section>
   )

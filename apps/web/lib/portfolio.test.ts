@@ -19,6 +19,7 @@ test("every portfolio item has a unique, stable, URL-safe slug from its id", () 
   assert.ok(slugs.includes("quality-vs-cadence"))
   assert.ok(slugs.includes("wabridge"))
   assert.ok(slugs.includes("mba-thesis"))
+  assert.ok(slugs.includes("controller-tower"))
   assert.equal(getPortfolioItemSlug(portfolioItems[0]!), portfolioItems[0]!.id)
 })
 
@@ -29,6 +30,21 @@ test("lookup and paths", () => {
   assert.equal(getPortfolioIndexPath("talks"), "/portfolio?tab=talks")
   assert.equal(getPortfolioIndexPath("projects"), "/portfolio")
   assert.equal(getPortfolioItem("no-such-item"), undefined)
+})
+
+test("controller-tower is a flat projects item with CAD-only detail fields", () => {
+  const item = getPortfolioItem("controller-tower")
+  assert.equal(item?.title, "Active 8 Controller Tower")
+  assert.equal(item?.section, "projects")
+  assert.equal(item?.category, "3D Print")
+  assert.equal(item?.status, "v0.0.2-alpha · CAD only")
+  assert.equal(item?.images.length, 1)
+  assert.equal(item?.gallery?.length, 9)
+  assert.equal(item?.versions?.length, 2)
+  assert.ok((item?.specs?.length ?? 0) > 0)
+  assert.equal(getPortfolioItemPath("controller-tower"), "/portfolio/controller-tower")
+  assert.match(item?.description ?? "", /CAD-only/)
+  assert.ok(!(item?.links?.video))
 })
 
 test("YouTube embed URLs use youtube-nocookie and handle watch, short, and playlist links", () => {

@@ -132,8 +132,12 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
   const directVideo = isDirectVideoUrl(item.links?.video) ? item.links?.video : undefined
   const slidesEmbedUrl = getSlidesEmbedUrl(item.links?.slides ?? item.url)
   const externalLinks = collectExternalLinks(item)
-  const galleryImages = item.images.length > 1 ? item.images : []
+  const captionedGallery = item.gallery ?? []
+  const legacySliderImages =
+    captionedGallery.length === 0 && item.images.length > 1 ? item.images : []
   const metaParts = [item.category, item.venue, item.circa, item.role].filter(Boolean)
+  const versions = item.versions ?? []
+  const specs = item.specs ?? []
 
   return (
     <main className={`min-h-screen flex flex-col ${classes.page}`}>
@@ -185,6 +189,14 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
                 >
                   {item.title}
                 </h1>
+                {item.status ? (
+                  <Badge
+                    variant="secondary"
+                    className={`rounded-full border px-3 py-1 text-sm font-medium ${classes.chip}`}
+                  >
+                    {item.status}
+                  </Badge>
+                ) : null}
                 {externalLinks.length > 0 ? (
                   <div className="flex flex-wrap gap-2.5">
                     {externalLinks.map((link) => (
@@ -215,6 +227,75 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
                   </div>
                 ) : null}
               </section>
+
+              {versions.length > 0 ? (
+                <section className="space-y-4" aria-label="Versions">
+                  <h2 className={`text-2xl font-semibold tracking-tight ${classes.heading}`}>
+                    Versions
+                  </h2>
+                  <ol className="space-y-4">
+                    {[...versions].reverse().map((entry) => (
+                      <li
+                        key={entry.version}
+                        className={`rounded-2xl border p-4 md:p-5 space-y-3 ${classes.card}`}
+                      >
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Badge
+                            variant="secondary"
+                            className={`rounded-full border px-3 py-1 text-sm font-medium ${classes.chip}`}
+                          >
+                            {entry.version}
+                          </Badge>
+                          {entry.status ? (
+                            <Badge
+                              variant="outline"
+                              className={`rounded-full border px-3 py-1 text-sm font-medium ${classes.chip}`}
+                            >
+                              {entry.status}
+                            </Badge>
+                          ) : null}
+                          {entry.date ? (
+                            <span className={`text-sm ${classes.meta}`}>{entry.date}</span>
+                          ) : null}
+                        </div>
+                        <p className={`text-base leading-relaxed ${classes.body}`}>{entry.notes}</p>
+                        {entry.url ? (
+                          <a
+                            href={entry.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 ${classes.chip} ${classes.linkFocus}`}
+                          >
+                            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                            {entry.urlLabel ?? "Files"}
+                          </a>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              ) : null}
+
+              {specs.length > 0 ? (
+                <section className="space-y-4" aria-label="Specs">
+                  <h2 className={`text-2xl font-semibold tracking-tight ${classes.heading}`}>
+                    Specs
+                  </h2>
+                  <dl
+                    className={`overflow-hidden rounded-2xl border divide-y divide-current/10 ${classes.card}`}
+                  >
+                    {specs.map((spec) => (
+                      <div
+                        key={spec.label}
+                        className="grid gap-1 px-4 py-3 sm:grid-cols-[minmax(10rem,14rem)_1fr] sm:gap-4 sm:px-5"
+                      >
+                        <dt className={`text-sm font-semibold ${classes.heading}`}>{spec.label}</dt>
+                        <dd className={`text-sm leading-relaxed ${classes.body}`}>{spec.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              ) : null}
 
               {directVideo ? (
                 <section className="space-y-4" aria-label="Demo video">
@@ -275,14 +356,41 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
                 </section>
               ) : null}
 
-              {galleryImages.length > 0 ? (
+              {captionedGallery.length > 0 ? (
+                <section className="space-y-4" aria-label="Gallery">
+                  <h2 className={`text-2xl font-semibold tracking-tight ${classes.heading}`}>
+                    Gallery
+                  </h2>
+                  <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    {captionedGallery.map((image) => (
+                      <li key={image.src} className="space-y-2">
+                        <div
+                          className={`overflow-hidden rounded-2xl ring-1 bg-black/20 ${classes.coverRing}`}
+                        >
+                          <Image
+                            src={image.src}
+                            alt={image.alt}
+                            width={image.width}
+                            height={image.height}
+                            sizes="(min-width: 1024px) 28rem, (min-width: 640px) 45vw, 100vw"
+                            className="h-auto w-full object-contain"
+                          />
+                        </div>
+                        <p className={`text-sm leading-relaxed ${classes.meta}`}>{image.caption}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
+
+              {legacySliderImages.length > 0 ? (
                 <section className="space-y-4" aria-label="Gallery">
                   <h2 className={`text-2xl font-semibold tracking-tight ${classes.heading}`}>
                     Gallery
                   </h2>
                   <div className="relative aspect-video w-full overflow-hidden rounded-2xl">
                     <ImageSlider
-                      images={galleryImages}
+                      images={legacySliderImages}
                       alt={coverAlt}
                       autoplayInterval={4000}
                       className="h-full"

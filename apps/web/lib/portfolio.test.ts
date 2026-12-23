@@ -27,8 +27,8 @@ test("lookup and paths", () => {
   const item = getPortfolioItem("smart-contracts")
   assert.equal(item?.title, "A Brief Intro to Smart Contracts in Blockchains")
   assert.equal(getPortfolioItemPath("smart-contracts"), "/portfolio/smart-contracts")
-  assert.equal(getPortfolioIndexPath("talks"), "/portfolio?tab=talks")
-  assert.equal(getPortfolioIndexPath("publications"), "/portfolio?tab=publications")
+  assert.equal(getPortfolioIndexPath("talks"), "/portfolio?tab=media")
+  assert.equal(getPortfolioIndexPath("publications"), "/portfolio?tab=media")
   assert.equal(getPortfolioIndexPath("projects"), "/portfolio")
   assert.equal(getPortfolioItem("no-such-item"), undefined)
 })
@@ -53,7 +53,22 @@ test("pursuit-of-polymathy lives under the publications section (Media tab)", ()
   assert.equal(item?.title, "Pursuit of Polymathy")
   assert.equal(item?.section, "publications")
   assert.equal(item?.category, "Podcast")
-  assert.equal(getPortfolioIndexPath(item?.section), "/portfolio?tab=publications")
+  assert.equal(getPortfolioIndexPath(item?.section), "/portfolio?tab=media")
+})
+
+test("portfolio folds into Projects and Media with expected counts and venues", () => {
+  const projects = portfolioItems.filter((item) => item.section === "projects")
+  const media = portfolioItems.filter(
+    (item) => item.section === "talks" || item.section === "publications",
+  )
+  assert.equal(projects.length, 19)
+  assert.equal(media.length, 16)
+  assert.ok(projects.some((item) => item.id === "controller-tower"))
+  assert.ok(!projects.some((item) => item.id === "pursuit-of-polymathy"))
+  assert.ok(media.some((item) => item.id === "pursuit-of-polymathy"))
+  assert.equal(getPortfolioItem("rotary-crypto")?.venue, "Rotary Club")
+  assert.equal(getPortfolioItem("fiets")?.venue, "FIETS Expo")
+  assert.equal(getPortfolioItem("alerts-scaling")?.venue, "Apptegy")
 })
 
 test("YouTube embed URLs use youtube-nocookie and handle watch, short, and playlist links", () => {

@@ -563,6 +563,7 @@ export const talksItems: PortfolioItem[] = [
     category: "Talk",
     role: "🎙️ Expositor",
     circa: "2023",
+    venue: "Rotary Club",
     url: "https://slides.com/benoror/cryptomonedasrotary",
     links: {
       other: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7097279672626864128/",
@@ -640,6 +641,7 @@ export const talksItems: PortfolioItem[] = [
     category: "Talk",
     role: "🎙️ Expositor",
     circa: "2020",
+    venue: "Apptegy",
     url: "https://docs.google.com/presentation/d/1NoKRGYIL5W_yuAcLBjnwaE9pY3SSEKCAftRqam0puPM/edit?usp=sharing",
     description:
       "Re-architecting Apptegy's multi-channel school alerting engine for COVID-era crisis response and 12x+ growth — extracting a Rails Outpost relay (Citadel pattern) with Sidekiq priority queues, provider adapters (Twilio, Sendgrid, push, social), translation/TTS pipelines, and async analytics webhooks. Cut critical SMS delivery from 30+ minutes to ~30 seconds (~60x throughput).",
@@ -723,6 +725,7 @@ export const talksItems: PortfolioItem[] = [
     category: "Talk",
     role: "🎙️ Expositor",
     circa: "2018",
+    venue: "FIETS Expo",
     url: "https://docs.google.com/presentation/d/1FXGuXHmGeYZS_PDIT9KlvQVDfr6AhLkifOqBvlaoXw8/edit?usp=sharing",
     links: {
       video: "https://youtu.be/OJasOQlvGYs",

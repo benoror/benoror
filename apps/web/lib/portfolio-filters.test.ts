@@ -67,9 +67,9 @@ describe("getFacetOptions", () => {
 describe("URL round trip", () => {
   test("serialize then parse restores filters and omits the default tab", () => {
     const filters = { q: "git", category: ["Talk"], venue: ["Apptegy Show & Tell"], tag: ["Git", "REST"] }
-    const query = serializeFilters(filters, "talks", "projects")
+    const query = serializeFilters(filters, "media", "projects")
     const params = new URLSearchParams(query)
-    assert.equal(params.get("tab"), "talks")
+    assert.equal(params.get("tab"), "media")
     assert.deepEqual(parseFilters(params), filters)
     assert.equal(serializeFilters(EMPTY_FILTERS, "projects", "projects"), "")
   })

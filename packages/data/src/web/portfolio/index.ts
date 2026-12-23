@@ -60,25 +60,6 @@ export type PortfolioItem = {
 
 export const projectsItems: PortfolioItem[] = [
   {
-    id: "pursuit-of-polymathy",
-    title: "Pursuit of Polymathy",
-    section: "projects",
-    category: "Podcast",
-    role: "🎙️ Host",
-    circa: "2026",
-    url: "https://podcast.benoror.com",
-    images: ["/images/portfolio/pursuit-of-polymathy.jpg"],
-    icon: "/images/portfolio/pursuit-of-polymathy.jpg",
-    description:
-      "An AI-generated podcast where I explore ideas across software, AI, science, and entrepreneurship. Four episodes are available on Spotify, Apple Podcasts, and YouTube.",
-    techStack: ["AI", "Podcasting", "Spotify", "Apple Podcasts", "YouTube"],
-    links: {
-      video: "https://www.youtube.com/playlist?list=PLI5et9ejV-eQ",
-      other:
-        "https://podcasts.apple.com/us/podcast/pursuit-of-polymathy/id6837809487",
-    },
-  },
-  {
     id: "controller-tower",
     title: "Active 8 Controller Tower",
     section: "projects",
@@ -813,6 +794,25 @@ export const talksItems: PortfolioItem[] = [
 ];
 
 export const publicationsItems: PortfolioItem[] = [
+  {
+    id: "pursuit-of-polymathy",
+    title: "Pursuit of Polymathy",
+    section: "publications",
+    category: "Podcast",
+    role: "🎙️ Host",
+    circa: "2026",
+    url: "https://podcast.benoror.com",
+    images: ["/images/portfolio/pursuit-of-polymathy.jpg"],
+    icon: "/images/portfolio/pursuit-of-polymathy.jpg",
+    description:
+      "An AI-generated podcast where I explore ideas across software, AI, science, and entrepreneurship. Four episodes are available on Spotify, Apple Podcasts, and YouTube.",
+    techStack: ["AI", "Podcasting", "Spotify", "Apple Podcasts", "YouTube"],
+    links: {
+      video: "https://www.youtube.com/playlist?list=PLI5et9ejV-eQ",
+      other:
+        "https://podcasts.apple.com/us/podcast/pursuit-of-polymathy/id6837809487",
+    },
+  },
   {
     id: "mba-thesis",
     title: "Balanced Scorecard in SAP BO Design Studio & HANA",

@@ -28,6 +28,7 @@ test("lookup and paths", () => {
   assert.equal(item?.title, "A Brief Intro to Smart Contracts in Blockchains")
   assert.equal(getPortfolioItemPath("smart-contracts"), "/portfolio/smart-contracts")
   assert.equal(getPortfolioIndexPath("talks"), "/portfolio?tab=talks")
+  assert.equal(getPortfolioIndexPath("publications"), "/portfolio?tab=publications")
   assert.equal(getPortfolioIndexPath("projects"), "/portfolio")
   assert.equal(getPortfolioItem("no-such-item"), undefined)
 })
@@ -45,6 +46,14 @@ test("controller-tower is a flat projects item with CAD-only detail fields", () 
   assert.equal(getPortfolioItemPath("controller-tower"), "/portfolio/controller-tower")
   assert.match(item?.description ?? "", /CAD-only/)
   assert.ok(!(item?.links?.video))
+})
+
+test("pursuit-of-polymathy lives under the publications section (Media tab)", () => {
+  const item = getPortfolioItem("pursuit-of-polymathy")
+  assert.equal(item?.title, "Pursuit of Polymathy")
+  assert.equal(item?.section, "publications")
+  assert.equal(item?.category, "Podcast")
+  assert.equal(getPortfolioIndexPath(item?.section), "/portfolio?tab=publications")
 })
 
 test("YouTube embed URLs use youtube-nocookie and handle watch, short, and playlist links", () => {

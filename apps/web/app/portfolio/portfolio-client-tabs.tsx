@@ -68,7 +68,7 @@ export default function PortfolioClientTabs({ projects, publications, talks }: P
   const tabs = [
     { id: "projects", label: "Projects", count: projects.length },
     { id: "talks", label: "Talks", count: talks.length },
-    { id: "publications", label: "Publications", count: publications.length },
+    { id: "publications", label: "Media", count: publications.length },
   ]
 
   return (

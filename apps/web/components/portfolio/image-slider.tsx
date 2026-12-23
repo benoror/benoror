@@ -3,7 +3,9 @@
 import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useHasInteracted } from "@/hooks/use-has-interacted"
+import { useMediaQuery } from "@/hooks/use-media-query"
 
 const VIDEO_MEDIA: Record<
   string,
@@ -30,22 +32,42 @@ const VIDEO_MEDIA: Record<
   },
 }
 
-interface ImageSliderProps {
-  images: string[]
+export type ImageSliderSlide = {
+  src: string
   alt: string
+  caption?: string
+}
+
+interface ImageSliderProps {
+  images?: string[]
+  alt?: string
+  slides?: ImageSliderSlide[]
   autoplayInterval?: number
   className?: string
   prioritizeFirstImage?: boolean
+  showControls?: boolean
+  fit?: "cover" | "contain"
+  sizes?: string
+  /** When true (default), wait for a user gesture before autoplaying. Detail heroes can set false. */
+  requireInteractionForAutoplay?: boolean
+  onIndexChange?: (index: number) => void
 }
 
 export default function ImageSlider({
   images,
-  alt,
+  alt = "",
+  slides,
   autoplayInterval = 1000,
   className = "",
   prioritizeFirstImage = false,
+  showControls = false,
+  fit = "cover",
+  sizes = "(min-width: 1024px) 30vw, (min-width: 768px) 45vw, calc(100vw - 6rem)",
+  requireInteractionForAutoplay = true,
+  onIndexChange,
 }: ImageSliderProps) {
   const hasInteracted = useHasInteracted()
+  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)")
   const [currentIndex, setCurrentIndex] = useState(0)
   const [autoplay, setAutoplay] = useState(true)
   const [isNearViewport, setIsNearViewport] = useState(false)
@@ -53,16 +75,22 @@ export default function ImageSlider({
   const videoRef = useRef<HTMLVideoElement>(null)
   const autoplayTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
-  // Create a placeholder image URL with dimensions
   const placeholderImage = "/placeholder.svg?height=400&width=600"
 
-  // Filter out empty image sources and ensure we have at least one valid image
-  const validImages = images.filter((img) => img && img.trim() !== "")
-  const imageList = validImages.length > 0 ? validImages : [placeholderImage]
-  const currentSource = imageList[currentIndex] || "/placeholder.svg"
-  const videoMedia = VIDEO_MEDIA[currentSource]
+  const slideList: ImageSliderSlide[] =
+    slides && slides.length > 0
+      ? slides.filter((slide) => slide.src && slide.src.trim() !== "")
+      : (images ?? [])
+          .filter((img) => img && img.trim() !== "")
+          .map((src) => ({ src, alt }))
 
-  // Reset autoplay when manually navigating
+  const resolvedSlides =
+    slideList.length > 0 ? slideList : [{ src: placeholderImage, alt: alt || "Portfolio image" }]
+  const currentSlide = resolvedSlides[currentIndex] ?? resolvedSlides[0]!
+  const currentSource = currentSlide.src
+  const videoMedia = VIDEO_MEDIA[currentSource]
+  const objectFitClass = fit === "contain" ? "object-contain bg-black/20" : "object-cover"
+
   const resetAutoplay = () => {
     if (autoplayTimeoutRef.current) {
       clearTimeout(autoplayTimeoutRef.current)
@@ -71,21 +99,35 @@ export default function ImageSlider({
     setAutoplay(false)
   }
 
-  // const goToNext = () => {
-  //   resetAutoplay()
-  //   setCurrentIndex((prevIndex) => (prevIndex + 1) % imageList.length)
-  // }
+  const goToIndex = (index: number) => {
+    resetAutoplay()
+    setCurrentIndex(index)
+  }
 
-  // const goToPrevious = () => {
-  //   resetAutoplay()
-  //   setCurrentIndex((prevIndex) => (prevIndex - 1 + imageList.length) % imageList.length)
-  // }
+  const goToNext = () => {
+    goToIndex((currentIndex + 1) % resolvedSlides.length)
+  }
 
-  // Handle autoplay
+  const goToPrevious = () => {
+    goToIndex((currentIndex - 1 + resolvedSlides.length) % resolvedSlides.length)
+  }
+
   useEffect(() => {
-    if (autoplay && hasInteracted && isNearViewport && imageList.length > 1) {
+    onIndexChange?.(currentIndex)
+  }, [currentIndex, onIndexChange])
+
+  useEffect(() => {
+    const interactionReady = requireInteractionForAutoplay ? hasInteracted : true
+    const canAutoplay =
+      autoplay &&
+      interactionReady &&
+      isNearViewport &&
+      !prefersReducedMotion &&
+      resolvedSlides.length > 1
+
+    if (canAutoplay) {
       autoplayTimeoutRef.current = setTimeout(() => {
-        setCurrentIndex((prevIndex) => (prevIndex + 1) % imageList.length)
+        setCurrentIndex((prevIndex) => (prevIndex + 1) % resolvedSlides.length)
       }, autoplayInterval)
     }
 
@@ -94,7 +136,16 @@ export default function ImageSlider({
         clearTimeout(autoplayTimeoutRef.current)
       }
     }
-  }, [currentIndex, autoplay, autoplayInterval, hasInteracted, imageList.length, isNearViewport])
+  }, [
+    currentIndex,
+    autoplay,
+    autoplayInterval,
+    hasInteracted,
+    requireInteractionForAutoplay,
+    prefersReducedMotion,
+    resolvedSlides.length,
+    isNearViewport,
+  ])
 
   useEffect(() => {
     const container = containerRef.current
@@ -122,6 +173,11 @@ export default function ImageSlider({
     }
   }, [isNearViewport, videoMedia])
 
+  const imageAlt =
+    resolvedSlides.length > 1
+      ? `${currentSlide.alt || alt} - image ${currentIndex + 1} of ${resolvedSlides.length}`
+      : currentSlide.alt || alt
+
   return (
     <div ref={containerRef} className={`relative overflow-hidden ${className}`}>
       <AnimatePresence mode="wait">
@@ -136,9 +192,9 @@ export default function ImageSlider({
           {videoMedia ? (
             <video
               ref={videoRef}
-              aria-label={`${alt} animation`}
+              aria-label={`${currentSlide.alt || alt} animation`}
               autoPlay={isNearViewport}
-              className="h-full w-full object-cover"
+              className={`h-full w-full ${objectFitClass}`}
               height={videoMedia.height}
               loop
               muted
@@ -153,54 +209,56 @@ export default function ImageSlider({
           ) : (
             <Image
               src={currentSource}
-              alt={imageList.length > 1 ? `${alt} - image ${currentIndex + 1} of ${imageList.length}` : alt}
+              alt={imageAlt}
               fetchPriority={prioritizeFirstImage && currentIndex === 0 ? "high" : undefined}
               fill
               priority={prioritizeFirstImage && currentIndex === 0}
-              sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, calc(100vw - 6rem)"
-              className="object-cover"
+              sizes={sizes}
+              className={objectFitClass}
             />
           )}
         </motion.div>
       </AnimatePresence>
 
-      {imageList.length > 1 && (
+      {resolvedSlides.length > 1 ? (
         <>
-          {/* Navigation arrows */}
-          {/* <button
-            onClick={goToPrevious}
-            className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white rounded-full p-1 z-10 transition-colors cursor-pointer"
-            aria-label="Previous image"
-          >
-            <ChevronLeft size={20} />
-          </button>
+          {showControls ? (
+            <>
+              <button
+                type="button"
+                onClick={goToPrevious}
+                className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white shadow-md transition-colors hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                aria-label="Previous image"
+              >
+                <ChevronLeft size={22} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={goToNext}
+                className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white shadow-md transition-colors hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                aria-label="Next image"
+              >
+                <ChevronRight size={22} aria-hidden="true" />
+              </button>
+            </>
+          ) : null}
 
-          <button
-            onClick={goToNext}
-            className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white rounded-full p-1 z-10 transition-colors cursor-pointer"
-            aria-label="Next image"
-          >
-            <ChevronRight size={20} />
-          </button> */}
-
-          {/* Dots indicator */}
-          <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex space-x-1 z-10">
-            {imageList.map((_, index) => (
+          <div className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 space-x-1">
+            {resolvedSlides.map((_, index) => (
               <button
                 key={index}
-                onClick={() => {
-                  resetAutoplay()
-                  setCurrentIndex(index)
-                }}
-                className={`w-2 h-2 rounded-full transition-colors ${
-                  index === currentIndex ? "bg-white" : "bg-white/50"
+                type="button"
+                onClick={() => goToIndex(index)}
+                className={`h-2 w-2 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 ${
+                  index === currentIndex ? "bg-white" : "bg-white/50 hover:bg-white/70"
                 }`}
                 aria-label={`Go to image ${index + 1}`}
+                aria-current={index === currentIndex ? "true" : undefined}
               />
             ))}
           </div>
         </>
-      )}
+      ) : null}
     </div>
   )
 }

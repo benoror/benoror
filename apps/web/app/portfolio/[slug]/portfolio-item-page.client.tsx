@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import {
@@ -14,7 +15,7 @@ import {
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import OutrunGrid from "@/components/outrun-hero-background"
-import ImageSlider from "@/components/portfolio/image-slider"
+import ImageSlider, { type ImageSliderSlide } from "@/components/portfolio/image-slider"
 import { Badge } from "@workspace/ui/components/badge"
 import { useAppTheme } from "@/hooks/use-app-theme"
 import { getClasses } from "../../podcast/podcast-page.theme"
@@ -123,6 +124,21 @@ function collectExternalLinks(item: PortfolioItem): ExternalLinkItem[] {
   return links
 }
 
+function buildHeroSlides(item: PortfolioItem): ImageSliderSlide[] {
+  const coverAlt = item.imageAlt ?? item.title
+  if (item.gallery && item.gallery.length > 1) {
+    return item.gallery.map((image) => ({
+      src: image.src,
+      alt: image.alt,
+      caption: image.caption,
+    }))
+  }
+  if (item.images.length > 1) {
+    return item.images.map((src) => ({ src, alt: coverAlt }))
+  }
+  return []
+}
+
 export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) {
   const { themeKind } = useAppTheme()
   const classes = getClasses(themeKind)
@@ -132,9 +148,10 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
   const directVideo = isDirectVideoUrl(item.links?.video) ? item.links?.video : undefined
   const slidesEmbedUrl = getSlidesEmbedUrl(item.links?.slides ?? item.url)
   const externalLinks = collectExternalLinks(item)
-  const captionedGallery = item.gallery ?? []
-  const legacySliderImages =
-    captionedGallery.length === 0 && item.images.length > 1 ? item.images : []
+  const heroSlides = buildHeroSlides(item)
+  const useHeroSlider = heroSlides.length > 1
+  const [heroIndex, setHeroIndex] = useState(0)
+  const activeCaption = useHeroSlider ? heroSlides[heroIndex]?.caption : undefined
   const metaParts = [item.category, item.venue, item.circa, item.role].filter(Boolean)
   const versions = item.versions ?? []
   const specs = item.specs ?? []
@@ -156,7 +173,34 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
             </Link>
 
             <article className="space-y-10">
-              {cover ? (
+              {useHeroSlider ? (
+                <div className="space-y-3">
+                  <div
+                    className={`relative aspect-video w-full overflow-hidden rounded-2xl ring-1 ${classes.coverRing}`}
+                  >
+                    <ImageSlider
+                      slides={heroSlides}
+                      alt={coverAlt}
+                      autoplayInterval={2500}
+                      className="h-full"
+                      prioritizeFirstImage
+                      showControls
+                      fit="contain"
+                      sizes="(min-width: 1024px) 72rem, 100vw"
+                      requireInteractionForAutoplay={false}
+                      onIndexChange={setHeroIndex}
+                    />
+                  </div>
+                  {activeCaption ? (
+                    <p
+                      className={`text-sm leading-relaxed ${classes.meta}`}
+                      aria-live="polite"
+                    >
+                      {activeCaption}
+                    </p>
+                  ) : null}
+                </div>
+              ) : cover ? (
                 <div
                   className={`relative aspect-video w-full overflow-hidden rounded-2xl ring-1 ${classes.coverRing}`}
                 >
@@ -353,50 +397,6 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
                     allowFullScreen
                     className="aspect-[4/3] w-full rounded-2xl border-0"
                   />
-                </section>
-              ) : null}
-
-              {captionedGallery.length > 0 ? (
-                <section className="space-y-4" aria-label="Gallery">
-                  <h2 className={`text-2xl font-semibold tracking-tight ${classes.heading}`}>
-                    Gallery
-                  </h2>
-                  <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    {captionedGallery.map((image) => (
-                      <li key={image.src} className="space-y-2">
-                        <div
-                          className={`overflow-hidden rounded-2xl ring-1 bg-black/20 ${classes.coverRing}`}
-                        >
-                          <Image
-                            src={image.src}
-                            alt={image.alt}
-                            width={image.width}
-                            height={image.height}
-                            sizes="(min-width: 1024px) 28rem, (min-width: 640px) 45vw, 100vw"
-                            className="h-auto w-full object-contain"
-                          />
-                        </div>
-                        <p className={`text-sm leading-relaxed ${classes.meta}`}>{image.caption}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ) : null}
-
-              {legacySliderImages.length > 0 ? (
-                <section className="space-y-4" aria-label="Gallery">
-                  <h2 className={`text-2xl font-semibold tracking-tight ${classes.heading}`}>
-                    Gallery
-                  </h2>
-                  <div className="relative aspect-video w-full overflow-hidden rounded-2xl">
-                    <ImageSlider
-                      images={legacySliderImages}
-                      alt={coverAlt}
-                      autoplayInterval={4000}
-                      className="h-full"
-                      prioritizeFirstImage
-                    />
-                  </div>
                 </section>
               ) : null}
             </article>

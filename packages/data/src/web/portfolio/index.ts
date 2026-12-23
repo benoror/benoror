@@ -68,7 +68,7 @@ export const projectsItems: PortfolioItem[] = [
     circa: "2026",
     images: ["/images/portfolio/controller-tower/cover_16x9.jpg"],
     imageAlt:
-      "Active 8 Controller Tower concept illustration (v0.0.2-alpha, CAD only, not a photo of a physical print)",
+      "Active 8 Controller Tower top-tier concept illustration (v0.0.2-alpha, CAD only, not a photo of a physical print)",
     description:
       "A back-to-back tower that holds and displays 8 game controllers across 4 tiers, with a curved headset rest on top. Fully parametric in build123d and designed for a Bambu Lab P2S Combo so every part fits the 256 mm bed and prints support-free. The current version, v0.0.2-alpha, is CAD-only (not yet sliced or physically printed), with fit checked in CAD using controller stand-ins built from published specs and photos.",
     techStack: ["3D Printing", "build123d", "Parametric CAD", "Bambu Lab P2S"],
@@ -151,6 +151,22 @@ export const projectsItems: PortfolioItem[] = [
     ],
     gallery: [
       {
+        src: "/images/portfolio/controller-tower/closeup_top_20deg_v1_a_share.jpg",
+        alt: "Concept illustration, top tier closeup, not a photo of a physical print",
+        caption:
+          "Concept illustration, top tier closeup, not a photo of a physical print",
+        width: 1600,
+        height: 1280,
+      },
+      {
+        src: "/images/portfolio/controller-tower/closeup_top_20deg_v1_b_share.jpg",
+        alt: "Concept illustration, alternate top tier closeup, not a photo of a physical print",
+        caption:
+          "Concept illustration, alternate top tier closeup, not a photo of a physical print",
+        width: 1600,
+        height: 1280,
+      },
+      {
         src: "/images/portfolio/controller-tower/full_three_quarter_S2a.png",
         alt: "CAD render, front three-quarter view (S2a colorway)",
         caption: "CAD render, front three-quarter view (S2a colorway)",
@@ -202,22 +218,6 @@ export const projectsItems: PortfolioItem[] = [
           "Concept illustration, alternate back angle, not a photo of a physical print",
         width: 1600,
         height: 2400,
-      },
-      {
-        src: "/images/portfolio/controller-tower/closeup_top_20deg_v1_a_share.jpg",
-        alt: "Concept illustration, top tier closeup, not a photo of a physical print",
-        caption:
-          "Concept illustration, top tier closeup, not a photo of a physical print",
-        width: 1600,
-        height: 1280,
-      },
-      {
-        src: "/images/portfolio/controller-tower/closeup_top_20deg_v1_b_share.jpg",
-        alt: "Concept illustration, alternate top tier closeup, not a photo of a physical print",
-        caption:
-          "Concept illustration, alternate top tier closeup, not a photo of a physical print",
-        width: 1600,
-        height: 1280,
       },
     ],
   },

@@ -40,7 +40,12 @@ test("controller-tower is a flat projects item with CAD-only detail fields", () 
   assert.equal(item?.category, "3D Print")
   assert.equal(item?.status, "v0.0.2-alpha · CAD only")
   assert.equal(item?.images.length, 1)
+  assert.equal(item?.images[0], "/images/portfolio/controller-tower/cover_16x9.jpg")
   assert.equal(item?.gallery?.length, 9)
+  assert.equal(
+    item?.gallery?.[0]?.src,
+    "/images/portfolio/controller-tower/closeup_top_20deg_v1_a_share.jpg",
+  )
   assert.equal(item?.versions?.length, 2)
   assert.ok((item?.specs?.length ?? 0) > 0)
   assert.equal(getPortfolioItemPath("controller-tower"), "/portfolio/controller-tower")

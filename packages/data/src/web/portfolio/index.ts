@@ -3,6 +3,8 @@ export type PortfolioVersion = {
   date?: string;
   status?: string;
   notes: string;
+  /** Optional bullet highlights shown inside a version tab panel. */
+  highlights?: string[];
   url?: string;
   urlLabel?: string;
 };
@@ -89,9 +91,16 @@ export const projectsItems: PortfolioItem[] = [
       {
         version: "v0.0.1-alpha",
         date: "Dec 20, 2026",
-        status: "Baseline",
+        status: "Digital baseline",
         notes:
-          "First parametric tower baseline. Boxy fork cradles, plain octagonal spine, flat weighted base, single pyramid top cap, and 12° showcase tilt.",
+          "First parametric tower baseline. Digital only: unsliced and not physically printed. Boxy fork cradles, plain octagonal spine, flat weighted base, single pyramid top cap, and 12° showcase tilt. Controller fit used estimated envelopes before realistic stand-in checks.",
+        highlights: [
+          "Assembled size: 180 x 238 x 614 mm (W x D x H)",
+          "Showcase tilt: 12°",
+          "Tier pitch: 140 mm",
+          "Boxy forks, plain octagonal spine, pyramid top cap",
+          "Estimated controller envelopes (pre stand-in fit checks)",
+        ],
         url: "https://drive.google.com/drive/folders/1j_bl82lFObcsNvx0rG3SEpn2ho3WgeLe",
         urlLabel: "v0.0.1-alpha files (Drive)",
       },
@@ -100,7 +109,17 @@ export const projectsItems: PortfolioItem[] = [
         date: "Dec 22, 2026",
         status: "CAD only",
         notes:
-          "Locked CAD revision. Sculpted and tapered forks, fluted spine with accent collar rings, stepped plinth, 20° showcase tilt, 8.5 mm front retention lip (swept for 5° Xbox 360 removal clearance), 18 mm Joy-Con spacers with front stop, and a 90°-rotated curved U headset rest with a 40 mm taller neck. Renders show colorway S2a (PETG Black spine and forks, PLA Silk+ Silver base, collars, spacers, and headset rest). For the planned physical print, Joy-Con spacers switch to PETG Black and the headset-rest neck stays Silver (no re-renders). Still CAD-only, unsliced, and not yet physically printed. Beta will follow physical E2E print tests on the Bambu Lab P2S Combo.",
+          "Locked CAD revision. Still CAD-only: unsliced and not physically printed. Sculpted tapered forks, fluted spine with accent collar rings, stepped plinth, and a 90°-rotated curved U headset rest with a 40 mm taller neck. Renders show colorway S2a; the planned physical print switches Joy-Con spacers to PETG Black while the headset-rest neck stays Silver. Beta follows physical E2E print tests on the Bambu Lab P2S Combo.",
+        highlights: [
+          "Assembled size: 180 x 253 x 645.1 mm (W x D x H)",
+          "Showcase tilt: 20°",
+          "Tier pitch: 124 mm",
+          "Front retention lip: 8.5 mm (sized for 5° Xbox 360 removal clearance)",
+          "Joy-Con spacers: 18 mm with front stop",
+          "Headset rest: 90° curved U, +40 mm neck",
+          "S2a render colorway (PETG Black spine and forks; PLA Silk+ Silver base, collars, spacers, headset rest)",
+          "Print colorway: Joy-Con spacers switch to PETG Black; headset-rest neck stays Silver",
+        ],
         url: "https://drive.google.com/drive/folders/1Ci6CJGZb8S0VZ7DiyRF4cTYNPSIvrSW6",
         urlLabel: "v0.0.2-alpha files (Drive)",
       },

@@ -17,6 +17,7 @@ import Footer from "@/components/footer"
 import OutrunGrid from "@/components/outrun-hero-background"
 import ImageSlider, { type ImageSliderSlide } from "@/components/portfolio/image-slider"
 import ModelViewer3D from "@/components/portfolio/model-viewer-3d"
+import VersionTabs from "@/components/portfolio/version-tabs"
 import { Badge } from "@workspace/ui/components/badge"
 import { useAppTheme } from "@/hooks/use-app-theme"
 import { getClasses } from "../../podcast/podcast-page.theme"
@@ -274,53 +275,7 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
                 ) : null}
               </section>
 
-              {versions.length > 0 ? (
-                <section className="space-y-4" aria-label="Versions">
-                  <h2 className={`text-2xl font-semibold tracking-tight ${classes.heading}`}>
-                    Versions
-                  </h2>
-                  <ol className="space-y-4">
-                    {[...versions].reverse().map((entry) => (
-                      <li
-                        key={entry.version}
-                        className={`rounded-2xl border p-4 md:p-5 space-y-3 ${classes.card}`}
-                      >
-                        <div className="flex flex-wrap items-center gap-2">
-                          <Badge
-                            variant="secondary"
-                            className={`rounded-full border px-3 py-1 text-sm font-medium ${classes.chip}`}
-                          >
-                            {entry.version}
-                          </Badge>
-                          {entry.status ? (
-                            <Badge
-                              variant="outline"
-                              className={`rounded-full border px-3 py-1 text-sm font-medium ${classes.chip}`}
-                            >
-                              {entry.status}
-                            </Badge>
-                          ) : null}
-                          {entry.date ? (
-                            <span className={`text-sm ${classes.meta}`}>{entry.date}</span>
-                          ) : null}
-                        </div>
-                        <p className={`text-base leading-relaxed ${classes.body}`}>{entry.notes}</p>
-                        {entry.url ? (
-                          <a
-                            href={entry.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 ${classes.chip} ${classes.linkFocus}`}
-                          >
-                            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                            {entry.urlLabel ?? "Files"}
-                          </a>
-                        ) : null}
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-              ) : null}
+              {versions.length > 0 ? <VersionTabs versions={versions} /> : null}
 
               {specs.length > 0 ? (
                 <section className="space-y-4" aria-label="Specs">

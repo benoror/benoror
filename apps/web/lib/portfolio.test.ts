@@ -47,6 +47,19 @@ test("controller-tower is a flat projects item with CAD-only detail fields", () 
     "/images/portfolio/controller-tower/closeup_top_20deg_v1_a_share.jpg",
   )
   assert.equal(item?.versions?.length, 2)
+  assert.equal(item?.versions?.[0]?.version, "v0.0.1-alpha")
+  assert.equal(item?.versions?.[1]?.version, "v0.0.2-alpha")
+  assert.equal(
+    item?.versions?.[0]?.url,
+    "https://drive.google.com/drive/folders/1j_bl82lFObcsNvx0rG3SEpn2ho3WgeLe",
+  )
+  assert.equal(
+    item?.versions?.[1]?.url,
+    "https://drive.google.com/drive/folders/1Ci6CJGZb8S0VZ7DiyRF4cTYNPSIvrSW6",
+  )
+  assert.ok((item?.versions?.[0]?.highlights?.length ?? 0) > 0)
+  assert.ok((item?.versions?.[1]?.highlights?.length ?? 0) > 0)
+  assert.match(item?.versions?.[1]?.notes ?? "", /CAD-only/)
   assert.ok((item?.specs?.length ?? 0) > 0)
   assert.equal(item?.models3d?.length, 1)
   assert.equal(

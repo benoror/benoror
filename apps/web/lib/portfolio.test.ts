@@ -46,6 +46,7 @@ test("controller-tower is a flat projects item with CAD-only detail fields", () 
     item?.gallery?.[0]?.src,
     "/images/portfolio/controller-tower/closeup_top_20deg_v1_a_share.jpg",
   )
+  assert.notEqual(item?.images[0], item?.gallery?.[0]?.src)
   assert.equal(item?.versions?.length, 2)
   assert.equal(item?.versions?.[0]?.version, "v0.0.1-alpha")
   assert.equal(item?.versions?.[1]?.version, "v0.0.2-alpha")

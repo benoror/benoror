@@ -128,16 +128,43 @@ function collectExternalLinks(item: PortfolioItem): ExternalLinkItem[] {
 
 function buildHeroSlides(item: PortfolioItem): ImageSliderSlide[] {
   const coverAlt = item.imageAlt ?? item.title
-  if (item.gallery && item.gallery.length > 1) {
-    return item.gallery.map((image) => ({
+  const coverSrc = item.images[0]
+
+  if (item.gallery && item.gallery.length > 0) {
+    const gallerySlides: ImageSliderSlide[] = item.gallery.map((image) => ({
       src: image.src,
       alt: image.alt,
       caption: image.caption,
+      fit: "contain",
+    }))
+
+    const coverAlreadyInGallery = coverSrc
+      ? item.gallery.some((image) => image.src === coverSrc)
+      : false
+
+    if (coverSrc && !coverAlreadyInGallery) {
+      return [
+        {
+          src: coverSrc,
+          alt: coverAlt,
+          caption: coverAlt,
+          fit: "cover",
+        },
+        ...gallerySlides,
+      ]
+    }
+
+    return gallerySlides
+  }
+
+  if (item.images.length > 1) {
+    return item.images.map((src, index) => ({
+      src,
+      alt: coverAlt,
+      fit: index === 0 ? "cover" : "contain",
     }))
   }
-  if (item.images.length > 1) {
-    return item.images.map((src) => ({ src, alt: coverAlt }))
-  }
+
   return []
 }
 
@@ -188,7 +215,7 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
                       className="h-full"
                       prioritizeFirstImage
                       showControls
-                      fit="contain"
+                      fit="cover"
                       sizes="(min-width: 1024px) 72rem, 100vw"
                       requireInteractionForAutoplay={false}
                       onIndexChange={setHeroIndex}
@@ -213,7 +240,7 @@ export function PortfolioItemPageClient({ item }: PortfolioItemPageClientProps) 
                     fill
                     priority
                     sizes="(min-width: 1024px) 72rem, 100vw"
-                    className="object-contain bg-black/20"
+                    className="object-cover"
                   />
                 </div>
               ) : null}

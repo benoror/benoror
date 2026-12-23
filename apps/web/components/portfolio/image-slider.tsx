@@ -36,6 +36,8 @@ export type ImageSliderSlide = {
   src: string
   alt: string
   caption?: string
+  /** Per-slide object-fit. Falls back to the slider-level `fit` prop when omitted. */
+  fit?: "cover" | "contain"
 }
 
 interface ImageSliderProps {
@@ -89,7 +91,8 @@ export default function ImageSlider({
   const currentSlide = resolvedSlides[currentIndex] ?? resolvedSlides[0]!
   const currentSource = currentSlide.src
   const videoMedia = VIDEO_MEDIA[currentSource]
-  const objectFitClass = fit === "contain" ? "object-contain bg-black/20" : "object-cover"
+  const slideFit = currentSlide.fit ?? fit
+  const objectFitClass = slideFit === "contain" ? "object-contain bg-black/20" : "object-cover"
 
   const resetAutoplay = () => {
     if (autoplayTimeoutRef.current) {

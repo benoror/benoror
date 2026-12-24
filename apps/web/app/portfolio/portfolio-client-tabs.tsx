@@ -90,7 +90,7 @@ export default function PortfolioClientTabs({ projects, media }: PortfolioClient
       {classes.showOutrunGrid && <OutrunGrid />}
       <div className="container mx-auto px-4 pt-24 pb-12">
         <div className={classes.panel}>
-          <h3 className={`text-1xl md:text-5xl font-bold mb-8 hero-text text-center ${classes.heading} ${classes.headingAccent}`}>Portfolio</h3>
+          <h1 className={`text-3xl md:text-5xl font-bold mb-8 text-center ${classes.heading} ${classes.headingAccent}`}>Portfolio</h1>
           {/* Tab Navigation */}
           <div className={`flex flex-wrap gap-1 border-b mb-8 overflow-x-auto pb-0 ${classes.tabBorder}`}>
             {tabs.map((tab) => (

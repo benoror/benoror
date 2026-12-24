@@ -1,116 +1,136 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useContext, useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { ModeToggle } from "@/components/mode-toggle"
-import { Menu, X } from "lucide-react"
-import { useMediaQuery } from "@/hooks/use-media-query"
-import { LINKS } from '@workspace/data/shared/profile';
+import { Menu, MessageSquareText, Pause, Play, X } from "lucide-react"
+import { LINKS } from "@workspace/data/shared/profile"
 import { useAppTheme } from "@/hooks/use-app-theme"
+import { useAmbientMotion } from "./ambient-motion"
+import { OpenChat } from "./chatbot/chatbot-ui"
+import { ModeToggle } from "./mode-toggle"
 import { getClasses } from "./navbar.theme"
+import styles from "./styles.module.css"
 
-import styles from './styles.module.css'
+const pages = [
+  ["Home", LINKS.website.url, false],
+  ["Portfolio", LINKS.portfolio.url, false],
+  ["Resume", LINKS.resume.url, true],
+  ["Blog", LINKS.blog.url, true],
+  ["Podcast", LINKS.pop_podcast.url, false],
+  ["Notes", LINKS.notes.url, true],
+  ["Feed", LINKS.feed_page.url, false],
+] as const
 
-export default function Navbar() {
+export default function Navbar({ home = false }: { home?: boolean }) {
   const { themeKind } = useAppTheme()
   const classes = getClasses(themeKind)
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const isMobile = useMediaQuery("(max-width: 768px)")
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const { paused, toggle } = useAmbientMotion()
+  const openChat = useContext(OpenChat)
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setIsScrolled(true)
-      } else {
-        setIsScrolled(false)
-      }
-    }
-
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
+    const sync = () => setScrolled(window.scrollY > 10)
+    sync()
+    window.addEventListener("scroll", sync, { passive: true })
+    return () => window.removeEventListener("scroll", sync)
   }, [])
 
+  const controls = `inline-grid place-items-center size-9 cursor-pointer rounded-md ${classes.text}`
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        classes.header(isScrolled)
-      }`}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false)
+          trigger.current?.focus()
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+      className={`fixed top-0 inset-x-0 z-50 motion-safe:transition-colors ${classes.header(scrolled || open)}`}
     >
-      <div className="container mx-auto px-4 flex items-center justify-between">
-        <Link href={LINKS.website.url} className={`hidden md:inline-flex text-xl font-bold tracking-tighter hover:no-underline items-center gap-2 ${classes.text}`}>
-          Ben Orozco
+      <div className={`container mx-auto px-4 flex items-center justify-between ${styles.navbar}`}>
+        <Link
+          href={home ? "#top" : LINKS.website.url}
+          aria-label="Ben Orozco home"
+          className={`inline-flex items-center gap-2 text-xl font-bold tracking-tighter ${classes.text}`}
+        >
+          <span className={styles.wordmark} aria-hidden="true">
+            <svg viewBox="0 0 46 34" width="43" height="32" fill="none">
+              <path
+                fill="currentColor"
+                d="M8 11a15.6 15.6 0 0 1 30 0zM7.6 12.6h30.8v3.2H7.6zM8 17.8h29.8v2H8zM10 22h26v1H10z"
+              />
+              <path fill="var(--outrun-night)" d="m0 27 14-12 6 4 7-11 12 15 7 4z" />
+              <path
+                d="m1 28 13-12 6 4 7-10 14 17h-9l-6-7-9 10H6"
+                stroke="var(--outrun-cyan)"
+                strokeWidth="2.5"
+              />
+            </svg>
+            benoror
+          </span>
+          <span className={styles.name}>Ben Orozco</span>
         </Link>
-
-        {isMobile ? (
-          <>
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className={`p-2 focus:outline-none ${classes.menuIcon}`}
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-
-            {isMenuOpen && (
-              <div className={`fixed inset-0 top-16 z-40 p-4 ${classes.menuOverlay}`}>
-                <nav className="flex flex-col space-y-6 text-lg">
-                  <Link href={LINKS.website.url} className={`${styles.navLink} ${classes.text} hover:no-underline`} onClick={() => setIsMenuOpen(false)}>
-                    Home
-                  </Link>
-                  <Link href={LINKS.portfolio.url} className={`${styles.navLink} ${classes.text} hover:no-underline`} onClick={() => setIsMenuOpen(false)}>
-                    Portfolio
-                  </Link>
-                  <Link href={LINKS.resume.url} target="_blank" className={`${styles.navLink} ${classes.text} hover:no-underline`} onClick={() => setIsMenuOpen(false)}>
-                    Resume
-                  </Link>
-                  <Link href={LINKS.notes.url} target="_blank" className={`${styles.navLink} ${classes.text} hover:no-underline`} onClick={() => setIsMenuOpen(false)}>
-                    Notes
-                  </Link>
-                  <Link href={LINKS.blog.url} target="_blank" className={`${styles.navLink} ${classes.text} hover:no-underline`} onClick={() => setIsMenuOpen(false)}>
-                    Blog
-                  </Link>
-                  <Link href={LINKS.pop_podcast.url} className={`${styles.navLink} ${classes.text} hover:no-underline`} onClick={() => setIsMenuOpen(false)}>
-                    Podcast
-                  </Link>
-                  <Link href={LINKS.feed_page.url} className={`${styles.navLink} ${classes.text} hover:no-underline`} onClick={() => setIsMenuOpen(false)}>
-                    Feed
-                  </Link>
-                  <div className="pt-4">
-                    <ModeToggle />
-                  </div>
-                </nav>
-              </div>
-            )}
-          </>
-        ) : (
-          <div className="flex items-center space-x-8">
-            <nav className="flex space-x-8 text-sm font-medium">
-              <Link href={LINKS.website.url} className={`${styles.navLink} ${classes.text} hover:no-underline`}>
-                Home
+        <div className="flex items-center gap-0.5 sm:gap-2">
+          <button
+            type="button"
+            ref={trigger}
+            className={`${controls} order-last lg:hidden`}
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="site-links"
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+          <nav
+            id="site-links"
+            aria-label="Main"
+            className={`${open ? `fixed inset-x-0 top-13 max-h-[calc(100dvh-3.25rem)] overflow-y-auto p-5 ${classes.menuOverlay}` : "hidden"} lg:static lg:flex lg:items-center lg:gap-6 xl:gap-8 lg:bg-transparent lg:overflow-visible lg:p-0 text-sm font-medium`}
+          >
+            {pages.map(([label, url, external]) => (
+              <Link
+                key={label}
+                href={home && label === "Home" ? "#top" : url}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+                aria-current={home && label === "Home" ? "page" : undefined}
+                className={`block py-3 lg:py-1 ${styles.navLink} ${classes.text}`}
+                onClick={() => setOpen(false)}
+              >
+                {label}
               </Link>
-              <Link href={LINKS.portfolio.url} className={`${styles.navLink} ${classes.text} hover:no-underline`}>
-                Portfolio
-              </Link>
-              <Link href={LINKS.resume.url} target="_blank" className={`${styles.navLink} ${classes.text} hover:no-underline`}>
-                Resume
-              </Link>
-              <Link href={LINKS.blog.url} target="_blank" className={`${styles.navLink} ${classes.text} hover:no-underline`}>
-                Blog
-              </Link>
-              <Link href={LINKS.pop_podcast.url} className={`${styles.navLink} ${classes.text} hover:no-underline`}>
-                Podcast
-              </Link>
-              <Link href={LINKS.notes.url} target="_blank" className={`${styles.navLink} ${classes.text} hover:no-underline`}>
-                Notes
-              </Link>
-              <Link href={LINKS.feed_page.url} className={`${styles.navLink} ${classes.text} hover:no-underline`}>
-                Feed
-              </Link>
-            </nav>
-            <ModeToggle />
-          </div>
-        )}
+            ))}
+          </nav>
+          <span className="hidden lg:block h-5 w-px mx-3 bg-current opacity-20" aria-hidden="true" />
+          <button
+            id="chat-launcher"
+            type="button"
+            aria-label="Open chat"
+            title="Open chat"
+            aria-controls="chat-prompt"
+            className={controls}
+            onClick={() => {
+              setOpen(false)
+              openChat()
+            }}
+          >
+            <MessageSquareText size={18} />
+          </button>
+          <button
+            type="button"
+            aria-label={paused ? "Play scene" : "Pause scene"}
+            title={paused ? "Play scene" : "Pause scene"}
+            className={`${controls} ${styles.playback}`}
+            onClick={toggle}
+          >
+            {paused ? <Play size={16} /> : <Pause size={16} />}
+          </button>
+          <ModeToggle />
+        </div>
       </div>
     </header>
   )

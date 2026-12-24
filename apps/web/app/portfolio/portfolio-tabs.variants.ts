@@ -1,14 +1,14 @@
 import { cva } from "class-variance-authority"
 import type { AppThemeKind } from "@/hooks/use-app-theme"
-import { isBlueDarkTheme } from "@/lib/theme-styles"
 
-type Tone = "blueDark" | "light"
+type Tone = "blueDark" | "light" | "outrun"
 
 const tabTriggerVariants = cva(
   "px-4 md:px-6 py-3 text-sm md:text-lg font-medium transition-colors relative whitespace-nowrap cursor-pointer border border-transparent",
   {
     variants: {
       tone: {
+        outrun: "",
         blueDark: "",
         light: "",
       },
@@ -18,6 +18,16 @@ const tabTriggerVariants = cva(
       },
     },
     compoundVariants: [
+      {
+        tone: "outrun",
+        state: "active",
+        className: "text-outrun-ice border-outrun-pink/50 bg-outrun-magenta/20 rounded-t-md",
+      },
+      {
+        tone: "outrun",
+        state: "inactive",
+        className: "text-outrun-cyan hover:text-outrun-rose",
+      },
       {
         tone: "blueDark",
         state: "active",
@@ -47,6 +57,7 @@ const tabTriggerVariants = cva(
 const tabCountVariants = cva("ml-2 text-xs md:text-sm px-1.5 py-0.5 rounded-full", {
   variants: {
     tone: {
+      outrun: "bg-outrun-dusk text-outrun-ice",
       blueDark: "bg-sky-800/60",
       light: "bg-sky-100 text-sky-700",
     },
@@ -56,6 +67,7 @@ const tabCountVariants = cva("ml-2 text-xs md:text-sm px-1.5 py-0.5 rounded-full
 const tabIndicatorVariants = cva("absolute bottom-0 left-0 right-0 h-0.5", {
   variants: {
     tone: {
+      outrun: "bg-outrun-pink",
       blueDark: "bg-sky-500",
       light: "bg-sky-600",
     },
@@ -63,7 +75,7 @@ const tabIndicatorVariants = cva("absolute bottom-0 left-0 right-0 h-0.5", {
 })
 
 function getTabTone(themeKind: AppThemeKind): Tone {
-  return isBlueDarkTheme(themeKind) ? "blueDark" : "light"
+  return themeKind === "dark" ? "blueDark" : themeKind
 }
 
 export function getClasses(themeKind: AppThemeKind) {

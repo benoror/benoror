@@ -74,12 +74,17 @@ export function useConversationUI({
       dispatch({ type: "MINIMIZE" })
     }
 
+    // A page scroll returns the reading area to the visitor. Scrolling inside
+    // the conversation does not bubble here and leaves the transcript open.
+    const minimize = () => dispatch({ type: "MINIMIZE" })
     document.addEventListener("mousedown", handlePointerDown)
     document.addEventListener("touchstart", handlePointerDown)
+    window.addEventListener("scroll", minimize, { passive: true })
 
     return () => {
       document.removeEventListener("mousedown", handlePointerDown)
       document.removeEventListener("touchstart", handlePointerDown)
+      window.removeEventListener("scroll", minimize)
     }
   }, [isExpanded, rootElement])
 

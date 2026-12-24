@@ -16,7 +16,7 @@ export function ModeToggle() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className={classes.trigger}>
           {activeTheme === "outrun" ? (
-            <Sparkles className="h-[1.2rem] w-[1.2rem] text-pink-400" />
+            <Sparkles className="h-[1.2rem] w-[1.2rem]" />
           ) : showDarkIcon ? (
             <Moon className="h-[1.2rem] w-[1.2rem]" />
           ) : (

@@ -1,20 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
-import { resolveBootstrapTheme } from "@/lib/theme-default-policy"
+import { ThemeProvider as NextThemesProvider } from "next-themes"
 import { TooltipProvider } from "@workspace/ui/components/tooltip"
-
-function ThemeBootstrap() {
-  const { setTheme } = useTheme()
-
-  React.useEffect(() => {
-    const bootstrapTheme = resolveBootstrapTheme()
-    if (bootstrapTheme) setTheme(bootstrapTheme)
-  }, [setTheme])
-
-  return null
-}
+import { AmbientMotionProvider } from "./ambient-motion"
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -27,8 +16,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         disableTransitionOnChange
         enableColorScheme
       >
-        <ThemeBootstrap />
-        {children}
+        <AmbientMotionProvider>{children}</AmbientMotionProvider>
       </NextThemesProvider>
     </TooltipProvider>
   )

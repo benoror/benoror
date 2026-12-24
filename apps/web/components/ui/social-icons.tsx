@@ -1,6 +1,5 @@
 "use client"
 
-import { motion } from "framer-motion"
 import { Mail, Rss } from "lucide-react"
 import { HOME, LINKS } from "@workspace/data/shared/profile"
 import { shortURL } from "@workspace/utils/url"
@@ -57,19 +56,13 @@ export function SocialIcons({
 
   const tooltipClassName =
     themeKind === "outrun"
-      ? "bg-slate-950/65 border border-cyan-300/25 text-cyan-100 backdrop-blur-md"
+      ? "bg-outrun-night border border-outrun-cyan/40 text-outrun-ice"
       : themeKind === "light"
         ? "bg-white/95 border border-sky-200/80 text-sky-800 backdrop-blur-md shadow-[0_10px_30px_rgba(15,23,42,0.10)]"
         : "bg-slate-950/70 border border-sky-300/20 text-sky-100 backdrop-blur-md"
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      viewport={{ once: true }}
-      className={`flex space-x-6 ${containerClassName}`}
-    >
+    <div className={`${styles.socials} ${containerClassName}`}>
       <IconLink
         icon={<PlatformIcon platform="github" size={24} />}
         link={LINKS.github.url}
@@ -134,6 +127,6 @@ export function SocialIcons({
         className={iconClassName}
         tooltipClassName={tooltipClassName}
       />
-    </motion.div>
+    </div>
   )
 }

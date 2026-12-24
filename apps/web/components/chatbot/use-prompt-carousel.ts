@@ -1,40 +1,29 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { useAmbientMotion } from "../ambient-motion"
 
 export function usePromptCarousel(prompts: string[], enabled: boolean) {
-  const [currentPromptIndex, setCurrentPromptIndex] = useState(0)
-  const [typedCharCount, setTypedCharCount] = useState(0)
+  const [index, setIndex] = useState(0)
+  const { paused } = useAmbientMotion()
 
-  const promptCount = Math.max(1, prompts.length)
-  const currentPrompt = prompts[currentPromptIndex % promptCount] ?? ""
-
+  // Rotate complete suggestions rather than shifting the caret on each letter.
   useEffect(() => {
-    if (!enabled) {
-      setTypedCharCount(0)
-      return
-    }
-    if (!currentPrompt) return
-
-    const isTyping = typedCharCount < currentPrompt.length
-    const delayMs = isTyping ? 42 : 1600
-
-    const timeout = setTimeout(() => {
-      if (isTyping) {
-        setTypedCharCount((count) => count + 1)
-        return
+    if (!enabled || paused || prompts.length < 2) return
+    let timer: number
+    const sync = () => {
+      window.clearInterval(timer)
+      if (!document.hidden) {
+        timer = window.setInterval(() => setIndex(i => (i + 1) % prompts.length), 6000)
       }
+    }
+    sync()
+    document.addEventListener("visibilitychange", sync)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener("visibilitychange", sync)
+    }
+  }, [enabled, paused, prompts.length])
 
-      setCurrentPromptIndex((prevIndex) => (prevIndex + 1) % promptCount)
-      setTypedCharCount(0)
-    }, delayMs)
-
-    return () => clearTimeout(timeout)
-  }, [enabled, currentPrompt, typedCharCount, promptCount])
-
-  const typedPrompt = enabled ? currentPrompt.slice(0, typedCharCount) : ""
-
-  return {
-    typedPrompt,
-  }
+  return prompts[index] ?? prompts[0]
 }

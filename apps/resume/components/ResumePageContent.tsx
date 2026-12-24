@@ -29,7 +29,7 @@ export default function ResumePageContent({
       <Education education={document.education} />
       <Languages languages={document.languages} />
       <footer className="text-center text-xs mb-3 print:hidden">
-        <a href="https://github.com/benoror/benoror" target="_blank" className="text-muted-foreground/50 hover:text-muted-foreground transition-colors">
+        <a href="https://github.com/benoror/benoror" target="_blank" rel="noopener noreferrer" className="text-muted-foreground/50 hover:text-muted-foreground transition-colors">
           Made with TypeScript, React, Next.js, Tailwind and shadcn/ui <GitHubIcon className="w-3 h-3 mx-0.5 mb-0.5 inline" />
         </a>
       </footer>

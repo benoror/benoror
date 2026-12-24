@@ -1,5 +1,6 @@
 "use client"
 
+import { navigationHref } from "@workspace/data/shared/navigation"
 import { useContext, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { Menu, MessageSquareText, Pause, Play, X } from "lucide-react"
@@ -53,7 +54,7 @@ export default function Navbar({ home = false }: { home?: boolean }) {
     >
       <div className={`container mx-auto px-4 flex items-center justify-between ${styles.navbar}`}>
         <Link
-          href={home ? "#top" : LINKS.website.url}
+          href={home ? "#top" : navigationHref(LINKS.website.url) ?? "/"}
           aria-label="Ben Orozco home"
           className={`inline-flex items-center gap-2 text-xl font-bold tracking-tighter ${classes.text}`}
         >
@@ -91,19 +92,23 @@ export default function Navbar({ home = false }: { home?: boolean }) {
             aria-label="Main"
             className={`${open ? `fixed inset-x-0 top-13 max-h-[calc(100dvh-3.25rem)] overflow-y-auto p-5 ${classes.menuOverlay}` : "hidden"} lg:static lg:flex lg:items-center lg:gap-6 xl:gap-8 lg:bg-transparent lg:overflow-visible lg:p-0 text-sm font-medium`}
           >
-            {pages.map(([label, url, external]) => (
-              <Link
-                key={label}
-                href={home && label === "Home" ? "#top" : url}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noopener noreferrer" : undefined}
-                aria-current={home && label === "Home" ? "page" : undefined}
-                className={`block py-3 lg:py-1 ${styles.navLink} ${classes.text}`}
-                onClick={() => setOpen(false)}
-              >
-                {label}
-              </Link>
-            ))}
+            {pages.map(([label, url, external]) => {
+              const href = home && label === "Home" ? "#top" : navigationHref(url)
+              if (!href) return null
+              return (
+                <Link
+                  key={label}
+                  href={href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  aria-current={home && label === "Home" ? "page" : undefined}
+                  className={`block py-3 lg:py-1 ${styles.navLink} ${classes.text}`}
+                  onClick={() => setOpen(false)}
+                >
+                  {label}
+                </Link>
+              )
+            })}
           </nav>
           <span className="hidden lg:block h-5 w-px mx-3 bg-current opacity-20" aria-hidden="true" />
           <button

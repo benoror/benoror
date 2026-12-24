@@ -1,3 +1,4 @@
+import { absoluteHref } from '@workspace/data/shared/navigation';
 import { LINKS } from '@workspace/data/shared/profile';
 import type { IAchievement, IResumeDocument, IResumeVariantSections, IRole, ISkill } from '@workspace/data/resume/schema';
 import { shortURL } from '@workspace/utils/url';
@@ -73,7 +74,8 @@ export function buildResumeMarkdown(
   resumeUrl: string,
   sections?: IResumeVariantSections,
 ): string {
-  const publicResumeUrl = resumeUrl.replace(/\/$/, '');
+  const publicResumeUrl = absoluteHref(resumeUrl) ?? '/';
+  const websiteUrl = absoluteHref(LINKS.website.url);
   const lines: string[] = [];
   const sortedSkills = [...document.skills].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
@@ -84,10 +86,10 @@ export function buildResumeMarkdown(
   lines.push('');
   lines.push('## Contact');
   lines.push(`- Email: [${document.about.public_email}](mailto:${document.about.public_email})`);
-  lines.push(`- Website: [${shortURL(LINKS.website.url)}](${LINKS.website.url})`);
+  if (websiteUrl) lines.push(`- Website: [${shortURL(websiteUrl)}](${websiteUrl})`);
   lines.push(`- GitHub: [${shortURL(LINKS.github.url)}](${LINKS.github.url})`);
   lines.push(`- LinkedIn: [${shortURL(LINKS.linkedin.url)}](${LINKS.linkedin.url})`);
-  lines.push(`- Blog: [${shortURL(LINKS.blog.url)}](${LINKS.blog.url})`);
+  lines.push(`- Blog: [${shortURL(LINKS.blog.url)}](${absoluteHref(LINKS.blog.url)})`);
   lines.push(`- Resume URL: [${shortURL(publicResumeUrl)}](${publicResumeUrl})`);
   lines.push('');
   lines.push('## About');

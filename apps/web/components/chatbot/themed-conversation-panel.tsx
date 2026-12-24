@@ -1,5 +1,7 @@
 "use client"
 
+import { navigationHref } from "@workspace/data/shared/navigation"
+import { defaultUrlTransform } from "streamdown"
 import { AnimatePresence, motion } from "framer-motion"
 import { ChevronDown } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
@@ -97,6 +99,10 @@ export const ThemedConversationPanel = memo(function ThemedConversationPanel({
                               </div>
                             ) : (
                               <MessageResponse
+                                urlTransform={(url, key, node) => {
+                                  const safe = defaultUrlTransform(url, key, node)
+                                  return safe && key === "href" ? navigationHref(safe) : safe
+                                }}
                                 className={`font-mono text-left text-sm leading-5 ${classes.conversationText} [&_*]:!text-inherit`}
                               >
                                 {message.content}

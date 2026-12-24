@@ -1,5 +1,6 @@
 "use client"
 
+import { navigationHref } from "@workspace/data/shared/navigation"
 import { Mail, Rss } from "lucide-react"
 import { HOME, LINKS } from "@workspace/data/shared/profile"
 import { shortURL } from "@workspace/utils/url"
@@ -24,11 +25,13 @@ function IconLink({
   className: string
   tooltipClassName?: string
 }) {
+  const href = navigationHref(link)
+  if (!href) return null
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         <a
-          href={link}
+          href={href}
           target="_blank"
           rel="noopener noreferrer"
           className={`inline-flex items-center justify-center leading-none ${styles.socialIcon} ${className}`}

@@ -7,6 +7,7 @@
     "node": "22.x"
   },
   "scripts": {
+    "test": "esbuild site-links.test.ts quartz/util/*.test.ts --bundle --platform=node --format=esm --outdir=quartz/.quartz-cache/tests && node --test \"quartz/.quartz-cache/tests/**/*.test.js\"",
     "dev": "node ./scripts/run-quartz.mjs build --serve --port 3002 --wsPort 3003",
     "build": "node ./scripts/run-quartz.mjs build",
     "quartz": "node ./scripts/run-quartz.mjs",
@@ -19,6 +20,7 @@
     "@myriaddreamin/rehype-typst": "^0.6.0",
     "@napi-rs/simple-git": "0.1.22",
     "@tweenjs/tween.js": "^25.0.0",
+    "@workspace/utils": "workspace:*",
     "ansi-truncate": "^1.4.0",
     "async-mutex": "^0.5.0",
     "chokidar": "^4.0.3",

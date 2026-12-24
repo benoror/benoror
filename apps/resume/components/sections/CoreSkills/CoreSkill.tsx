@@ -12,7 +12,7 @@ export default function CoreSkill({ skill }: { skill: ISkill}) {
 
   return (
     <div className="CoreSkill w-full">
-      <a onClick={handleClick} className="text-brand-emphasis hover:underline cursor-pointer text-center">
+      <a href={`#${skill.slug ?? "skills"}`} onClick={handleClick} className="text-brand-emphasis hover:underline cursor-pointer text-center">
         <div>{skill.name}</div>
         <AnimatedProgress value={skill.level ?? 0} />
       </a>

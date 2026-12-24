@@ -1,5 +1,9 @@
+import { PRODUCTION, siteHref } from "@workspace/utils/sites"
+import { sites } from "./site-links"
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
+
+const website = siteHref(sites, PRODUCTION.apex)
 
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
@@ -7,7 +11,7 @@ export const sharedPageComponents: SharedLayout = {
   afterBody: [],
   footer: Component.Footer({
     links: {
-      Website: "https://benoror.com",
+      ...(website ? { Website: website } : {}),
       GitHub: "https://github.com/benoror/benoror",
     },
   }),

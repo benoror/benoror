@@ -1,5 +1,6 @@
 "use client"
 
+import { navigationHref } from "@workspace/data/shared/navigation"
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -104,7 +105,7 @@ export default function Hero() {
           <p className={classes.subtitle}>{HOME.header}</p>
         </div>
         <div className={styles.actions}>
-          <Link href={LINKS.portfolio.url} className={classes.primaryButton}>
+          <Link href={navigationHref(LINKS.portfolio.url) ?? "/portfolio"} className={classes.primaryButton}>
             View Portfolio <ArrowUpRight aria-hidden="true" size={18} />
           </Link>
           <a href="#about" className={classes.secondaryButton}>

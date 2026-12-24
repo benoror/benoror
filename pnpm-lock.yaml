@@ -41,6 +41,9 @@ importers:
       '@tweenjs/tween.js':
         specifier: ^25.0.0
         version: 25.0.0
+      '@workspace/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
       ansi-truncate:
         specifier: ^1.4.0
         version: 1.4.0

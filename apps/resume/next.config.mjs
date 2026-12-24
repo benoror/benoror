@@ -1,5 +1,8 @@
+import { resolveSites } from "@workspace/utils/sites"
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: { NEXT_PUBLIC_SITE_ROUTING: JSON.stringify(resolveSites("resume", process.env)) },
   transpilePackages: ["@workspace/ui", "@workspace/data", "@workspace/utils"],
   async redirects() {
     const moves = [

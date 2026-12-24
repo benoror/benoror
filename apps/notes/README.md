@@ -51,7 +51,7 @@ Create a separate Vercel project for `apps/notes`:
 6. Set Node.js runtime to **22.x** (also declared in `apps/notes/package.json` engines).
 7. (Optional) Add your custom domain (e.g. `notes.benoror.com`) in project domains.
 
-Quartz note: sitemap/RSS generation depends on correct `baseUrl` configuration (`notes.benoror.com` is already set in `quartz.config.ts`).
+Quartz keeps `notes.benoror.com` as the canonical host. The Website footer and RSS links use the current deployment. See [linking the three apps](../../docs/deployment-links.md) for Preview branch aliases, skipped deployments and custom origins.
 
 This deploys Quartz as a static site from the generated `public/` output.
 

@@ -27,6 +27,7 @@ interface Options {
   enableSiteMap: boolean
   enableRSS: boolean
   rssLimit?: number
+  rssOrigin?: string
   rssFullHtml: boolean
   rssSlug: string
   includeEmptyFiles: boolean
@@ -53,20 +54,21 @@ function generateSiteMap(cfg: GlobalConfiguration, idx: ContentIndexMap): string
   return `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>`
 }
 
-function generateRSSFeed(cfg: GlobalConfiguration, idx: ContentIndexMap, limit?: number): string {
-  const base = cfg.baseUrl ?? ""
+function generateRSSFeed(cfg: GlobalConfiguration, idx: ContentIndexMap, limit?: number, origin?: string): string {
+  const base = origin ?? `https://${cfg.baseUrl}`
+  const permalink = (slug: SimpleSlug) => `${base}/${encodeURI(slug).replace(/^\//, "")}`
 
   const createURLEntry = (slug: SimpleSlug, content: ContentDetails): string => `<item>
     <title>${escapeHTML(content.title)}</title>
-    <link>https://${joinSegments(base, encodeURI(slug))}</link>
-    <guid>https://${joinSegments(base, encodeURI(slug))}</guid>
+    <link>${permalink(slug)}</link>
+    <guid>${permalink(slug)}</guid>
     <description><![CDATA[ ${content.richContent ?? content.description} ]]></description>
     <pubDate>${content.rssDate?.toUTCString()}</pubDate>
   </item>`
 
   const items = Array.from(idx)
-    .filter(([_, content]) => content.includeInRss !== false)
-    .sort(([_, f1], [__, f2]) => {
+    .filter(([, content]) => content.includeInRss !== false)
+    .sort(([, f1], [, f2]) => {
       if (f1.rssDate && f2.rssDate) {
         return f2.rssDate.getTime() - f1.rssDate.getTime()
       } else if (f1.rssDate && !f2.rssDate) {
@@ -85,8 +87,8 @@ function generateRSSFeed(cfg: GlobalConfiguration, idx: ContentIndexMap, limit?:
 <rss version="2.0">
     <channel>
       <title>${escapeHTML(cfg.pageTitle)}</title>
-      <link>https://${base}</link>
-      <description>${!!limit ? i18n(cfg.locale).pages.rss.lastFewNotes({ count: limit }) : i18n(cfg.locale).pages.rss.recentNotes} on ${escapeHTML(
+      <link>${base || "/"}</link>
+      <description>${limit ? i18n(cfg.locale).pages.rss.lastFewNotes({ count: limit }) : i18n(cfg.locale).pages.rss.recentNotes} on ${escapeHTML(
         cfg.pageTitle,
       )}</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
@@ -121,7 +123,7 @@ export const ContentIndex: QuartzEmitterPlugin<Partial<Options>> = (opts) => {
           linkIndex.set(slug, {
             slug,
             filePath: file.data.relativePath!,
-            title: file.data.frontmatter?.title!,
+            title: file.data.frontmatter?.title ?? slug,
             links: file.data.links ?? [],
             tags: file.data.frontmatter?.tags ?? [],
             content: file.data.text ?? "",
@@ -148,7 +150,7 @@ export const ContentIndex: QuartzEmitterPlugin<Partial<Options>> = (opts) => {
       if (opts?.enableRSS) {
         yield write({
           ctx,
-          content: generateRSSFeed(cfg, linkIndex, opts.rssLimit),
+          content: generateRSSFeed(cfg, linkIndex, opts.rssLimit, opts.rssOrigin),
           slug: (opts?.rssSlug ?? "index") as FullSlug,
           ext: ".xml",
         })
@@ -183,7 +185,7 @@ export const ContentIndex: QuartzEmitterPlugin<Partial<Options>> = (opts) => {
               rel="alternate"
               type="application/rss+xml"
               title="RSS Feed"
-              href={`https://${ctx.cfg.configuration.baseUrl}/index.xml`}
+              href={`${opts.rssOrigin ?? `https://${ctx.cfg.configuration.baseUrl}`}/index.xml`}
             />,
           ],
         }

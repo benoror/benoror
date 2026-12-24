@@ -46,7 +46,9 @@ Full list: 💼 [portfolio.benoror.com](https://portfolio.benoror.com)
 
 This monorepo powers my personal website: [benoror.com](https://www.benoror.com)
 
-I use it as a playground to experiment with [Web & AI technologies](#tech-stack)
+I use it as a playground to experiment with [Web & AI technologies](#tech-stack).
+
+See [links between the three deployments](docs/deployment-links.md) for local development and Vercel Preview setup.
 
 ### `apps/`
 
@@ -59,7 +61,7 @@ I use it as a playground to experiment with [Web & AI technologies](#tech-stack)
 ### `packages/`
 
 - 🎨 [`ui/`](packages/ui) - Components library
-- 💿 [`data/`](packages/data) - Centralized data repository & TS types (like [resume.ts](packages/data/src/resume.ts))
+- 💿 [`data/`](packages/data) - Centralized data repository & TS types (like [the résumé data](packages/data/src/resume/index.ts))
 - 🛠️ [`utils/`](packages/utils) - Misc utilities
 
 ### Tech Stack

@@ -1,12 +1,13 @@
+import { navigationHref } from '@workspace/data/shared/navigation';
 import Markdown from 'react-markdown'
 import SkillBadge from './SkillBadge';
 import { scrollToSkill } from '@/lib/scrollToSkill';
 
 export default function MDDescription({ markdown }: { markdown: string }) {
   return (
-    <Markdown children={markdown} components={{
+    <Markdown components={{
       p: ({ children }) => <>{children}</>,
-      a({ node, href, ...props }) {
+      a({ href, children, title }) {
         const isSkillAnchor = href?.startsWith('#')
         const handleClick = isSkillAnchor
           ? (e: React.MouseEvent) => {
@@ -17,10 +18,10 @@ export default function MDDescription({ markdown }: { markdown: string }) {
 
         return (
           <SkillBadge>
-            <a href={href} onClick={handleClick} {...props} />
+            <a href={href && navigationHref(href)} title={title} onClick={handleClick}>{children}</a>
           </SkillBadge>
         )
       }
-    }} />
+    }}>{markdown}</Markdown>
   )
 }

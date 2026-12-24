@@ -1,5 +1,6 @@
 "use client"
 
+import { navigationHref } from "@workspace/data/shared/navigation"
 import HomePanel from "./home-panel"
 import styles from "./panel.module.css"
 import { Pin, Rss } from "lucide-react"
@@ -129,7 +130,7 @@ export default function FeedExcerptClient({ items }: { items: FeedExcerptItem[] 
 
       <div className="pt-2 text-center">
         <a
-          href={LINKS.feed_page.url}
+          href={navigationHref(LINKS.feed_page.url)}
           className={`text-sm underline underline-offset-4 ${classes.linkHover} ${classes.body}`}
         >
           View all activity

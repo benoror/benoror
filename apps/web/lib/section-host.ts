@@ -1,8 +1,4 @@
-const SECTION_HOSTS: Record<string, string> = {
-  "portfolio.benoror.com": "/portfolio",
-  "feed.benoror.com": "/feed",
-  "podcast.benoror.com": "/podcast",
-};
+import { SECTION_PATHS } from "@workspace/utils/sites";
 
 const PASSTHROUGH_PREFIXES = [
   "/_next",
@@ -14,9 +10,6 @@ const PASSTHROUGH_PREFIXES = [
   "/sitemap",
 ];
 
-const PODCAST_HOST = "podcast.benoror.com";
-const PORTFOLIO_HOST = "portfolio.benoror.com";
-
 export type SectionHostRoute =
   | { action: "next" }
   | { action: "redirect" | "rewrite"; pathname: string };
@@ -25,7 +18,7 @@ export function getSectionHostRoute(
   host: string,
   pathname: string,
 ): SectionHostRoute | null {
-  const sectionRoot = SECTION_HOSTS[host];
+  const sectionRoot = SECTION_PATHS.get(host);
   if (!sectionRoot) return null;
 
   if (
@@ -38,13 +31,13 @@ export function getSectionHostRoute(
   }
 
   if (
-    host === "feed.benoror.com" &&
+    sectionRoot === "/feed" &&
     (pathname === "/feed.rss" || pathname === "/feed.xml")
   ) {
     return { action: "next" };
   }
 
-  if (host === PODCAST_HOST || host === PORTFOLIO_HOST) {
+  if (sectionRoot === "/podcast" || sectionRoot === "/portfolio") {
     if (
       pathname === sectionRoot ||
       pathname.startsWith(`${sectionRoot}/`)

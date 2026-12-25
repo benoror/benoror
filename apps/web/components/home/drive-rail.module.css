@@ -1,0 +1,66 @@
+.rail { display: none; }
+
+@media (min-width: 1120px) and (min-height: 600px) and (pointer: fine) {
+  .rail {
+    display: block;
+    position: fixed;
+    top: 50%;
+    right: clamp(32px, 3vw, 64px);
+    transform: translateY(-50%);
+    z-index: 20;
+    height: clamp(230px, 36vh, 380px);
+    width: 1px;
+    background: #d0e1ff61;
+    font: 500 10px/1 var(--font-mono), monospace;
+    color: var(--outrun-ice);
+    text-shadow: 0 1px 2px var(--outrun-night), 0 0 3px var(--outrun-night), 0 0 6px var(--outrun-night);
+  }
+  .rail::before {
+    content: "";
+    position: absolute;
+    inset: 0 5px 0 auto;
+    width: 4px;
+    background: repeating-linear-gradient(#e1eeff70 0 1px, transparent 1px 10px);
+  }
+  .fill {
+    position: absolute;
+    inset: 0;
+    transform: scaleY(0);
+    transform-origin: top;
+    background: var(--outrun-cyan);
+    box-shadow: 0 0 6px var(--outrun-cyan);
+  }
+  .counter {
+    position: absolute;
+    bottom: calc(100% + 28px);
+    right: -7px;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+  .counter span { color: var(--outrun-cyan); }
+  .rail a {
+    position: absolute;
+    right: -13px;
+    height: 30px;
+    width: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px 0 6px;
+    transform: translateY(-50%);
+  }
+  .rail a::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: 1px solid currentColor;
+    background: var(--outrun-night);
+    transform: rotate(45deg);
+  }
+  .rail a:is([aria-current], :hover, :focus-visible) { color: var(--outrun-cyan); }
+  .rail a:is([aria-current], :hover, :focus-visible)::after {
+    background: var(--outrun-pink);
+    border-color: var(--outrun-ice);
+    box-shadow: 0 0 0 3px var(--outrun-night), 0 0 12px 2px var(--outrun-pink);
+  }
+}

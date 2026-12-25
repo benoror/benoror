@@ -1,3 +1,4 @@
+import { absoluteHref } from '@workspace/data/shared/navigation';
 import type { IResumeAbout } from '@workspace/data/resume/schema';
 import { shortURL } from '@workspace/utils/url';
 import { MapPin } from 'lucide-react';
@@ -20,7 +21,7 @@ export default function Intro({
         {about.location}
       </div>
       <div className="items-center gap-2 hidden text-muted-foreground print:flex">
-        <a href={resumeUrl} target='_blank' className="print:text-brand print:underline print:underline-offset-2">
+        <a href={absoluteHref(resumeUrl)} target="_blank" rel="noopener noreferrer" className="print:text-brand print:underline print:underline-offset-2">
           {/* ToDo: Move to footer */}
           {shortURL(resumeUrl)}
         </a>

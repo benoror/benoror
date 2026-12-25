@@ -1,6 +1,10 @@
 import { getAggregatedFeed } from "@/lib/feed"
 import FeedExcerptClient, { type FeedExcerptItem } from "./feed-excerpt-client"
 
+const logDate = new Intl.DateTimeFormat("en-GB", {
+  day: "2-digit", month: "short", year: "numeric", timeZone: "UTC",
+})
+
 export default async function FeedExcerpt() {
   const feed = await getAggregatedFeed()
   const sourceById = new Map(feed.sources.map((source) => [source.id, source]))
@@ -10,6 +14,8 @@ export default async function FeedExcerpt() {
     return {
       id: item.id,
       title: item.title,
+      publishedAt: item.publishedAt,
+      dateLabel: logDate.format(new Date(item.publishedAt)),
       link: item.link,
       sourceId: item.sourceId,
       sourceName: item.sourceName,

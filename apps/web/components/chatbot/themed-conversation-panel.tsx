@@ -1,5 +1,7 @@
 "use client"
 
+import { navigationHref } from "@workspace/data/shared/navigation"
+import { defaultUrlTransform } from "streamdown"
 import { AnimatePresence, motion } from "framer-motion"
 import { ChevronDown } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
@@ -18,6 +20,7 @@ import { BlinkingCursor } from "@/components/chatbot/blinking-cursor"
 import type { ChatMessage } from "@/components/chatbot/use-chat-transport"
 import type { getClasses } from "@/components/chatbot/chatbot-ui.theme"
 import { memo } from "react"
+import { useAmbientMotion } from "../ambient-motion"
 
 type ChatbotClasses = ReturnType<typeof getClasses>
 
@@ -36,6 +39,7 @@ export const ThemedConversationPanel = memo(function ThemedConversationPanel({
   isLoading,
   onMinimize,
 }: ThemedConversationPanelProps) {
+  const { paused } = useAmbientMotion()
   return (
     <>
       {isExpanded && (
@@ -57,10 +61,10 @@ export const ThemedConversationPanel = memo(function ThemedConversationPanel({
         {isExpanded && (
           <motion.div
             className={`${classes.conversationPanel} relative`}
-            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            initial={paused ? false : { opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: paused ? 0 : 0.2 }}
           >
             <div aria-hidden="true" className={classes.scanlineOverlay} />
             <div aria-hidden="true" className={classes.noiseOverlay} />
@@ -95,6 +99,10 @@ export const ThemedConversationPanel = memo(function ThemedConversationPanel({
                               </div>
                             ) : (
                               <MessageResponse
+                                urlTransform={(url, key, node) => {
+                                  const safe = defaultUrlTransform(url, key, node)
+                                  return safe && key === "href" ? navigationHref(safe) : safe
+                                }}
                                 className={`font-mono text-left text-sm leading-5 ${classes.conversationText} [&_*]:!text-inherit`}
                               >
                                 {message.content}

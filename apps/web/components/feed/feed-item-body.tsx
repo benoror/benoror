@@ -1,7 +1,9 @@
 "use client"
 
 import type { ReactNode } from "react"
-import ReactMarkdown from "react-markdown"
+import ReactMarkdown, { defaultUrlTransform } from "react-markdown"
+import { navigationHref } from "@workspace/data/shared/navigation"
+import { feedHtmlLinks } from "@/lib/feed/links"
 import { Highlight, themes } from "prism-react-renderer"
 import { useAppTheme } from "@/hooks/use-app-theme"
 
@@ -178,6 +180,10 @@ export default function FeedItemBody({
       <div className="space-y-2">
         <div className={`${className ?? ""} ${contentContainerClass}`.trim()}>
           <ReactMarkdown
+            urlTransform={(url, key) => {
+              const safe = defaultUrlTransform(url)
+              return key === "href" ? navigationHref(safe) : safe
+            }}
             components={{
               h1: ({ children }) => <h1>{children}</h1>,
               h2: ({ children }) => <h2>{children}</h2>,
@@ -223,7 +229,7 @@ export default function FeedItemBody({
         ) : (
           <div
             className={`${className ?? ""} ${contentContainerClass}`.trim()}
-            dangerouslySetInnerHTML={{ __html: sanitizeHtml(bodyForRender) }}
+            dangerouslySetInnerHTML={{ __html: feedHtmlLinks(sanitizeHtml(bodyForRender), navigationHref) }}
           />
         )}
         {truncated && continueHref ? (

@@ -1,3 +1,4 @@
+import { absoluteHref } from "@workspace/data/shared/navigation"
 import { LINKS } from "@workspace/data/shared/profile"
 import { getAggregatedFeed } from "@/lib/feed"
 
@@ -10,8 +11,8 @@ const escapeXml = (value: string) =>
     .replaceAll("'", "&apos;")
 
 export const buildConsolidatedRssXml = async (selfPath: "/feed.xml" | "/feed.rss") => {
-  const feed = await getAggregatedFeed()
-  const selfUrl = `${LINKS.website.url}${selfPath}`
+  const feed = await getAggregatedFeed(absoluteHref)
+  const selfUrl = absoluteHref(`${LINKS.website.url}${selfPath}`) ?? selfPath
 
   const itemXml = feed.items
     .map((item) => {
@@ -35,7 +36,7 @@ export const buildConsolidatedRssXml = async (selfPath: "/feed.xml" | "/feed.rss
 <rss version="2.0">
   <channel>
     <title>Ben Orozco - Consolidated Feed</title>
-    <link>${escapeXml(LINKS.feed.url)}</link>
+    <link>${escapeXml(absoluteHref(LINKS.feed.url) ?? selfPath)}</link>
     <description>Combined personal feed from blog posts, social updates, podcasts, and gists.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date(feed.generatedAt).toUTCString()}</lastBuildDate>

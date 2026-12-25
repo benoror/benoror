@@ -1,27 +1,58 @@
-
-.navLink {
-  position: relative;
-}
+.navLink { position: relative; }
 
 .navLink::after {
   content: "";
   position: absolute;
-  width: 0;
-  height: 2px;
-  bottom: -4px;
-  left: 0;
-  background-color: currentColor;
-  transition: width 0.3s ease;
-}
-
-.navLink:hover::after {
   width: 100%;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(0);
 }
 
-.socialIcon {
-  transition: transform 0.3s ease, color 0.3s ease;
+.navLink:hover::after { transform: scaleX(1); }
+
+.wordmark, .playback { display: none; }
+:global(.outrun) .name { display: none; }
+:global(.outrun) .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font: 800 1.1rem/1 var(--outrun-display);
+  letter-spacing: -0.045em;
+}
+:global(.outrun) .wordmark svg { color: var(--outrun-pink); }
+:global(.outrun) .navbar { color: var(--outrun-ice); }
+:global(.outrun) .navLink[aria-current] { color: var(--outrun-cyan); }
+:global(.outrun) .navLink[aria-current]::after {
+  background: var(--outrun-pink);
+  box-shadow: 0 0 10px var(--outrun-pink);
+  transform: scaleX(0.56);
 }
 
-.socialIcon:hover {
-  transform: translateY(-3px);
+@media (prefers-reduced-motion: no-preference) {
+  :global(.outrun) .playback { display: inline-grid; }
+  .navLink::after { transition: transform 220ms ease; }
+  .socialIcon { transition: transform 220ms ease, color 220ms ease; }
+  .socialIcon:hover { transform: translateY(-3px); }
+}
+
+@media (max-width: 1023px) {
+  .navLink::after { display: none; }
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  gap: clamp(0.25rem, 3vw, 1.25rem);
+}
+
+.socialIcon { min-width: 1.75rem; min-height: 2.25rem; }
+@media (max-width: 440px) {
+  .socials { gap: 0; justify-content: space-between; width: 100%; }
+  .socialIcon { flex: 1 1 0; min-width: 0; }
+  .socialIcon svg { width: 1.25rem; height: 1.25rem; }
 }

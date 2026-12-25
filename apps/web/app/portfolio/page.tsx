@@ -12,7 +12,7 @@ export default function PortfolioPage() {
 
   return (
     <main className="min-h-screen flex flex-col"> {/* Classes handled by client component now */}
-      <Navbar />
+      <Navbar current="Portfolio" />
       <PortfolioClientTabs projects={projects} media={media} />
       <Footer />
     </main>

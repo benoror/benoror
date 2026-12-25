@@ -1,3 +1,4 @@
+import { navigationHref } from '@workspace/data/shared/navigation';
 import { LINKS } from '@workspace/data/shared/profile';
 import type { IResumeAbout } from '@workspace/data/resume/schema';
 import { Button } from '@workspace/ui/components/button';
@@ -11,23 +12,27 @@ export default function Contact({
 }: {
   about: IResumeAbout;
 }) {
-  const IconLink = ({ Icon, link, text }: { Icon: React.ElementType, link: string, text: string }) => (
-    <div className="flex items-center gap-2">
-      <Button
-        className="size-8 border-sky-100 dark:border-sky-950"
-        variant="outline"
-        size="icon"
-        asChild
-      >
-        <a href={link} target='_blank'>
-          <Icon className="size-4 text-brand-emphasis" />
+  const IconLink = ({ Icon, link, text }: { Icon: React.ElementType, link: string, text: string }) => {
+    const href = navigationHref(link)
+    if (!href) return null
+    return (
+      <div className="flex items-center gap-2">
+        <Button
+          className="size-8 border-sky-100 dark:border-sky-950"
+          variant="outline"
+          size="icon"
+          asChild
+        >
+          <a href={href} target="_blank" rel="noopener noreferrer" aria-label={text}>
+            <Icon className="size-4 text-brand-emphasis" />
+          </a>
+        </Button>
+        <a href={href} target="_blank" rel="noopener noreferrer" className="text-brand-emphasis">
+          {text}
         </a>
-      </Button>
-      <a href={link} target='_blank' className="text-brand-emphasis">
-        {text}
-      </a>
-    </div>
-  )
+      </div>
+    )
+  }
 
   return (
     <div className="flex gap-4 pt-1 text-xs text-muted-foreground flex-col sm:flex-row sm:items-baseline">

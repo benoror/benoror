@@ -2,15 +2,22 @@ import ChatbotUI from "@/components/chatbot/chatbot-ui"
 import type { Metadata } from "next"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Geist, Geist_Mono, Orbitron } from "next/font/google"
 
 import "@workspace/ui/globals.css"
 import { Providers } from "@/components/providers"
+import { themeBootstrapScript } from "@/lib/theme-default-policy"
 import { LINKS } from "@workspace/data/shared/profile"
 
 const fontSans = Geist({
   subsets: ["latin"],
   variable: "--font-sans",
+})
+
+const display = Orbitron({
+  subsets: ["latin"],
+  variable: "--font-orbitron",
+  display: "optional",
 })
 
 const fontMono = Geist_Mono({
@@ -57,11 +64,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${fontSans.variable} ${fontMono.variable} font-sans antialiased `}
+        className={`${fontSans.variable} ${fontMono.variable} ${display.variable} font-sans antialiased`}
       >
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrapScript }} />
         <Providers>
-          {children}
-          <ChatbotUI />
+          <ChatbotUI>{children}</ChatbotUI>
         </Providers>
         <Analytics />
         <SpeedInsights />

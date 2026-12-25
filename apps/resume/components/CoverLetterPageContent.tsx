@@ -1,5 +1,6 @@
+import { navigationHref } from '@workspace/data/shared/navigation';
 import CompactCard from '@/components/CompactCard';
-import Markdown from 'react-markdown';
+import Markdown, { defaultUrlTransform } from 'react-markdown';
 import type { ICoverLetterDocument } from '@workspace/data/resume/schema';
 
 export default function CoverLetterPageContent({
@@ -26,7 +27,10 @@ export default function CoverLetterPageContent({
           <section className="space-y-5">
             <p>{coverLetter.greeting}</p>
             {coverLetter.paragraphs.map((paragraph, index) => (
-              <Markdown key={index}>{paragraph}</Markdown>
+              <Markdown key={index} urlTransform={(url, key) => {
+                const safe = defaultUrlTransform(url);
+                return key === 'href' ? navigationHref(safe) : safe;
+              }}>{paragraph}</Markdown>
             ))}
             {coverLetter.closing ? <p>{coverLetter.closing}</p> : null}
             {coverLetter.signature ? <p>{coverLetter.signature}</p> : null}

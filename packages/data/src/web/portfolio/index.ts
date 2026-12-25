@@ -1,3 +1,6 @@
+import { PRODUCTION } from "@workspace/utils/sites";
+import { navigationHref } from "../../shared/navigation.js";
+
 export type PortfolioVersion = {
   version: string;
   date?: string;
@@ -352,7 +355,7 @@ export const projectsItems: PortfolioItem[] = [
     category: "Open Source",
     role: "👷‍♂️ Maker",
     circa: "2009 - 2026",
-    url: "https://dotfiles.benoror.com",
+    url: navigationHref(PRODUCTION.dotfiles),
     images: ["/images/portfolio/dotfiles.jpg"],
     icon: "/images/portfolio/icons/dotfiles.png",
     description:
@@ -846,7 +849,7 @@ export const publicationsItems: PortfolioItem[] = [
     category: "Podcast",
     role: "🎙️ Host",
     circa: "2026",
-    url: "https://podcast.benoror.com",
+    url: navigationHref(PRODUCTION.podcast),
     images: ["/images/portfolio/pursuit-of-polymathy.jpg"],
     icon: "/images/portfolio/pursuit-of-polymathy.jpg",
     description:

@@ -1,5 +1,7 @@
 import Parser from "rss-parser"
 import { unstable_cache } from "next/cache"
+import { absoluteHref, navigationHref } from "@workspace/data/shared/navigation"
+import { feedLinks } from "@/lib/feed/links"
 import { FEED_SOURCES, LINKS } from "@workspace/data/shared/profile"
 import {
   getPodcast,
@@ -99,7 +101,6 @@ export type AggregatedFeed = {
 }
 
 const normalizeUrl = (value: string): string => value.trim().replace(/\/+$/, "")
-const normalizeLocalhostNotesLink = (value: string): string => value.replace(/^https:\/\/localhost:3002/i, "http://localhost:3002")
 const isNotesRootLinkForSource = (itemLink: string, sourceSiteUrl: string): boolean => {
   try {
     const linkUrl = new URL(itemLink)
@@ -370,7 +371,7 @@ const describeSharedSocialLink = (link: string): NonNullable<AggregatedFeedItem[
   if (hostname === "benoror.bearblog.dev") {
     return { sourceId: "bear_blog", sourceName: "Blog", link }
   }
-  if (hostname === "notes.benoror.com") {
+  if (hostname === new URL(LINKS.notes.url).hostname) {
     return { sourceId: "notes", sourceName: "Obsidian Notes", link }
   }
   return { sourceId: `external:${hostname}`, sourceName: hostname, link }
@@ -741,8 +742,6 @@ const getSourceItems = async (
 ): Promise<{
   items: AggregatedFeedItem[]
   error?: string
-  resolvedSiteUrl?: string
-  resolvedRssUrl?: string
 }> => {
   if (source.manual_items) {
     return { items: mapManualSocialItems(source) }
@@ -758,58 +757,30 @@ const getSourceItems = async (
 
   try {
     const isNotesSource = source.id === "notes"
-    const rssCandidates = isNotesSource ? ["http://localhost:3002/index.xml", source.rss_url] : [source.rss_url]
+    const rssUrl = absoluteHref(source.rss_url)
+    if (!rssUrl) return { items: [], error: "No preview host configured for this feed" }
 
-    let response: Response | null = null
-    let resolvedRssUrl: string | undefined
-    for (const candidate of rssCandidates) {
-      try {
-        const candidateResponse = await fetch(candidate, {
-          headers: {
-            "User-Agent": RSS_USER_AGENT,
-          },
-          signal: AbortSignal.timeout(FEED_TIMEOUT_MS),
-          ...(isNotesSource ? { cache: "no-store" as const } : { next: { revalidate: 1800 } }),
-        })
+    const response = await fetch(rssUrl, {
+      headers: { "User-Agent": RSS_USER_AGENT },
+      signal: AbortSignal.timeout(FEED_TIMEOUT_MS),
+      ...(isNotesSource ? { cache: "no-store" as const } : { next: { revalidate: 1800 } }),
+    })
+    if (!response.ok) return { items: [], error: `Feed request failed (HTTP ${response.status})` }
 
-        if (candidateResponse.ok) {
-          response = candidateResponse
-          resolvedRssUrl = candidate
-          break
-        }
-      } catch {
-        // Continue with fallback candidate.
+    const parsed = await parser.parseString(await response.text())
+    const feedOrigin = new URL(rssUrl).origin
+    const items = (await Promise.all(parsed.items.map((item) => {
+      // Quartz emits deployment-specific RSS links. Match them against the
+      // public URLs in social posts, before mapping the merged rows for display.
+      if (isNotesSource && item.link?.startsWith(`${feedOrigin}/`)) {
+        return normalizeItem({ ...item, link: source.site_url + item.link.slice(feedOrigin.length) }, source)
       }
-    }
-
-    if (!response || !resolvedRssUrl) {
-      return {
-        items: [],
-        error: "Unable to fetch feed from all configured endpoints",
-      }
-    }
-
-    const xml = await response.text()
-    const parsed = await parser.parseString(xml)
-    const resolvedSiteUrl = isNotesSource && resolvedRssUrl.startsWith("http://localhost") ? "http://localhost:3002" : source.site_url
-    const normalizedItems = (await Promise.all((parsed.items ?? []).map((item) => normalizeItem(item, source))))
+      return normalizeItem(item, source)
+    })))
       .filter((item): item is AggregatedFeedItem => item !== null)
-      .map((item) => {
-        if (!isNotesSource) {
-          return { ...item, sourceUrl: resolvedSiteUrl }
-        }
+      .filter((item) => !(isNotesSource && isNotesRootLinkForSource(item.link, source.site_url)))
 
-        const normalizedLink = normalizeLocalhostNotesLink(item.link)
-        return {
-          ...item,
-          id: item.id.replace(item.link, normalizedLink),
-          link: normalizedLink,
-          sourceUrl: resolvedSiteUrl,
-        }
-      })
-      .filter((item) => !(isNotesSource && isNotesRootLinkForSource(item.link, resolvedSiteUrl)))
-
-    return { items: normalizedItems, resolvedSiteUrl, resolvedRssUrl }
+    return { items }
   } catch (error) {
     return {
       items: [],
@@ -837,8 +808,8 @@ const aggregateFeed = async (): Promise<AggregatedFeed> => {
   const sources: AggregatedFeedSource[] = FEED_SOURCES.map((source, index) => ({
     id: source.id,
     name: source.name,
-    siteUrl: sourceResults[index]?.resolvedSiteUrl ?? source.site_url,
-    rssUrl: sourceResults[index]?.resolvedRssUrl ?? source.rss_url,
+    siteUrl: source.site_url,
+    rssUrl: source.rss_url,
     status: source.status,
     note: source.note,
     error: sourceResults[index]?.error,
@@ -855,4 +826,12 @@ const aggregateFeed = async (): Promise<AggregatedFeed> => {
   return { items, sources, generatedAt: new Date().toISOString() }
 }
 
-export const getAggregatedFeed = unstable_cache(aggregateFeed, ["aggregated-feed-v4"], { revalidate: 1800 })
+const cachedFeed = unstable_cache(
+  aggregateFeed,
+  ["aggregated-feed-v5", absoluteHref(LINKS.notes.url) ?? "no-notes"],
+  { revalidate: 1800 },
+)
+
+export async function getAggregatedFeed(resolve = navigationHref) {
+  return feedLinks(await cachedFeed(), resolve)
+}

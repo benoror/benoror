@@ -1,3 +1,4 @@
+import { resolveNoteLinks } from "../../site-links"
 import { render } from "preact-render-to-string"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import HeaderConstructor from "./Header"
@@ -70,7 +71,7 @@ function renderTranscludes(
   componentData: QuartzComponentProps,
 ) {
   // process transcludes in componentData
-  visit(root, "element", (node, _index, _parent) => {
+  visit(root, "element", (node) => {
     if (node.tagName === "blockquote") {
       const classNames = (node.properties?.className ?? []) as string[]
       if (classNames.includes("transclude")) {
@@ -197,6 +198,7 @@ export function renderPage(
   // for the file cached in contentMap in build.ts
   const root = clone(componentData.tree) as Root
   renderTranscludes(root, cfg, slug, componentData)
+  resolveNoteLinks(root, slug, componentData.allFiles, componentData.ctx.allSlugs)
 
   // set componentData.tree to the edited html that has transclusions rendered
   componentData.tree = root

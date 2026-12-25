@@ -1,3 +1,4 @@
+import { navigationHref } from "@workspace/data/shared/navigation"
 import type { AnchorHTMLAttributes, ReactNode } from "react"
 import { ExternalLink as ExternalLinkIcon } from "lucide-react"
 
@@ -18,6 +19,8 @@ export default function ExternalLink({
   rel,
   ...props
 }: ExternalLinkProps) {
+  const href = props.href && navigationHref(props.href)
+  if (!href) return <>{children}</>
   const resolvedRel = rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)
 
   return (
@@ -26,6 +29,7 @@ export default function ExternalLink({
       rel={resolvedRel}
       className={`inline-flex items-center gap-1 ${className ?? ""}`.trim()}
       {...props}
+      href={href}
     >
       {children}
       {showIcon ? <ExternalLinkIcon size={iconSize} aria-hidden="true" className={iconClassName} /> : null}

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main className="min-h-screen flex flex-col">
-      <Navbar />
+      <Navbar home />
       <Hero />
       <About />
       <FeedExcerpt />

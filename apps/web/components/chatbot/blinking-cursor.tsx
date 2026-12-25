@@ -1,18 +1,15 @@
 "use client"
 
-import { motion } from "framer-motion"
 import { cn } from "@workspace/ui/lib/utils"
+import { useAmbientMotion } from "../ambient-motion"
 
-type BlinkingCursorProps = {
-  className?: string
-}
-
-export function BlinkingCursor({ className }: BlinkingCursorProps) {
+export function BlinkingCursor({ className }: { className?: string }) {
+  const { paused } = useAmbientMotion()
+  if (paused) return null
   return (
-    <motion.span
-      className={cn("inline-block h-4 w-2 bg-current text-current align-middle", className)}
-      animate={{ opacity: [1, 1, 0, 0] }}
-      transition={{ duration: 0.8, repeat: Number.POSITIVE_INFINITY }}
+    <span
+      aria-hidden="true"
+      className={cn("inline-block h-4 w-1.5 bg-current align-middle motion-safe:animate-pulse", className)}
     />
   )
 }

@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { navigationHref } from "@workspace/data/shared/navigation"
 import { Mail, Rss } from "lucide-react"
 import { HOME, LINKS } from "@workspace/data/shared/profile"
 import { shortURL } from "@workspace/utils/url"
@@ -25,11 +25,13 @@ function IconLink({
   className: string
   tooltipClassName?: string
 }) {
+  const href = navigationHref(link)
+  if (!href) return null
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         <a
-          href={link}
+          href={href}
           target="_blank"
           rel="noopener noreferrer"
           className={`inline-flex items-center justify-center leading-none ${styles.socialIcon} ${className}`}
@@ -57,19 +59,13 @@ export function SocialIcons({
 
   const tooltipClassName =
     themeKind === "outrun"
-      ? "bg-slate-950/65 border border-cyan-300/25 text-cyan-100 backdrop-blur-md"
+      ? "bg-outrun-night border border-outrun-cyan/40 text-outrun-ice"
       : themeKind === "light"
         ? "bg-white/95 border border-sky-200/80 text-sky-800 backdrop-blur-md shadow-[0_10px_30px_rgba(15,23,42,0.10)]"
         : "bg-slate-950/70 border border-sky-300/20 text-sky-100 backdrop-blur-md"
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      viewport={{ once: true }}
-      className={`flex space-x-6 ${containerClassName}`}
-    >
+    <div className={`${styles.socials} ${containerClassName}`}>
       <IconLink
         icon={<PlatformIcon platform="github" size={24} />}
         link={LINKS.github.url}
@@ -134,6 +130,6 @@ export function SocialIcons({
         className={iconClassName}
         tooltipClassName={tooltipClassName}
       />
-    </motion.div>
+    </div>
   )
 }

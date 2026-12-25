@@ -1,11 +1,10 @@
+import { PRODUCTION } from "@workspace/utils/sites"
+import { sites } from "./site-links"
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 
-const quartzBaseUrl =
-  process.env.QUARTZ_BASE_URL ??
-  (process.env.VERCEL === "1" || process.env.VERCEL_ENV === "production"
-    ? "notes.benoror.com"
-    : "localhost:3002")
+// Keep canonical, Open Graph and sitemap URLs independent of navigation.
+const quartzBaseUrl = process.env.QUARTZ_BASE_URL ?? new URL(PRODUCTION.notes).host
 
 const config: QuartzConfig = {
   configuration: {
@@ -85,6 +84,7 @@ const config: QuartzConfig = {
       Plugin.ContentIndex({
         enableSiteMap: true,
         enableRSS: true,
+        rssOrigin: sites.production ? `https://${quartzBaseUrl}` : sites.notes ?? "",
       }),
       Plugin.MarkdownSource(),
       Plugin.Discoverability(),

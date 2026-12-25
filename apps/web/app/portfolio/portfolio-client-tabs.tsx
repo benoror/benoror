@@ -16,6 +16,8 @@ import OutrunGrid from "@/components/outrun-hero-background"
 import { motion } from "framer-motion"
 import { useAppTheme } from "@/hooks/use-app-theme"
 import { getClasses } from "./portfolio-page.theme"
+import { useAmbientMotion } from "@/components/ambient-motion"
+import stage from "@/components/section-stage.module.css"
 
 /** Canonical portfolio tabs. Legacy `talks` / `publications` query values map to Media. */
 type PortfolioTab = "projects" | "media"
@@ -37,6 +39,7 @@ interface PortfolioClientTabsProps {
 export default function PortfolioClientTabs({ projects, media }: PortfolioClientTabsProps) {
   const { themeKind } = useAppTheme()
   const classes = getClasses(themeKind)
+  const { paused } = useAmbientMotion()
   // The page is prerendered with the default view (all projects). Tab and filters are then restored from the
   // URL on mount and written back with replaceState, so a filtered view can be shared without a server render.
   const [activeTab, setActiveTab] = useState<PortfolioTab>(DEFAULT_TAB)
@@ -86,34 +89,36 @@ export default function PortfolioClientTabs({ projects, media }: PortfolioClient
   ]
 
   return (
-    <>
-      {classes.showOutrunGrid && <OutrunGrid />}
-      <div className="container mx-auto px-4 pt-24 pb-12">
-        <div className={classes.panel}>
-          <h3 className={`text-1xl md:text-5xl font-bold mb-8 hero-text text-center ${classes.heading} ${classes.headingAccent}`}>Portfolio</h3>
-          {/* Tab Navigation */}
-          <div className={`flex flex-wrap gap-1 border-b mb-8 overflow-x-auto pb-0 ${classes.tabBorder}`}>
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => handleTabChange(tab.id)}
-                aria-pressed={activeTab === tab.id}
-                className={classes.tab(activeTab === tab.id)}
-              >
-                {tab.label}
-                <span className={classes.tabCount}>{tab.count}</span>
+    <div className={stage.index}>
+      {classes.showOutrunGrid && <OutrunGrid mastheadClassName={stage.shade} />}
+      <div className={`container mx-auto px-4 pt-24 pb-12 ${stage.wrap}`}>
+        <div className={`${classes.panel} ${stage.shell}`}>
+          <div className={`${stage.mast} ${stage.portfolioMast}`}>
+            <h1 className={`text-3xl md:text-5xl font-bold mb-8 text-center ${classes.heading} ${classes.headingAccent}`}>Portfolio</h1>
+            {/* Tab Navigation */}
+            <div className={`${stage.tabs} flex flex-wrap gap-1 border-b mb-8 overflow-x-auto pb-0 ${classes.tabBorder}`}>
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => handleTabChange(tab.id)}
+                  aria-pressed={activeTab === tab.id}
+                  className={classes.tab(activeTab === tab.id)}
+                >
+                  {tab.label}
+                  <span className={classes.tabCount}>{tab.count}</span>
 
-                {activeTab === tab.id && (
-                  <motion.div
-                    className={classes.tabIndicator}
-                    layoutId="activeTab"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.2 }}
-                  />
-                )}
-              </button>
-            ))}
+                  {activeTab === tab.id && (
+                    <motion.div
+                      className={classes.tabIndicator}
+                      layoutId="activeTab"
+                      initial={paused ? false : { opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: paused ? 0 : 0.2 }}
+                    />
+                  )}
+                </button>
+              ))}
+            </div>
           </div>
 
           <PortfolioFilterBar
@@ -129,9 +134,9 @@ export default function PortfolioClientTabs({ projects, media }: PortfolioClient
           {/* Main Content */}
           <div className="min-h-[50vh]">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={paused ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: paused ? 0 : 0.3 }}
               key={activeTab}
             >
               {filteredItems.length > 0 ? (
@@ -143,6 +148,6 @@ export default function PortfolioClientTabs({ projects, media }: PortfolioClient
           </div>
         </div>
       </div>
-    </>
+    </div>
   )
 }

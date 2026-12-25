@@ -27,17 +27,17 @@ export default ((opts?: Options) => {
   const Footer: QuartzComponent = ({ displayClass, cfg, fileData }: QuartzComponentProps) => {
     const year = new Date().getFullYear()
     const links = opts?.links ?? []
-    const markdownHref = fileData.slug
+    const markdownHref = fileData.slug && fileData.relativePath
       ? joinSegments(pathToRoot(fileData.slug), "md", `${fileData.slug}.md`)
       : null
     return (
       <footer class={`${displayClass ?? ""}`}>
         {markdownHref && (
           <div class="footer-actions">
-            <a class="markdown-download-link" href={markdownHref} download>
+            <a class="markdown-download-link" href={markdownHref} download data-router-ignore>
               Download
             </a>
-            <a class="markdown-download" href={markdownHref} download aria-label="Download Markdown">
+            <a class="markdown-download" href={markdownHref} download data-router-ignore aria-label="Download Markdown">
               <MarkdownIcon />
             </a>
           </div>

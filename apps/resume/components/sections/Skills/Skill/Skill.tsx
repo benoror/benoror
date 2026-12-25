@@ -27,27 +27,32 @@ export default function Skill({
   const subSkillCount = skill.subSkills?.length ?? 0
 
   useEffect(() => {
-    const hash = window.location.hash.slice(1)
-    const ownSlugs = [
-      skill.slug,
-      ...(skill.subSkills?.map(s => s.slug).filter(Boolean) ?? [])
-    ]
-    if (ownSlugs.includes(hash)) {
-      setIsOpen(true)
+    const ownSlugs = [skill.slug, ...(skill.subSkills ?? []).map(s => s.slug)]
+    const expandHash = () => {
+      const hash = window.location.hash.slice(1)
+      if (hash && ownSlugs.includes(hash)) setIsOpen(true)
     }
-
     const handleExpand = (e: Event) => {
       const { slug } = (e as CustomEvent<{ slug: string }>).detail
-      const ownSlugs = [
-        skill.slug,
-        ...(skill.subSkills?.map(s => s.slug).filter(Boolean) ?? [])
-      ]
       if (ownSlugs.includes(slug)) setIsOpen(true)
     }
 
+    expandHash()
+    window.addEventListener('hashchange', expandHash)
     window.addEventListener('expand-skill', handleExpand)
-    return () => window.removeEventListener('expand-skill', handleExpand)
-  }, [skill.slug])
+    return () => {
+      window.removeEventListener('hashchange', expandHash)
+      window.removeEventListener('expand-skill', handleExpand)
+    }
+  }, [skill.slug, skill.subSkills])
+
+  // The browser cannot scroll to a subskill until its collapsed panel mounts.
+  useEffect(() => {
+    const hash = window.location.hash.slice(1)
+    if (isOpen && hash && skill.subSkills?.some(s => s.slug === hash)) {
+      document.getElementById(hash)?.scrollIntoView({ block: 'center' })
+    }
+  }, [isOpen, skill.subSkills])
 
   return (
     <div id={skill.slug}>

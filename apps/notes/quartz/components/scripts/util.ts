@@ -41,6 +41,9 @@ export async function fetchCanonical(url: URL): Promise<Response> {
   // reading the body can only be done once, so we need to clone the response
   // to allow the caller to read it if it's was not a redirect
   const text = await res.clone().text()
-  const [_, redirect] = text.match(canonicalRegex) ?? []
-  return redirect ? fetch(`${new URL(redirect, url)}`) : res
+  // A production SEO canonical is not a navigation instruction on Preview.
+  if (!text.includes('http-equiv="refresh"')) return res
+  const redirect = text.match(canonicalRegex)?.[1]
+  const target = redirect && new URL(redirect, url)
+  return target && target.origin === url.origin ? fetch(target) : res
 }

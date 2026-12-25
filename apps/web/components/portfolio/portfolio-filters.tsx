@@ -1,6 +1,7 @@
 "use client"
 
 import { ChevronDown, Search, X } from "lucide-react"
+import styles from "./cards.module.css"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -117,7 +118,7 @@ export default function PortfolioFilterBar({ filters, options, total, shown, onC
   )
 
   return (
-    <section aria-label="Filter portfolio" className="mb-8 px-2 md:px-8">
+    <section aria-label="Filter portfolio" className={`mb-8 px-2 md:px-8 ${styles.filters}`}>
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
         <div className="relative w-full lg:max-w-sm lg:flex-none">
           <Search

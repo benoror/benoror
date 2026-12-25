@@ -1,6 +1,8 @@
 {
   "extends": "@workspace/typescript-config/base.json",
   "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
     "outDir": "dist",
     "rootDir": "src"
   },

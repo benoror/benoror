@@ -1,17 +1,24 @@
-const THEME_STORAGE_KEY = "theme"
+type Device = {
+  hardwareConcurrency?: number
+  deviceMemory?: number
+  connection?: { saveData?: boolean; effectiveType?: string }
+}
 
-// Marks storage written by the current policy. The previous one persisted the low-end
-// downgrade, so a single constrained visit disabled the enhanced theme permanently.
-const POLICY_VERSION_KEY = "theme-policy"
-const POLICY_VERSION = "2"
+type ThemeStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">
 
-function isLowEndDevice(): boolean {
-  if (typeof window === "undefined") return false
-
-  const nav = navigator as Navigator & {
-    deviceMemory?: number
-    connection?: { saveData?: boolean; effectiveType?: string }
+/**
+ * Runs before next-themes reads storage, so the first paint and the hydrated
+ * hero have the same geometry. Keep this function self-contained: like the
+ * next-themes initializer, it is serialized into the server-rendered HTML.
+ */
+export function resolveBootstrapTheme(storage: ThemeStorage, nav: Device): "outrun" | null {
+  const policyVersion = "2"
+  if (storage.getItem("theme-policy") !== policyVersion) {
+    storage.setItem("theme-policy", policyVersion)
+    // The previous policy could persist a temporary low-end downgrade.
+    if (storage.getItem("theme") === "system") storage.removeItem("theme")
   }
+  if (storage.getItem("theme")) return null
 
   const deviceMemory = nav.deviceMemory
   const cores = nav.hardwareConcurrency ?? 8
@@ -21,30 +28,9 @@ function isLowEndDevice(): boolean {
   const lowMemory = typeof deviceMemory === "number" && deviceMemory <= 2
   const lowCpuAndMemory = typeof deviceMemory === "number" && deviceMemory <= 4 && cores <= 2
 
-  // Keep "system" fallback for truly constrained devices only.
-  return saveData || verySlowConnection || lowMemory || lowCpuAndMemory
+  // Never persist the downgrade: re-evaluate on the next unconstrained visit.
+  return saveData || verySlowConnection || lowMemory || lowCpuAndMemory ? null : "outrun"
 }
 
-/**
- * Returns the theme to apply and persist on first visit, or null to leave storage
- * untouched and let the provider default ("system") stand for this visit only.
- */
-export function resolveBootstrapTheme(): "outrun" | null {
-  if (typeof window === "undefined") return null
-
-  const storage = window.localStorage
-
-  if (storage.getItem(POLICY_VERSION_KEY) !== POLICY_VERSION) {
-    storage.setItem(POLICY_VERSION_KEY, POLICY_VERSION)
-    // Discard values the old policy may have auto-written so they get re-evaluated.
-    if (storage.getItem(THEME_STORAGE_KEY) === "system") {
-      storage.removeItem(THEME_STORAGE_KEY)
-    }
-  }
-
-  if (storage.getItem(THEME_STORAGE_KEY)) return null
-
-  // Never persist the downgrade: a device that was only briefly constrained
-  // (Data Saver, a flaky connection) should get the full theme on its next visit.
-  return isLowEndDevice() ? null : "outrun"
-}
+// With storage disabled the provider's system default still works.
+export const themeBootstrapScript = `try{const theme=(${resolveBootstrapTheme.toString()})(localStorage,navigator);if(theme)localStorage.setItem("theme",theme)}catch{}`

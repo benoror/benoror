@@ -1,5 +1,6 @@
 "use client"
 
+import { navigationHref } from "@workspace/data/shared/navigation"
 import Link from "next/link"
 import { Check, ChevronDown, Pin, Rss, Video } from "lucide-react"
 import Navbar from "@/components/navbar"
@@ -23,6 +24,7 @@ import { detectFeedPlatform, getFeedPlatformLabel, type FeedPlatform } from "@/l
 import type { FeedSourceOption } from "@/lib/feed/filter"
 import { getFilterTextClasses, getFilterTriggerClass } from "@/lib/theme/filter-chip"
 import { getClasses } from "./feed-page.theme"
+import stage from "@/components/section-stage.module.css"
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   dateStyle: "medium",
@@ -48,7 +50,7 @@ function FeedItemCard({
   })
 
   return (
-    <li className={`${classes.card} p-4`}>
+    <li className={`${classes.card} p-4 ${stage.item}`}>
       <div className="flex flex-col gap-2">
         <a
           href={item.link}
@@ -58,7 +60,7 @@ function FeedItemCard({
         >
           {item.title}
         </a>
-        <div className={`text-[0.92rem] ${classes.meta} flex flex-wrap items-center gap-2`}>
+        <div className={`text-[0.92rem] ${classes.meta} flex flex-wrap items-center gap-2 ${stage.stamp}`}>
           <ExternalLink
             href={sourceUrl}
             target="_blank"
@@ -268,14 +270,14 @@ export function FeedPageClient({
   const sourceById = new Map(feed.sources.map((source) => [source.id, source]))
 
   return (
-    <main className={`min-h-screen flex flex-col ${classes.page}`}>
-      {classes.showOutrunGrid && <OutrunGrid />}
-      <Navbar />
+    <main className={`min-h-screen flex flex-col ${classes.page} ${stage.index}`}>
+      {classes.showOutrunGrid && <OutrunGrid mastheadClassName={stage.shade} tone="coral" />}
+      <Navbar current="Feed" />
 
-      <section className="pt-24 flex-1">
-        <div className="container mx-auto px-4 py-12 md:py-24">
-          <div className={`${classes.panel} space-y-12`}>
-            <div className="space-y-4">
+      <section className={`pt-24 flex-1 ${stage.wrap}`}>
+        <div className={`container mx-auto px-4 py-12 md:py-24 ${stage.wrap} ${stage.stream}`}>
+          <div className={`${classes.panel} space-y-12 ${stage.shell}`}>
+            <div className={`space-y-4 ${stage.mast} ${stage.feedMast}`}>
               <h1
                 className={`text-4xl md:text-5xl font-bold tracking-tighter ${classes.heading} ${classes.headingAccent}`}
               >
@@ -285,7 +287,7 @@ export function FeedPageClient({
                 A consolidated stream of my writing and activity, powered by RSS/Atom.
               </p>
               <a
-                href={LINKS.feed.url}
+                href={navigationHref(LINKS.feed.url)}
                 className={`inline-flex items-center gap-2 text-sm underline underline-offset-4 ${classes.link}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -297,7 +299,7 @@ export function FeedPageClient({
 
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className={`text-2xl font-semibold tracking-tight ${classes.heading}`}>Latest Items</h2>
+                <h2 className={`text-2xl font-semibold tracking-tight ${classes.heading} ${stage.sectionTitle}`}>Latest Items</h2>
                 <FeedSourceFilterControls filter={sourceFilter} />
               </div>
               {feed.items.length === 0 ? (

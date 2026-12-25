@@ -84,7 +84,51 @@
   --brand-indicator: #bae6fd;
 }
 
+.outrun {
+  --outrun-cyan: #68eafa;
+  --outrun-magenta: #d53567;
+  --outrun-pink: #ec4899;
+  --outrun-night: #050520;
+  --outrun-dusk: #161638;
+  --outrun-ice: #effaff;
+  --outrun-mist: #cfdef6;
+  --outrun-muted: #a2b8dd;
+  --outrun-rose: #ff96c5;
+  --outrun-gold: #ffd18c;
+  --outrun-violet: #c5b4ff;
+  --background: var(--outrun-night);
+  --foreground: var(--outrun-ice);
+  --card: var(--outrun-night);
+  --card-foreground: var(--foreground);
+  --popover: var(--outrun-dusk);
+  --popover-foreground: var(--foreground);
+  --muted: var(--outrun-dusk);
+  --muted-foreground: var(--outrun-muted);
+  --secondary: var(--outrun-dusk);
+  --secondary-foreground: var(--outrun-ice);
+  --accent: color-mix(in srgb, var(--outrun-magenta) 32%, var(--outrun-night));
+  --accent-foreground: var(--outrun-ice);
+  --brand: var(--outrun-cyan);
+  --brand-bg: var(--outrun-dusk);
+  --brand-indicator: var(--outrun-rose);
+  --ring: var(--outrun-cyan);
+  --input: var(--outrun-dusk);
+  --border: color-mix(in srgb, var(--outrun-cyan) 24%, transparent);
+  color-scheme: dark;
+}
+
 @theme inline {
+  --color-outrun-cyan: var(--outrun-cyan);
+  --color-outrun-magenta: var(--outrun-magenta);
+  --color-outrun-pink: var(--outrun-pink);
+  --color-outrun-night: var(--outrun-night);
+  --color-outrun-dusk: var(--outrun-dusk);
+  --color-outrun-ice: var(--outrun-ice);
+  --color-outrun-mist: var(--outrun-mist);
+  --color-outrun-muted: var(--outrun-muted);
+  --color-outrun-rose: var(--outrun-rose);
+  --color-outrun-gold: var(--outrun-gold);
+  --color-outrun-violet: var(--outrun-violet);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -158,5 +202,69 @@
 @layer utilities {
   .text-brand-emphasis {
     @apply text-brand;
+  }
+}
+
+.outrun body {
+  --outrun-display: var(--font-orbitron), var(--font-sans), sans-serif;
+}
+
+.outrun :is(a, button):focus-visible {
+  outline: 2px solid var(--outrun-cyan);
+  outline-offset: 4px;
+}
+
+.outrun ::selection {
+  color: var(--outrun-night);
+  background: var(--outrun-cyan);
+}
+
+/* Cut the glass, never the contents, focus outlines or gallery controls. */
+.outrun .drive-panel {
+  position: relative;
+  isolation: isolate;
+  --cut: 18px;
+}
+
+.outrun .drive-panel::before,
+.outrun .drive-panel::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+
+.outrun .drive-panel::before {
+  inset: var(--panel-top, 0px) 0 0;
+  z-index: -2;
+  background: linear-gradient(135deg, var(--outrun-cyan), transparent 12%, transparent 88%, var(--outrun-pink)),
+    linear-gradient(90deg, #5aaed35c, #be88ec69 70%, #ec489980);
+}
+
+.outrun .drive-panel::after {
+  inset: calc(var(--panel-top, 0px) + 1px) 1px 1px;
+  z-index: -1;
+  --cut: 17.4px;
+  background:
+    linear-gradient(var(--outrun-cyan) 0 0) 0 0 / 28px 1px no-repeat,
+    linear-gradient(var(--outrun-cyan) 0 0) 0 0 / 1px 28px no-repeat,
+    linear-gradient(var(--outrun-pink) 0 0) 100% 100% / 28px 1px no-repeat,
+    linear-gradient(var(--outrun-pink) 0 0) 100% 100% / 1px 28px no-repeat,
+    linear-gradient(90deg, transparent, #ffffff47, transparent 86%) 0 0 / 100% 1px no-repeat,
+    repeating-linear-gradient(#a5b8ff08 0 1px, transparent 1px 4px),
+    var(--panel-light, radial-gradient(ellipse at 30% 35%, #05052144, #05051faf)),
+    linear-gradient(145deg, #0c1735ed, #080920ea 44%, #18112de8);
+}
+
+.outrun .drive-panel :is(h1, h2) {
+  font-family: var(--outrun-display);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outrun :is(a, button, header, [data-slot]) {
+    transition: none;
+    animation: none;
   }
 }

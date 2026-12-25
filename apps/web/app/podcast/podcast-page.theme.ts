@@ -45,19 +45,19 @@ export function getClasses(themeKind: AppThemeKind) {
       light: "focus-visible:ring-sky-500/50",
     }),
     card: pickThemeValue(themeKind, {
-      outrun: "border-outrun-cyan/25 bg-outrun-dusk/20",
+      outrun: "border-outrun-violet/20 bg-linear-to-br from-outrun-pink/10 via-outrun-dusk/75 to-outrun-night/65",
       dark: "border-sky-600/25 bg-sky-950/20",
       light: "border-sky-200/80 bg-white/80",
     }),
     chip: pickThemeValue(themeKind, {
       outrun:
-        "border-outrun-cyan/30 bg-outrun-dusk/30 text-outrun-ice hover:border-outrun-pink/60 hover:bg-outrun-magenta/40",
+        "border-outrun-cyan/20 bg-outrun-night/55 text-outrun-ice [&_svg]:text-outrun-cyan hover:border-outrun-pink/70 hover:bg-outrun-magenta/25",
       dark: "border-sky-500/30 bg-sky-950/30 text-sky-100 hover:border-sky-300/60 hover:bg-sky-900/40",
       light:
         "border-sky-200 bg-white/90 text-sky-800 hover:border-sky-400 hover:bg-sky-50",
     }),
     coverRing: pickThemeValue(themeKind, {
-      outrun: "ring-outrun-cyan/30 shadow-[0_24px_70px_rgba(8,145,178,0.28)]",
+      outrun: "ring-outrun-cyan/40 shadow-[0_10px_45px_rgba(75,114,255,0.31)]",
       dark: "ring-sky-500/30 shadow-[0_24px_70px_rgba(2,132,199,0.18)]",
       light: "ring-sky-200 shadow-[0_24px_70px_rgba(15,23,42,0.18)]",
     }),

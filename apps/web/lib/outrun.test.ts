@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { camera, GRID_HEIGHT } from "../components/outrun/camera.ts"
+import { camera, GRID_HEIGHT, roadHeight, skyHeight } from "../components/outrun/camera.ts"
 import { resolveBootstrapTheme } from "./theme-default-policy.ts"
 
 function preferences(theme?: string, version = "2") {
@@ -64,4 +64,25 @@ test("the horizon stays on the shader strip from sunset to night", () => {
       assert.ok(view.sunX + view.radius < w)
     }
   }
+})
+
+test("compact page skies meet the masthead while the road reaches the bottom", () => {
+  for (const [w, h, mast] of [[320, 568, 212], [844, 390, 280], [1440, 900, 280], [1920, 1080, 280]] as const) {
+    const sky = skyHeight(h, mast)
+    const still = camera(w, h, false, 0, 0, 0, 0, sky)
+    assert.ok(Math.abs(still.horizon - mast) < 0.01)
+    assert.ok(still.sunX - still.radius > w * 0.55)
+    assert.ok(still.sunY - still.radius > 68)
+    for (const progress of [0, 0.5, 1]) {
+      const view = camera(w, h, false, progress, 1, 6, -6, sky)
+      assert.ok(h - view.horizon <= roadHeight(h, sky))
+      assert.ok(view.sunX + view.radius < w)
+    }
+  }
+})
+
+test("home keeps its original strip; very short banners retain a positive floor", () => {
+  assert.equal(roadHeight(900, skyHeight(900)), Math.ceil(900 * GRID_HEIGHT))
+  const short = camera(650, 210, false, 0, 1, 0, 6, skyHeight(210, 280))
+  assert.ok(short.horizon < short.h)
 })

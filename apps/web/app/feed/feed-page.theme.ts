@@ -37,12 +37,12 @@ export function getClasses(themeKind: AppThemeKind) {
       light: "focus-visible:ring-sky-500/50",
     }),
     card: pickThemeValue(themeKind, {
-      outrun: "rounded-xl border border-outrun-cyan/25 bg-outrun-dusk/35",
+      outrun: "",
       dark: "rounded-xl border border-sky-600/25 bg-sky-950/20 backdrop-blur-md",
       light: "rounded-xl border border-sky-200/80 bg-white/80 backdrop-blur-md",
     }),
     itemTitle: pickThemeValue(themeKind, {
-      outrun: "text-outrun-ice",
+      outrun: "text-outrun-ice hover:text-outrun-rose md:text-xl md:font-semibold",
       dark: "text-sky-100",
       light: "text-sky-900",
     }),

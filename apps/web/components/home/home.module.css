@@ -96,14 +96,12 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, #04051bf5, #080822de 28%, #0a082584 44%, transparent 59%);
+  background: linear-gradient(90deg, #060620de, #080822f0 31%, #0a0825a6 46%, transparent 57%);
   mask-image: linear-gradient(transparent, #0009 23%, #000 42% 74%, transparent);
 }
 :global(.outrun) .stage {
-  align-items: flex-start;
-  text-align: left;
   padding-inline: clamp(1rem, 3.2vw, 3.5rem);
-  gap: clamp(1.5rem, 4svh, 2.75rem);
+  gap: clamp(1.5rem, 3.6svh, 2.5rem);
 }
 :global(.outrun) .identity {
   display: flex;
@@ -112,7 +110,7 @@
   order: -2;
 }
 :global(.outrun) .portrait {
-  width: clamp(90px, min(12vw, 18svh), 190px);
+  width: clamp(90px, min(12vw, 17.5svh), 190px);
   padding: 4px;
   background: conic-gradient(from 30deg, var(--outrun-cyan) 25%, transparent 25% 30%, var(--outrun-pink) 30% 62%, transparent 62% 66%, var(--outrun-cyan) 66% 99%, transparent 99%);
   box-shadow: 0 0 32px #47caff29;
@@ -150,10 +148,10 @@
 .location span + span::before { content: ""; width: 14px; height: 1px; background: var(--outrun-pink); }
 
 :global(.outrun) .heroText {
-  margin: 0 0 0 -0.06em;
+  margin: 0 auto;
   padding-right: 0.08em;
   font-family: var(--outrun-display);
-  font-size: clamp(2.75rem, min(6.45vw, 11svh), 7.5rem);
+  font-size: clamp(2.75rem, min(6.1vw, 10.8svh), 7.5rem);
   white-space: nowrap;
   font-weight: 900;
   letter-spacing: -0.055em;
@@ -186,7 +184,6 @@
 :global(.outrun) .links svg { width: 22px; height: 22px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .photo img { animation: tune-in 330ms ease-out; }
   .actions a { transition: background-color 180ms, border-color 180ms, color 180ms; }
   .actions svg { transition: transform 200ms cubic-bezier(0.2, 0.7, 0.3, 1); }
   .actions a:first-child:hover svg { transform: translate(2px, -2px); }
@@ -205,6 +202,39 @@
   to { opacity: 1; transform: translateX(0); }
 }
 
+/* Mirror the disc's 71.6% axis. Center the entire identity in its own lane,
+   not in the viewport where it would compete with the setting sun. */
+@media (min-width: 880px) {
+  :global(.outrun) .stage {
+    width: 56.8%;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: 1rem;
+  }
+  :global(.outrun) .identity { position: relative; }
+  :global(.outrun) .location { display: contents; }
+  .location span {
+    position: absolute;
+    white-space: nowrap;
+    right: calc(100% + 1.25rem);
+  }
+  .location span + span { right: auto; left: calc(100% + 1.25rem); color: var(--outrun-mist); font-size: inherit; }
+  .location span:first-child::after, .location span + span::before {
+    content: "";
+    width: clamp(1rem, 2.25vw, 2.5rem);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--outrun-cyan));
+  }
+  .location span + span::before { background: linear-gradient(90deg, var(--outrun-pink), transparent); }
+  :global(.outrun) .links { gap: 1.35rem; }
+}
+
+@media (min-width: 880px) and (max-width: 1120px) {
+  :global(.outrun) .location { font-size: 0.67rem; }
+  .location span { gap: 0.35rem; letter-spacing: 0.06em; }
+  .location span:first-child::after, .location span + span::before { width: 1rem; }
+}
+
 @media (max-height: 619px) {
   .hero { padding-block: 4.75rem 1.5rem; }
   :global(.outrun) .stage { gap: 1rem; }
@@ -221,7 +251,7 @@
   }
   :global(.outrun) .hero::before {
     mask-image: none;
-    background: linear-gradient(180deg, #05051f33 0, #07052366 28%, transparent 40% 68%, #05051fa1 86%, transparent);
+    background: linear-gradient(180deg, #05051f33 0, #07052391 28%, #07052377 34%, transparent 37% 68%, #05051fa1 86%, transparent);
   }
   :global(.outrun) .stage {
     align-items: center;
@@ -249,7 +279,12 @@
   :global(.outrun) .hero { min-height: max(100svh, 530px); padding-bottom: 1.25rem; }
 }
 @media (max-width: 879px) and (min-aspect-ratio: 6/5) {
-  :global(.outrun) .stage { gap: 0.8rem; padding-left: 1.5rem; }
+  :global(.outrun) .stage {
+    align-items: flex-start;
+    text-align: left;
+    gap: 0.8rem;
+    padding-left: 1.5rem;
+  }
   :global(.outrun) .intro p { font-size: 1rem; }
   :global(.outrun) .heroText { font-size: 6vw; }
   :global(.outrun) .actions a { padding-inline: 1rem; gap: 0.6rem; font-size: 0.875rem; }

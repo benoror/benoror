@@ -21,12 +21,12 @@ const tabTriggerVariants = cva(
       {
         tone: "outrun",
         state: "active",
-        className: "text-outrun-ice border-outrun-pink/50 bg-outrun-magenta/20 rounded-t-md",
+        className: "text-outrun-ice",
       },
       {
         tone: "outrun",
         state: "inactive",
-        className: "text-outrun-cyan hover:text-outrun-rose",
+        className: "text-outrun-mist hover:text-outrun-rose",
       },
       {
         tone: "blueDark",
@@ -57,7 +57,7 @@ const tabTriggerVariants = cva(
 const tabCountVariants = cva("ml-2 text-xs md:text-sm px-1.5 py-0.5 rounded-full", {
   variants: {
     tone: {
-      outrun: "bg-outrun-dusk text-outrun-ice",
+      outrun: "text-outrun-cyan font-mono",
       blueDark: "bg-sky-800/60",
       light: "bg-sky-100 text-sky-700",
     },
@@ -67,7 +67,7 @@ const tabCountVariants = cva("ml-2 text-xs md:text-sm px-1.5 py-0.5 rounded-full
 const tabIndicatorVariants = cva("absolute bottom-0 left-0 right-0 h-0.5", {
   variants: {
     tone: {
-      outrun: "bg-outrun-pink",
+      outrun: "bg-outrun-pink shadow-[0_0_10px_var(--outrun-pink)]",
       blueDark: "bg-sky-500",
       light: "bg-sky-600",
     },

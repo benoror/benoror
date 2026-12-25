@@ -1,5 +1,5 @@
 import { Camera, Mesh, PlaneGeometry, ShaderMaterial, WebGLRenderer } from "three"
-import { GRID_DEPTH, GRID_HEIGHT, type Camera as View } from "./camera"
+import { GRID_DEPTH, roadHeight, type Camera as View } from "./camera"
 
 // All fine horizontal detail varies in Y. The X axis carries only broad light
 // gradients, so interpolate it in the compositor instead of shading a full screen.
@@ -61,8 +61,8 @@ export function createHighway(canvas: HTMLCanvasElement) {
   road.frustumCulled = false
 
   return {
-    resize(h: number, dpr: number) {
-      uniforms.height.value = Math.ceil(h * GRID_HEIGHT)
+    resize(h: number, dpr: number, sky: number) {
+      uniforms.height.value = roadHeight(h, sky)
       renderer.setPixelRatio(dpr)
       renderer.setSize(COLUMNS, uniforms.height.value, false)
       canvas.style.height = `${uniforms.height.value}px`

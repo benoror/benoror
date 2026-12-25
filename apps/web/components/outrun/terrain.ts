@@ -1,4 +1,5 @@
 import { valleyX } from "./camera"
+import { antenna, drawSanPedro, sierraMadre, silla } from "./monterrey"
 
 // Stable detail on resize and in the still frame. No random work in the render loop.
 export function randomSequence(seed: number) {
@@ -13,10 +14,10 @@ type Point = [x: number, y: number]
 export function makeTerrain(w: number, h: number, dpr: number, stacked: boolean) {
   const random = randomSequence(71)
   const pad = Math.ceil(w * 0.12) + 16
-  const height = Math.ceil(Math.min(h * 0.28, w * 0.32))
   const width = w + 2 * pad
-  const valley = valleyX(stacked)
-  const span = Math.min(w * (stacked ? 1.6 : 1), h * 2.1)
+  const center = w * valleyX(stacked)
+  const span = Math.min(w * (stacked ? 1.6 : 1), h * 2.35)
+  const height = Math.ceil(Math.min(h * 0.28, span * 0.2))
   const layer = () => {
     const canvas = document.createElement("canvas")
     canvas.width = Math.ceil(width * dpr)
@@ -28,52 +29,23 @@ export function makeTerrain(w: number, h: number, dpr: number, stacked: boolean)
   const ridges = layer()
   const city = layer()
 
-  // A saddle-backed ridge behind the city. Subdivide the skyline, then break
-  // the shaded faces along the same vertices so the rim stays razor sharp.
-  const peaks: Point[] = [
-    [-1, 0.3],
-    [-0.71, 0.55],
-    [-0.63, 0.4],
-    [-0.51, 0.69],
-    [-0.42, 0.28],
-    [-0.34, 0.49],
-    [-0.31, 0.37],
-    [-0.237, 0.62],
-    [-0.208, 0.59],
-    [-0.178, 0.84],
-    [-0.139, 0.51],
-    [-0.12, 0.61],
-    [-0.093, 0.36],
-    [-0.078, 0.4],
-    [-0.045, 0.17],
-    [0, 0.055],
-    [0.03, 0.15],
-    [0.045, 0.12],
-    [0.093, 0.31],
-    [0.12, 0.27],
-    [0.165, 0.57],
-    [0.18, 0.51],
-    [0.225, 0.8],
-    [0.25, 0.53],
-    [0.286, 0.66],
-    [0.35, 0.3],
-    [0.54, 0.68],
-    [1, 0.35],
-  ]
-  const ridge = (offset: number, scale: number, top: string, base: string, rim: string) => {
-    const crest: Point[] = []
-    for (let i = 1; i < peaks.length; i++) {
-      const [x, y] = peaks[i - 1]!
-      const [endX, endY] = peaks[i]!
-      const steps = Math.ceil(((endX - x) * span) / 6)
-      for (let n = 0; n < steps; n++) {
+  // Keep the landmarks legible at phone scale. Add texture between
+  // anchor points only, then split the shaded faces along the same vertices.
+  const ridge = (profile: typeof silla, top: string, base: string, rim: string) => {
+    const crest: Point[] = [[-pad, -height * profile[0]![1] / 100]]
+    for (let i = 1; i < profile.length; i++) {
+      const [x, y] = profile[i - 1]!
+      const [endX, endY] = profile[i]!
+      const steps = Math.ceil(((endX - x) * span) / 5000)
+      for (let n = 1; n <= steps; n++) {
         const a = n / steps
-        const px = w * valley + span * (x + (endX - x) * a + offset)
-        const py = y + (endY - y) * a + (random() - 0.5) * 0.045
-        crest.push([px, -height * py * scale])
+        const px = center + (span * (x + (endX - x) * a)) / 1000
+        const py = y + (endY - y) * a + (n === steps ? 0 : (random() - 0.5) * 1.7)
+        crest.push([px, (-height * py) / 100])
       }
     }
-    const shade = ridges.createLinearGradient(0, -height * scale, 0, 0)
+    crest.push([w + pad, crest.at(-1)![1]])
+    const shade = ridges.createLinearGradient(0, -height, 0, 0)
     shade.addColorStop(0, top)
     shade.addColorStop(1, base)
     const outline = new Path2D()
@@ -84,10 +56,10 @@ export function makeTerrain(w: number, h: number, dpr: number, stacked: boolean)
     ridges.fill(outline)
     ridges.save()
     ridges.clip(outline)
-    for (let i = 0; i < crest.length - 3; i += 3) {
+    for (let i = 1; i < crest.length - 3; i += 3) {
       const [x, y] = crest[i]!
       const [x2, y2] = crest[i + 3]!
-      const foot = x + (random() - 0.5) * y * 1.3
+      const foot = x + ((random() - 0.5) * 0.64 + (x < center ? -0.12 : 0.38)) * y
       ridges.beginPath()
       ridges.moveTo(x, y)
       ridges.lineTo(x2, y2)
@@ -100,12 +72,18 @@ export function makeTerrain(w: number, h: number, dpr: number, stacked: boolean)
     ridges.lineWidth = 1.15
     ridges.stroke(outline)
   }
-  ridge(-0.048, 0.91, "#612879", "#fd6793", "#ffb0c8a6")
-  ridge(0, 1, "#1c124f", "#ad3880", "#ff69a5e0")
+  ridge(sierraMadre, "#421967", "#fc6299", "#ffb0c8c7")
+  ridge(silla, "#14104a", "#a03079", "#ff87ad")
+  const mast = center + span * antenna[0] / 1000
+  const shoulder = -height * antenna[1] / 100
+  ridges.fillStyle = "#351550"
+  ridges.fillRect(mast, shoulder - height * 0.06, 1.4, height * 0.075)
+  ridges.fillStyle = "#ffe2b9"
+  ridges.fillRect(mast - 0.4, shoulder - height * 0.06, 2, 2)
 
   // Lit side, antenna, roof, then individual strips of occupied windows.
   const tower = (x: number, size: number, rise: number, near: boolean, spire: boolean) => {
-    const left = x < valley * w
+    const left = x < center
     const edge = left ? x + size - 1 : x
     const accent = random() < 0.62 ? "#ff63a9" : "#5bd5ff"
     city.fillStyle = near ? "#100f38" : "#452060"
@@ -141,23 +119,26 @@ export function makeTerrain(w: number, h: number, dpr: number, stacked: boolean)
   for (const near of [false, true]) {
     for (let x = -pad; x < w + pad; ) {
       const size = (near ? 6 : 3) + random() * (near ? 17 : 9)
-      const edge = Math.min(1, Math.abs(x - w * valley) / (span * 0.18))
-      const rise = height * (0.018 + (0.09 + 0.43 * edge) * random() ** 1.6) * (near ? 0.62 : 1)
-      tower(x, size, rise, near, rise > height * 0.27 && random() < 0.4)
+      const edge = Math.min(1, Math.abs(x - center) / (span * 0.153))
+      const rise = height * (0.014 + (0.055 + 0.29 * edge) * random() ** 1.6) * (near ? 0.62 : 1)
+      tower(x, size, rise, near, rise > height * 0.23 && random() < 0.25)
       x += size * 0.93
     }
     if (!near) {
-      for (const [dx, breadth, altitude] of [
-        [-0.225, 0.105, 0.51],
-        [-0.19, 0.07, 0.32],
-        [0.157, 0.08, 0.52],
-        [0.18, 0.125, 0.76],
-        [0.21, 0.067, 0.46],
+      for (const [dx, breadth, altitude, spire = false] of [
+        [-0.211, 0.068, 0.36],
+        [-0.187, 0.076, 0.46, true],
+        [-0.122, 0.071, 0.39],
+        [-0.082, 0.062, 0.26],
+        [0.181, 0.065, 0.31],
+        [0.242, 0.068, 0.38],
       ] as const) {
-        tower(w * valley + span * dx, height * breadth, height * altitude, true, true)
+        tower(center + span * dx, height * breadth, height * altitude, true, spire)
       }
     }
   }
+
+  drawSanPedro(city, center, span, height)
 
   return (ctx: CanvasRenderingContext2D, horizon: number, pan: number) => {
     const y = horizon - height

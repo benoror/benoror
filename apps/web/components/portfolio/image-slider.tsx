@@ -5,7 +5,7 @@ import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useHasInteracted } from "@/hooks/use-has-interacted"
-import { useMediaQuery } from "@/hooks/use-media-query"
+import { useAmbientMotion } from "../ambient-motion"
 
 const VIDEO_MEDIA: Record<
   string,
@@ -69,7 +69,7 @@ export default function ImageSlider({
   onIndexChange,
 }: ImageSliderProps) {
   const hasInteracted = useHasInteracted()
-  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)")
+  const { paused } = useAmbientMotion()
   const [currentIndex, setCurrentIndex] = useState(0)
   const [autoplay, setAutoplay] = useState(true)
   const [isNearViewport, setIsNearViewport] = useState(false)
@@ -125,7 +125,7 @@ export default function ImageSlider({
       autoplay &&
       interactionReady &&
       isNearViewport &&
-      !prefersReducedMotion &&
+      !paused &&
       resolvedSlides.length > 1
 
     if (canAutoplay) {
@@ -145,7 +145,7 @@ export default function ImageSlider({
     autoplayInterval,
     hasInteracted,
     requireInteractionForAutoplay,
-    prefersReducedMotion,
+    paused,
     resolvedSlides.length,
     isNearViewport,
   ])
@@ -167,14 +167,14 @@ export default function ImageSlider({
     const video = videoRef.current
     if (!video) return
 
-    if (isNearViewport) {
+    if (isNearViewport && !paused) {
       void video.play().catch(() => {
         // Autoplay can still be denied by user-agent policy; the poster remains visible.
       })
     } else {
       video.pause()
     }
-  }, [isNearViewport, videoMedia])
+  }, [isNearViewport, paused, videoMedia])
 
   const imageAlt =
     resolvedSlides.length > 1
@@ -186,24 +186,24 @@ export default function ImageSlider({
       <AnimatePresence mode="wait">
         <motion.div
           key={currentIndex}
-          initial={{ opacity: 0 }}
+          initial={paused ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0.5 }}
-          transition={{ duration: 0.1 }}
+          transition={{ duration: paused ? 0 : 0.1 }}
           className="relative w-full h-full"
         >
           {videoMedia ? (
             <video
               ref={videoRef}
               aria-label={`${currentSlide.alt || alt} animation`}
-              autoPlay={isNearViewport}
+              autoPlay={isNearViewport && !paused}
               className={`h-full w-full ${objectFitClass}`}
               height={videoMedia.height}
               loop
               muted
               playsInline
               poster={videoMedia.poster}
-              preload={isNearViewport ? "auto" : "metadata"}
+              preload={isNearViewport && !paused ? "auto" : "metadata"}
               width={videoMedia.width}
             >
               {videoMedia.webm ? <source src={videoMedia.webm} type="video/webm" /> : null}
@@ -246,7 +246,7 @@ export default function ImageSlider({
             </>
           ) : null}
 
-          <div className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 space-x-1">
+          <div data-slot="slide-picker" className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 space-x-1">
             {resolvedSlides.map((_, index) => (
               <button
                 key={index}

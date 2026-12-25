@@ -23,6 +23,7 @@ import {
   type Podcast as PodcastData,
 } from "@/lib/podcast";
 import { getClasses } from "./podcast-page.theme";
+import stage from "@/components/section-stage.module.css";
 
 type PodcastPlatforms = {
   spotify: string;
@@ -144,14 +145,14 @@ export function PodcastPageClient({
   }, [legacyEpisodeLinks, router]);
 
   return (
-    <main className={`min-h-screen flex flex-col ${classes.page}`}>
-      {classes.showOutrunGrid && <OutrunGrid />}
-      <Navbar />
+    <main className={`min-h-screen flex flex-col ${classes.page} ${stage.index}`}>
+      {classes.showOutrunGrid && <OutrunGrid mastheadClassName={stage.shade} tone="aurora" />}
+      <Navbar current="Podcast" />
 
-      <section className="pt-24 flex-1">
-        <div className="container mx-auto max-w-6xl px-4 py-12 md:py-20">
-          <div className={`${classes.panel} space-y-14 md:space-y-20`}>
-            <div className="grid items-center gap-10 md:grid-cols-[minmax(240px,360px)_1fr] md:gap-14">
+      <section className={`pt-24 flex-1 ${stage.wrap}`}>
+        <div className={`container mx-auto max-w-6xl px-4 py-12 md:py-20 ${stage.wrap}`}>
+          <div className={`${classes.panel} space-y-14 md:space-y-20 ${stage.shell}`}>
+            <div className={`grid items-center gap-10 md:grid-cols-[minmax(240px,360px)_1fr] md:gap-14 ${stage.show}`}>
               <Image
                 src={podcast.coverImage}
                 alt="Pursuit of Polymathy podcast cover"
@@ -161,18 +162,20 @@ export function PodcastPageClient({
                 className={`aspect-square w-full max-w-[360px] justify-self-center rounded-3xl object-cover ring-1 ${classes.coverRing}`}
               />
 
-              <div className="space-y-6">
-                <p
-                  className={`text-sm font-semibold uppercase tracking-[0.2em] ${classes.meta}`}
-                >
-                  A podcast by Ben Orozco
-                </p>
-                <div className="space-y-4">
+              <div className={`space-y-4 ${stage.showText}`}>
+                <div className={`space-y-6 ${stage.mast} ${stage.audioMast}`}>
+                  <p
+                    className={`text-sm font-semibold uppercase tracking-[0.2em] ${classes.meta} ${stage.label}`}
+                  >
+                    A podcast by Ben Orozco
+                  </p>
                   <h1
                     className={`text-4xl font-bold tracking-tighter sm:text-5xl lg:text-6xl ${classes.heading} ${classes.headingAccent}`}
                   >
                     {podcast.title}
                   </h1>
+                </div>
+                <div className="space-y-6">
                   <p
                     className={`max-w-3xl text-lg leading-relaxed md:text-xl ${classes.body}`}
                   >
@@ -180,22 +183,21 @@ export function PodcastPageClient({
                     startups, science, technology, economics, crypto, politics,
                     and history.
                   </p>
-                </div>
-
-                <div className="space-y-3">
-                  <h2
-                    className={`text-sm font-semibold uppercase tracking-wider ${classes.meta}`}
-                  >
-                    Listen on
-                  </h2>
-                  <div className="flex flex-wrap gap-2.5">
-                    {listenLinks.map((link) => (
-                      <PlatformLink
-                        key={link.label}
-                        {...link}
-                        classes={classes}
-                      />
-                    ))}
+                  <div className="space-y-3">
+                    <h2
+                      className={`text-sm font-semibold uppercase tracking-wider ${classes.meta} ${stage.label}`}
+                    >
+                      Listen on
+                    </h2>
+                    <div className="flex flex-wrap gap-2.5">
+                      {listenLinks.map((link) => (
+                        <PlatformLink
+                          key={link.label}
+                          {...link}
+                          classes={classes}
+                        />
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -205,18 +207,18 @@ export function PodcastPageClient({
               <div className="flex items-end justify-between gap-4">
                 <div className="space-y-2">
                   <p
-                    className={`text-sm font-semibold uppercase tracking-[0.2em] ${classes.meta}`}
+                    className={`text-sm font-semibold uppercase tracking-[0.2em] ${classes.meta} ${stage.label}`}
                   >
                     Season one
                   </p>
                   <h2
-                    className={`text-3xl font-bold tracking-tight md:text-4xl ${classes.heading}`}
+                    className={`text-3xl font-bold tracking-tight md:text-4xl ${classes.heading} ${stage.sectionTitle}`}
                   >
                     Episodes
                   </h2>
                 </div>
                 <Music2
-                  className={`hidden h-8 w-8 sm:block ${classes.meta}`}
+                  className={`hidden h-8 w-8 sm:block ${classes.meta} ${stage.note}`}
                   aria-hidden="true"
                 />
               </div>
@@ -262,7 +264,7 @@ export function PodcastPageClient({
                       <article className="space-y-5">
                         <div className="space-y-3">
                           <div
-                            className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-sm ${classes.meta}`}
+                            className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-sm ${classes.meta} ${stage.stamp}`}
                           >
                             <span className="font-semibold">
                               Episode {episode.episodeNumber}

@@ -1,16 +1,17 @@
 "use client"
 
-import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { ExternalLink, Github, Youtube, ClipboardPlus, Presentation } from "lucide-react"
+import { ArrowRight, ExternalLink, Github, Youtube, ClipboardPlus, Presentation } from "lucide-react"
 import type { PortfolioItem } from "@workspace/data/web/portfolio"
 import ImageSlider from "./image-slider"
 import { Badge } from "@workspace/ui/components/badge"
 import { useAppTheme } from "@/hooks/use-app-theme"
 import { getPortfolioItemPath } from "@/lib/portfolio"
 import { getClasses } from "./portfolio-card.theme"
+import { useAmbientMotion } from "../ambient-motion"
+import styles from "./cards.module.css"
 
 interface PortfolioCardProps {
   item: PortfolioItem
@@ -18,86 +19,90 @@ interface PortfolioCardProps {
 }
 
 export default function PortfolioCard({ item, prioritizeImage = false }: PortfolioCardProps) {
-  const { themeKind } = useAppTheme()
+  const { themeKind, isOutrun } = useAppTheme()
+  const { paused } = useAmbientMotion()
   const classes = getClasses(themeKind)
-  const [isHovered, setIsHovered] = useState(false)
   const detailHref = getPortfolioItemPath(item.id)
 
-  // Determine if we should use the slider (if multiple images are provided)
+  // The Outrun metadata line uses type instead of decorative emoji prefixes.
+  const label = (value: string) => isOutrun ? value.replace(/^[^\p{L}\p{N}]+/u, "") : value
   const useSlider = item.images.length > 0
 
   return (
     <motion.div
-      className={`backdrop-blur-sm border rounded-lg overflow-hidden shadow-lg ${classes.root}`}
-      initial={{ opacity: 0, y: 20 }}
+      className={`border rounded-lg overflow-hidden ${classes.root} ${styles.card}`}
+      initial={paused ? false : { opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      whileHover={{
-        y: -8,
+      transition={{ duration: paused ? 0 : 0.5 }}
+      whileHover={paused ? undefined : {
+        y: isOutrun ? -3 : -8,
         boxShadow: classes.hoverShadow,
         transition: { duration: 0.3 },
       }}
-      onHoverStart={() => setIsHovered(true)}
-      onHoverEnd={() => setIsHovered(false)}
+      data-animated={!paused}
     >
-      <div className="relative h-48 overflow-hidden">
-        <motion.div animate={{ scale: isHovered ? 1.05 : 1 }} transition={{ duration: 0.3 }} className="h-full w-full">
-          {useSlider ? (
-            <ImageSlider
-              images={item.images}
-              alt={item.imageAlt ?? item.title}
-              autoplayInterval={3000}
-              className="h-full"
-              prioritizeFirstImage={prioritizeImage}
-            />
-          ) : (
-            <Image
-              src={item.images[0] || "/placeholder.svg"}
-              alt={item.imageAlt ?? item.title}
-              fill
-              sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, calc(100vw - 6rem)"
-              className="object-fill justify-start"
-            />
-          )}
-        </motion.div>
-        <Link
-          href={detailHref}
-          className="absolute inset-0 z-[5]"
-        >
-          <span className="sr-only">View {item.title}</span>
-        </Link>
-
-        {item.icon ? (
-          <div className={`absolute h-16 w-16 top-4 left-4 rounded-full border-2 ring-2 flex items-center justify-center ${classes.iconWrap}`}>
-            <Image
-              src={item.icon}
-              alt=""
-              fill
-              sizes="64px"
-              className="rounded-full p-2"
-            />
+      <div className="relative">
+        <div className={`relative h-48 overflow-hidden ${styles.preview}`}>
+          <div className={`h-full w-full ${styles.artwork}`}>
+            {useSlider ? (
+              <ImageSlider
+                images={item.images}
+                alt={item.imageAlt ?? item.title}
+                autoplayInterval={3000}
+                className="h-full"
+                prioritizeFirstImage={prioritizeImage}
+              />
+            ) : (
+              <Image
+                src={item.images[0] || "/placeholder.svg"}
+                alt={item.imageAlt ?? item.title}
+                fill
+                sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, calc(100vw - 6rem)"
+                className="object-fill justify-start"
+              />
+            )}
           </div>
-        ) : null}
+          <Link
+            href={detailHref}
+            className={`absolute inset-0 z-[5] ${styles.imageLink}`}
+          >
+            <span className="sr-only">View {item.title}</span>
+          </Link>
 
-        <div className={`absolute inset-0 ${classes.imageOverlay}`} />
-        <div className="absolute bottom-0 left-0 p-4">
-          <Badge variant="outline" className={`${classes.badge} mr-2`}>
-            {item.category}
-          </Badge>
-          <Badge variant="outline" className={classes.badge}>
-            {item.role}
-          </Badge>
+          {item.icon ? (
+            <div className={`absolute h-16 w-16 top-4 left-4 rounded-full border-2 ring-2 flex items-center justify-center ${classes.iconWrap} ${styles.icon}`}>
+              <Image
+                src={item.icon}
+                alt=""
+                fill
+                sizes="64px"
+                className="rounded-full p-2"
+              />
+            </div>
+          ) : null}
+
+          <div className={`absolute inset-0 pointer-events-none ${classes.imageOverlay}`} />
         </div>
-        {item.circa && (
-          <div className="absolute bottom-0 right-0 p-4">
-            <Badge variant="outline" className={classes.yearBadge}>
-              {item.circa}
+        <div className={styles.byline}>
+          <div className="absolute bottom-0 left-0 p-4">
+            <Badge variant="outline" className={`${classes.badge} mr-2`}>
+              {label(item.category)}
+            </Badge>
+            <Badge variant="outline" className={classes.badge}>
+              {label(item.role)}
             </Badge>
           </div>
-        )}
+          {item.circa && (
+            <div className="absolute bottom-0 right-0 p-4">
+              <Badge variant="outline" className={classes.yearBadge}>
+                {item.circa}
+              </Badge>
+            </div>
+          )}
+        </div>
       </div>
 
-      <div className={`p-5 space-y-4 ${classes.body}`}>
+      <div className={`p-5 space-y-4 ${styles.body}`}>
         <h3
           className={`text-xl font-semibold transition-colors ${classes.title}`}
         >
@@ -114,7 +119,7 @@ export default function PortfolioCard({ item, prioritizeImage = false }: Portfol
           ))}
         </div>
 
-        <div className={`flex justify-between pt-3 border-t mt-3 ${classes.divider}`}>
+        <div className={`flex justify-between pt-3 border-t mt-3 ${classes.divider} ${styles.footer}`}>
           <div className="flex space-x-3">
             {item.url && item.url !== item.links?.video && (
               <a
@@ -187,10 +192,12 @@ export default function PortfolioCard({ item, prioritizeImage = false }: Portfol
           </div>
           <motion.div
             className={`text-sm font-medium transition-colors ${classes.link}`}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={paused ? undefined : { scale: 1.05 }}
+            whileTap={paused ? undefined : { scale: 0.95 }}
           >
-            <Link href={detailHref} className="hover:no-underline">View</Link>
+            <Link href={detailHref} className="inline-flex items-center gap-2 hover:no-underline">
+              View {isOutrun && <ArrowRight size={16} aria-hidden="true" />}
+            </Link>
           </motion.div>
         </div>
       </div>

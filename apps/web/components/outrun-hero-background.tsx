@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react"
 import { useAmbientMotion } from "./ambient-motion"
-import { camera, MOBILE_LAYOUT } from "./outrun/camera"
-import { createLandscape } from "./outrun/landscape"
+import { camera, MOBILE_LAYOUT, skyHeight } from "./outrun/camera"
+import { createLandscape, type SkyTone } from "./outrun/landscape"
 import type { createHighway } from "./outrun/highway"
 
 type Highway = ReturnType<typeof createHighway>
@@ -30,7 +30,10 @@ function afterLoadAndIdle(start: () => void) {
 const approach = (from: number, to: number, rate: number, dt: number, epsilon: number) =>
   Math.abs(from - to) < epsilon ? to : to + (from - to) * Math.exp(-rate * dt)
 
-export default function OutrunHeroBackground() {
+type BackgroundProps = { mastheadClassName?: string; tone?: SkyTone }
+
+export default function OutrunHeroBackground({ mastheadClassName, tone = "sunset" }: BackgroundProps) {
+  const shade = useRef<HTMLDivElement>(null)
   const sky = useRef<HTMLCanvasElement>(null)
   const grid = useRef<HTMLCanvasElement>(null)
   const { paused } = useAmbientMotion()
@@ -48,6 +51,7 @@ export default function OutrunHeroBackground() {
     let paint: ReturnType<typeof createLandscape>
     let w = 0,
       h = 0,
+      projection = 0,
       dpr = 1,
       scrollRange = 1
     let frame = 0,
@@ -76,19 +80,22 @@ export default function OutrunHeroBackground() {
       y = window.scrollY
     }
     const position = () => Math.min(1, Math.max(0, y / scrollRange))
-    const view = () => camera(w, h, stacked.matches, progress, speed, mouseX, mouseY)
+    const isStacked = () => !mastheadClassName && stacked.matches
+    const view = () => camera(w, h, isStacked(), progress, speed, mouseX, mouseY, projection)
     const resize = () => {
       const width = canvas.clientWidth
       const height = canvas.clientHeight
+      const heightOfSky = skyHeight(height, shade.current?.clientHeight)
       const ratio = mobile.matches ? 1 : Math.min(2, window.devicePixelRatio || 1)
-      if (!width || !height || (width === w && height === h && ratio === dpr)) return
+      if (!width || !height || (width === w && height === h && ratio === dpr && projection === heightOfSky)) return
       w = width
       h = height
       dpr = ratio
+      projection = heightOfSky
       measure()
       progress = position()
-      paint = createLandscape(brush, w, h, dpr, stacked.matches)
-      highway?.resize(h, dpr)
+      paint = createLandscape(brush, w, h, dpr, isStacked(), projection, tone)
+      highway?.resize(h, dpr, projection)
       paint(view(), seconds, !highway || lost, true)
     }
     surface.hidden = true
@@ -161,7 +168,7 @@ export default function OutrunHeroBackground() {
         const { createHighway } = await import("./outrun/highway")
         if (cancelled) return
         highway = createHighway(surface)
-        highway?.resize(h, dpr)
+        highway?.resize(h, dpr, projection)
         dirty = true
       } catch {
         // Blocked WebGL or an unavailable chunk: the painted road stays put.
@@ -189,12 +196,13 @@ export default function OutrunHeroBackground() {
       surface.removeEventListener("webglcontextrestored", contextChange)
       highway?.dispose()
     }
-  }, [paused])
+  }, [paused, mastheadClassName, tone])
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-outrun-night">
       <canvas ref={sky} className="absolute inset-0 size-full" />
       <canvas ref={grid} className="absolute inset-x-0 bottom-0 w-full" />
+      {mastheadClassName && <div ref={shade} className={mastheadClassName} />}
     </div>
   )
 }

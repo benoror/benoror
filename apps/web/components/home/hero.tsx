@@ -2,55 +2,16 @@
 
 import { navigationHref } from "@workspace/data/shared/navigation"
 import { useEffect, useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
-import { ArrowDown, ArrowUpRight, MapPin, Shuffle } from "lucide-react"
+import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react"
 import { HOME, LINKS } from "@workspace/data/shared/profile"
 import { SocialIcons } from "../ui/social-icons"
 import OutrunGrid from "@/components/outrun-hero-background"
 import { useAppTheme } from "@/hooks/use-app-theme"
 import { getClasses } from "./hero.theme"
 import DriveRail from "./drive-rail"
+import Portrait from "./portrait"
 import styles from "./home.module.css"
-
-const portraits = [
-  "ben-bw.jpeg",
-  "cyberpunk.jpg",
-  "himekawa5.jpg",
-  "1ff66dbc-9c8b-4526-84dc-89d4f46ef8b0.jpg",
-  "Gemini_Generated_Image_8mdk0g8mdk0g8mdk.png",
-  "himekawa2.jpg",
-  "himekawa4.jpg",
-]
-
-function Portrait() {
-  const [index, setIndex] = useState(0)
-  return (
-    <button
-      type="button"
-      className={styles.portrait}
-      aria-label="Next portrait of Ben Orozco"
-      title="Next portrait"
-      onClick={() => setIndex((i) => (i + 1) % portraits.length)}
-    >
-      <span className={styles.photo}>
-        <Image
-          key={index}
-          src={`/images/ben/${portraits[index]}`}
-          alt="Ben Orozco"
-          fill
-          priority={index === 0}
-          quality={90}
-          sizes="(max-width: 879px) 180px, 280px"
-          className="object-cover"
-        />
-      </span>
-      <span className={styles.shuffle}>
-        <Shuffle size={13} aria-hidden="true" />
-      </span>
-    </button>
-  )
-}
 
 function LocalTime() {
   const [time, setTime] = useState("")
@@ -97,7 +58,7 @@ export default function Hero() {
       {classes.showOutrunGrid && <OutrunGrid />}
       <div className={`container mx-auto px-4 ${styles.stage}`}>
         <div className={styles.identity}>
-          <Portrait />
+          <Portrait cycle={classes.showOutrunGrid} />
           <LocalTime />
         </div>
         <div className={styles.intro}>

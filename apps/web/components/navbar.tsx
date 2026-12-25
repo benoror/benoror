@@ -22,7 +22,9 @@ const pages = [
   ["Feed", LINKS.feed_page.url, false],
 ] as const
 
-export default function Navbar({ home = false }: { home?: boolean }) {
+type NavbarProps = { home?: boolean; current?: "Portfolio" | "Podcast" | "Feed" }
+
+export default function Navbar({ home = false, current }: NavbarProps) {
   const { themeKind } = useAppTheme()
   const classes = getClasses(themeKind)
   const [scrolled, setScrolled] = useState(false)
@@ -30,6 +32,7 @@ export default function Navbar({ home = false }: { home?: boolean }) {
   const trigger = useRef<HTMLButtonElement>(null)
   const { paused, toggle } = useAmbientMotion()
   const openChat = useContext(OpenChat)
+  const playbackLabel = paused ? "Play scene" : "Pause scene"
 
   useEffect(() => {
     const sync = () => setScrolled(window.scrollY > 10)
@@ -101,7 +104,7 @@ export default function Navbar({ home = false }: { home?: boolean }) {
                   href={href}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}
-                  aria-current={home && label === "Home" ? "page" : undefined}
+                  aria-current={label === (home ? "Home" : current) ? "page" : undefined}
                   className={`block py-3 lg:py-1 ${styles.navLink} ${classes.text}`}
                   onClick={() => setOpen(false)}
                 >
@@ -127,8 +130,8 @@ export default function Navbar({ home = false }: { home?: boolean }) {
           </button>
           <button
             type="button"
-            aria-label={paused ? "Play scene" : "Pause scene"}
-            title={paused ? "Play scene" : "Pause scene"}
+            aria-label={playbackLabel}
+            title={home ? `${playbackLabel} and portraits` : playbackLabel}
             className={`${controls} ${styles.playback}`}
             onClick={toggle}
           >

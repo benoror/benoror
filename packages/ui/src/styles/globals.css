@@ -94,6 +94,8 @@
   --outrun-mist: #cfdef6;
   --outrun-muted: #a2b8dd;
   --outrun-rose: #ff96c5;
+  --outrun-gold: #ffd18c;
+  --outrun-violet: #c5b4ff;
   --background: var(--outrun-night);
   --foreground: var(--outrun-ice);
   --card: var(--outrun-night);
@@ -125,6 +127,8 @@
   --color-outrun-mist: var(--outrun-mist);
   --color-outrun-muted: var(--outrun-muted);
   --color-outrun-rose: var(--outrun-rose);
+  --color-outrun-gold: var(--outrun-gold);
+  --color-outrun-violet: var(--outrun-violet);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -231,14 +235,14 @@
 }
 
 .outrun .drive-panel::before {
-  inset: 0;
+  inset: var(--panel-top, 0px) 0 0;
   z-index: -2;
   background: linear-gradient(135deg, var(--outrun-cyan), transparent 12%, transparent 88%, var(--outrun-pink)),
     linear-gradient(90deg, #5aaed35c, #be88ec69 70%, #ec489980);
 }
 
 .outrun .drive-panel::after {
-  inset: 1px;
+  inset: calc(var(--panel-top, 0px) + 1px) 1px 1px;
   z-index: -1;
   --cut: 17.4px;
   background:
@@ -248,7 +252,7 @@
     linear-gradient(var(--outrun-pink) 0 0) 100% 100% / 1px 28px no-repeat,
     linear-gradient(90deg, transparent, #ffffff47, transparent 86%) 0 0 / 100% 1px no-repeat,
     repeating-linear-gradient(#a5b8ff08 0 1px, transparent 1px 4px),
-    radial-gradient(ellipse at 30% 35%, #05052144, #05051faf),
+    var(--panel-light, radial-gradient(ellipse at 30% 35%, #05052144, #05051faf)),
     linear-gradient(145deg, #0c1735ed, #080920ea 44%, #18112de8);
 }
 

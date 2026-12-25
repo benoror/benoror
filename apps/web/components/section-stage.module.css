@@ -1,0 +1,150 @@
+/* All three indexes share one horizon. The fixed shade is also the camera’s
+   measuring surface, so increasing the type size moves the horizon with it. */
+:global(.outrun) .index {
+  --horizon: clamp(13.5rem, 42vw, 17.5rem);
+  --gutter: clamp(1rem, 2.6vw, 2.25rem);
+  --runway: clamp(1.25rem, 2vw, 2rem);
+}
+.shade {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--horizon);
+  background: linear-gradient(90deg, #05051ff2, #080927e0 32%, #120c3baa 48%, transparent 59%);
+}
+:global(.outrun) .wrap { padding-top: 0; }
+:global(.outrun) .shell {
+  --panel-top: calc(var(--horizon) + var(--runway));
+  --panel-light:
+    radial-gradient(ellipse 44rem 28rem at 100% 0%, #b231813f, transparent),
+    radial-gradient(ellipse 38rem 22rem at 0% 0%, #227bbe30, transparent),
+    linear-gradient(#08072470, #08072499);
+  padding: 0 var(--gutter) var(--gutter);
+}
+:global(.outrun) .mast {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: var(--horizon);
+  gap: clamp(0.625rem, 1.2vw, 1.2rem);
+  padding-top: 3.9rem;
+  margin: 0 0 calc(var(--runway) + var(--gutter));
+}
+:global(.outrun) .mast > * { margin: 0; }
+:global(.outrun) .mast h1 {
+  color: var(--outrun-ice);
+  font: 800 clamp(1.65rem, min(8.5vw, 1.25rem + 3.7vw), 4.5rem)/1.05 var(--outrun-display);
+  letter-spacing: -0.045em;
+  text-shadow: 0 0.045em 0 #be3276, 0 0.1em 0.5em #190e54;
+  text-align: left;
+}
+:global(.outrun) .sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+:global(.outrun) .sectionTitle::before {
+  content: "";
+  width: 0.4em;
+  height: 0.82em;
+  margin-left: 0.1em;
+  transform: skewX(-19deg);
+  background: linear-gradient(90deg, var(--outrun-cyan) 37%, transparent 37% 63%, var(--outrun-pink) 63%);
+}
+:global(.outrun) .label {
+  color: var(--outrun-rose);
+  font: 600 0.73rem/1.4 var(--font-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+:global(.outrun) .stamp time { color: var(--outrun-gold); }
+:global(.outrun) .stamp > span:first-child { color: var(--outrun-rose); }
+
+/* Portfolio: the two tabs read as navigation, not another pair of cards. */
+.portfolioMast { display: contents; }
+:global(.outrun) .tabs {
+  gap: clamp(1.25rem, 2.4vw, 2.25rem);
+  border: 0;
+  overflow: visible;
+}
+:global(.outrun) .tabs button { padding: 0.65rem 0; border: 0; }
+:global(.outrun) .tabs button[aria-pressed="true"] span { color: var(--outrun-gold); }
+
+/* Podcast: let the show art sit beside the listening links, never underneath
+   the sun or an overlay. The show title remains the only h1. */
+:global(.outrun) .show {
+  grid-template-columns: minmax(10rem, 14.5rem) minmax(0, 1fr);
+  gap: 0 var(--gutter);
+  margin-bottom: clamp(2rem, 3.4vw, 3rem);
+}
+:global(.outrun) .showText { display: contents; }
+:global(.outrun) .audioMast {
+  grid-area: 1 / 1 / 2 / -1;
+  gap: 0.8rem;
+}
+:global(.outrun) .audioMast h1 {
+  font-size: clamp(1.5rem, min(7.55vw, 1.25rem + 2.85vw), 3.7rem);
+  max-width: 6em;
+  text-wrap: balance;
+}
+:global(.outrun) .show img { border-radius: 0.9rem; }
+:global(.outrun) .note { color: var(--outrun-cyan); }
+
+/* Feed: keep lines short enough to follow, and give metadata its own rhythm. */
+:global(.outrun) .stream { max-width: 68rem; }
+:global(.outrun) .feedMast {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  align-items: center;
+  justify-items: start;
+}
+:global(.outrun) .feedMast > p {
+  grid-area: 2 / 1 / 3 / -1;
+  max-width: min(39vw, 33rem);
+  font-size: clamp(0.875rem, 1.65vw, 1.2rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+:global(.outrun) .feedMast > a {
+  padding: 0.5rem 0.75rem;
+  color: var(--outrun-gold);
+  text-decoration: none;
+  border: 1px solid #ffd18c69;
+  border-radius: 0.35rem;
+  font-family: var(--font-mono), monospace;
+}
+:global(.outrun) .feedMast > a:is(:hover, :focus-visible) { background: #ffd18c21; }
+:global(.outrun) .item {
+  overflow-wrap: anywhere;
+  padding: clamp(1rem, 1.8vw, 1.5rem);
+  background: linear-gradient(115deg, #2820509c, #16132fe6);
+  border-left: 2px solid var(--outrun-pink);
+  border-radius: 0 0.75rem 0.75rem 0;
+}
+:global(.outrun) .item .stamp { margin-bottom: 0.4rem; font-size: 0.85rem; }
+
+@media (max-width: 767px) {
+  :global(.outrun) .wrap:not(section) { padding-inline: 0.75rem; }
+  :global(.outrun) .tabs { gap: 3vw; }
+  :global(.outrun) .tabs button { font-size: clamp(0.8rem, 3.5vw, 1rem); }
+  :global(.outrun) .tabs button span { margin-left: 0.32rem; padding-inline: 0; }
+  :global(.outrun) .feedMast > p { max-width: 45vw; line-height: 1.34; }
+  :global(.outrun) .feedMast > a { padding: 0.3rem 0.55rem; font-size: 0.78rem; }
+  :global(.outrun) .show { grid-template-columns: minmax(0, 1fr); }
+  :global(.outrun) .show img { max-width: 11.5rem; margin-bottom: 1.25rem; }
+  :global(.outrun) .showText > div:last-child > p { font-size: 1rem; }
+  :global(.outrun) .audioMast .label {
+    font-size: clamp(0.625rem, 2.55vw, 0.73rem);
+    letter-spacing: 0.075em;
+    max-width: 45vw;
+    text-wrap: balance;
+  }
+  :global(.outrun) .sectionTitle { font-size: clamp(1.1rem, 4.8vw, 1.6rem); }
+  :global(.outrun) .item .stamp { gap: 0.4rem; }
+}
+
+@media (max-width: 540px) {
+  .shade { background: linear-gradient(90deg, #060521f0, #10092fda 47%, #10092faa 53%, transparent 61%); }
+  :global(.outrun) .stamp time { font-size: 0.78rem; }
+}

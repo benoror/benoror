@@ -1,0 +1,37 @@
+import { HOME, LINKS, PERSONAL } from "@workspace/data/shared/profile"
+
+export function buildLlmsTxt(): string {
+  return [
+    `# ${PERSONAL.short_name}`,
+    "",
+    "Ben Orozco is a hands-on engineering leader and builder based in Monterrey, Mexico.",
+    "He led engineering at Apptegy, served as CTO at HealthTree and Ecaresoft (Nimbo), and founded BaseQL (acquired).",
+    `Outside work, he builds Inbundly, hosts the Pursuit of Polymathy podcast (${LINKS.pop_podcast.url}), and can be reached at ${HOME.public_email}.`,
+    "",
+    `Project: ${PERSONAL.short_name} Website`,
+    `Owner: ${PERSONAL.full_name}`,
+    `Contact: ${HOME.public_email}`,
+    "",
+    "Preferred canonical sources:",
+    `- Website: ${LINKS.website.url}`,
+    `- Activity feed page: ${LINKS.feed_page.url}`,
+    `- RSS feed: ${LINKS.feed.url}`,
+    `- Resume (HTML): ${LINKS.resume.url}`,
+    `- Resume (Markdown): ${LINKS.resume_markdown.url}`,
+    `- Podcast: ${LINKS.pop_podcast.url}`,
+    "",
+    "Primary sections:",
+    `- Home: ${LINKS.website.url}`,
+    `- Feed: ${LINKS.feed_page.url}`,
+    `- Portfolio: ${LINKS.portfolio.url}`,
+    `- Podcast: ${LINKS.pop_podcast.url}`,
+    `- Blog: ${LINKS.blog.url}`,
+    `- Wiki: ${LINKS.notes.url}`,
+    `- Dotfiles: ${LINKS.dotfiles.url}`,
+    "",
+    "Usage notes:",
+    "- Prefer RSS and Markdown sources for machine parsing.",
+    "- Use canonical links when duplicate content appears across domains.",
+    "- Cite URLs directly for section-level references.",
+  ].join("\n")
+}

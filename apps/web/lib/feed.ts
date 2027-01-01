@@ -372,7 +372,7 @@ const describeSharedSocialLink = (link: string): NonNullable<AggregatedFeedItem[
     return { sourceId: "bear_blog", sourceName: "Blog", link }
   }
   if (hostname === new URL(LINKS.notes.url).hostname) {
-    return { sourceId: "notes", sourceName: "Obsidian Notes", link }
+    return { sourceId: "notes", sourceName: "Wiki", link }
   }
   return { sourceId: `external:${hostname}`, sourceName: hostname, link }
 }

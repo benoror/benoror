@@ -51,8 +51,8 @@ export async function getFeedContextSnapshot(): Promise<FeedContextSnapshot> {
   const section: ChatbotSection<FeedSectionData> = {
     id: "blog_feed",
     kind: "feed",
-    title: "Ben Orozco Recent Writing and Notes",
-    keywords: ["blog", "notes", "feed", "writing", "recent posts"],
+    title: "Ben Orozco Recent Writing and Wiki",
+    keywords: ["blog", "wiki", "notes", "feed", "writing", "recent posts"],
     aliases: ["public writing", "recent content"],
     priority: 2,
     data: {

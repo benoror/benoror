@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { resolveSites } from "@workspace/utils/sites";
+import { buildWebRedirects } from "./redirects.js";
 import { getSectionHostRoute } from "./section-host.ts";
 
 test("rewrites the podcast host root to the internal index", () => {
@@ -75,4 +77,43 @@ test("redirects internal portfolio paths to clean subdomain URLs", () => {
       pathname: "/smart-contracts",
     },
   );
+});
+
+test("permanently redirects legacy paths on production to their canonical subdomains", () => {
+  const productionSites = resolveSites("web", { VERCEL_ENV: "production" });
+  const redirects = new Map(
+    buildWebRedirects(productionSites).map((entry) => [entry.source, entry]),
+  );
+
+  assert.deepEqual(redirects.get("/resume"), {
+    source: "/resume",
+    destination: "https://resume.benoror.com",
+    permanent: true,
+  });
+  assert.deepEqual(redirects.get("/cv"), {
+    source: "/cv",
+    destination: "https://resume.benoror.com",
+    permanent: true,
+  });
+  assert.deepEqual(redirects.get("/notes"), {
+    source: "/notes",
+    destination: "https://notes.benoror.com",
+    permanent: true,
+  });
+  assert.deepEqual(redirects.get("/talks"), {
+    source: "/talks",
+    destination: "https://portfolio.benoror.com?tab=media",
+    permanent: true,
+  });
+});
+
+test("skips unresolved peer redirects on preview deployments without throwing", () => {
+  const previewSites = resolveSites("web", {
+    VERCEL_ENV: "preview",
+    VERCEL_URL: "benoror-12345.vercel.app",
+  });
+  const redirects = buildWebRedirects(previewSites);
+
+  assert.ok(redirects.every((entry) => typeof entry.destination === "string" && entry.permanent === false));
+  assert.ok(redirects.some((entry) => entry.source === "/talks" && entry.destination === "/portfolio?tab=media"));
 });

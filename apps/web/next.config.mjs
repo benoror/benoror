@@ -1,4 +1,5 @@
-import { PRODUCTION, resolveSites, siteHref } from "@workspace/utils/sites";
+import { resolveSites } from "@workspace/utils/sites";
+import { buildWebRedirects } from "./lib/redirects.js";
 
 const sites = resolveSites("web", process.env);
 
@@ -7,15 +8,7 @@ const nextConfig = {
   env: { NEXT_PUBLIC_SITE_ROUTING: JSON.stringify(sites) },
   transpilePackages: ["@workspace/ui"],
   async redirects() {
-    return [
-      ["/pop-podcast", PRODUCTION.podcast],
-      ["/poppod", PRODUCTION.podcast],
-      ["/blog", PRODUCTION.blog],
-    ].map(([source, href]) => ({
-      source,
-      destination: siteHref(sites, href),
-      permanent: sites.production,
-    }));
+    return buildWebRedirects(sites);
   },
   outputFileTracingIncludes: {
     "/api/chat": ["../../packages/data/src/web/chatbot/**/*"],

@@ -45,7 +45,7 @@ export const LINKS = {
   },
   notes: {
     url: PRODUCTION.notes,
-    legend: "Obsidian Notes",
+    legend: "Wiki",
   },
   blog: {
     url: PRODUCTION.blog,
@@ -86,7 +86,8 @@ export const LINKS = {
     legend: "Bluesky",
   },
   goodreads: {
-    url: "https://goodreads.com/benoror",
+    url: "https://www.goodreads.com/user/show/7573098",
+    legend: "Goodreads",
   },
   medium: {
     url: "https://benoror.medium.com",
@@ -116,11 +117,11 @@ export const FEED_SOURCES: FeedSource[] = [
   },
   {
     id: "notes",
-    name: "Obsidian Notes",
+    name: "Wiki",
     site_url: LINKS.notes.url,
     rss_url: `${LINKS.notes.url}/index.xml`,
     status: "active",
-    note: "Quartz RSS feed for published notes.",
+    note: "Quartz RSS feed for published wiki pages.",
   },
   {
     id: "medium",

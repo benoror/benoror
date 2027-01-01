@@ -1,5 +1,5 @@
 ---
-title: Notes
+title: Wiki
 ---
 
 This space is selectively published from multiple Obsidian vaults.

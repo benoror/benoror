@@ -18,7 +18,7 @@ const pages = [
   ["Resume", LINKS.resume.url, true],
   ["Blog", LINKS.blog.url, true],
   ["Podcast", LINKS.pop_podcast.url, false],
-  ["Notes", LINKS.notes.url, true],
+  ["Wiki", LINKS.notes.url, true],
   ["Feed", LINKS.feed_page.url, false],
 ] as const
 

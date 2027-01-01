@@ -86,6 +86,9 @@ export function buildResumeMarkdown(
   lines.push('');
   lines.push('## Contact');
   lines.push(`- Email: [${document.about.public_email}](mailto:${document.about.public_email})`);
+  if (document.about.cv_email && document.about.cv_email !== document.about.public_email) {
+    lines.push(`- CV Email: [${document.about.cv_email}](mailto:${document.about.cv_email})`);
+  }
   if (websiteUrl) lines.push(`- Website: [${shortURL(websiteUrl)}](${websiteUrl})`);
   lines.push(`- GitHub: [${shortURL(LINKS.github.url)}](${LINKS.github.url})`);
   lines.push(`- LinkedIn: [${shortURL(LINKS.linkedin.url)}](${LINKS.linkedin.url})`);

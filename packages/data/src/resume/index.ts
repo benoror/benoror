@@ -1,5 +1,4 @@
 import { IEducationEntry, ILanguageEntry, IResumeAbout, IResumeDocument, ISkill } from './schema.js';
-import { gmailAlias } from '@workspace/utils/email';
 import { HOME, PERSONAL } from '../shared/profile/index.js';
 import { APPTEGY, BASEQL, BROKERLIT, COTIZAHOY, ECARESOFT, HEALTHTREE, NICMX, OPERIT, PANAX, SAP, TRIVELTA } from './roles.js';
 
@@ -8,7 +7,6 @@ const ABOUT: IResumeAbout = {
   header: 'Hands-on Engineering Leader & Builder · Founder · CTO / VP Engineering · Agentic Engineering & DDD · 15+ years shipping',
   location: 'Monterrey, MX 🇲🇽',
   public_email: HOME.public_email,
-  cv_email: gmailAlias(PERSONAL.private_email, 'cv'),
   about_me: `I've spent 15+ years building software products and the teams behind them, from bootstrapped startups to growth-stage platforms. Right now at Trivelta, I lead the backoffice teams, highlighting AI engineering including MCP connectors and moving our data workloads from AWS Athena to ClickHouse (OLAP): 60x faster, 10x cheaper, saving roughly $50k/month.
 
 At Apptegy, I spent nearly six years, almost five as VP of Engineering, scaling a distributed org of 140+ engineers across the US and Mexico through Series C, and led the org-wide rollout of AI-assisted engineering tools. Earlier, I was CTO at HealthTree and Ecaresoft (Nimbo), and founded BaseQL, a developer tool acquired in 2024.

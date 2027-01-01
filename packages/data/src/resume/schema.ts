@@ -46,7 +46,6 @@ export interface IResumeAbout {
   header: string;
   location: string;
   public_email: string;
-  cv_email?: string;
   about_me: string;
 }
 

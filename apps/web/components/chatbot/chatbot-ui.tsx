@@ -94,8 +94,23 @@ export function ChatbotUI({ children }: { children: ReactNode }) {
   const handleMinimize = useCallback(() => {
     setIsConversationOpen(false)
     setRequested(false)
+    if (window.location.hash === "#chat") {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search)
+    }
     document.getElementById("chat-launcher")?.focus({ preventScroll: true })
   }, [setIsConversationOpen])
+
+  useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash !== "#chat") return
+      void loadConversationPanel()
+      setIsConversationOpen(true)
+      openChat()
+    }
+    openFromHash()
+    window.addEventListener("hashchange", openFromHash)
+    return () => window.removeEventListener("hashchange", openFromHash)
+  }, [openChat, setIsConversationOpen])
   const handlePromptFocus = useCallback(() => {
     void loadConversationPanel()
     handleInputFocus()

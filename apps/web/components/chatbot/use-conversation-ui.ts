@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useReducer } from "react"
+import { useCallback, useEffect, useReducer } from "react"
 
 type UseConversationUIOptions = {
   hasMessages: boolean
@@ -101,9 +101,9 @@ export function useConversationUI({
     dispatch({ type: "INPUT_BLUR" })
   }
 
-  const setIsConversationOpen = (value: boolean) => {
+  const setIsConversationOpen = useCallback((value: boolean) => {
     dispatch({ type: "SET_OPEN", value })
-  }
+  }, [])
 
   return {
     isConversationOpen: state.isConversationOpen,

@@ -17,11 +17,12 @@ I led engineering at [Apptegy](https://www.apptegy.com), was CTO at [HealthTree]
 
 - 📑 Resume: [resume.benoror.com](https://resume.benoror.com/) [<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/PDF_file_icon.svg/960px-PDF_file_icon.svg.png" height="14">](https://resume.benoror.com/pdf/Ben%20Orozco%20-%20Resume.pdf) [Ben Orozco - Resume.pdf](https://resume.benoror.com/pdf/Ben%20Orozco%20-%20Resume.pdf) [<img src="https://www.markdownguide.org/assets/images/markdown-mark-white.svg" height="10">](https://resume.benoror.com/resume.md) [resume.md](https://resume.benoror.com/resume.md)
 - ✉️ Cover letter: [resume.benoror.com/cover-letter](https://resume.benoror.com/cover-letter) [<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/PDF_file_icon.svg/960px-PDF_file_icon.svg.png" height="14">](https://resume.benoror.com/pdf/Ben%20Orozco%20-%20Cover%20Letter.pdf) [Ben Orozco - Cover Letter.pdf](https://resume.benoror.com/pdf/Ben%20Orozco%20-%20Cover%20Letter.pdf)
-- 📝 Notes: [notes.benoror.com](http://notes.benoror.com/)
+- 📝 Wiki: [notes.benoror.com](https://notes.benoror.com/)
 - 💭 Blog: [blog.benoror.com](https://blog.benoror.com/)
 - 🧵 Feed: [feed.benoror.com](https://feed.benoror.com) [<img src="https://rss.com/blog/wp-content/uploads/2023/12/1024px-Feed-icon.svg_.png" height="14">](https://feed.benoror.com/feed.rss) [feed.rss](https://feed.benoror.com/feed.rss)
 - 🎙️ Podcast: [podcast.benoror.com](https://podcast.benoror.com)
 - 🧰 Dotfiles: [dotfiles.benoror.com](https://dotfiles.benoror.com)
+- 💬 Site chatbot: ask questions about my background, projects, and writing on [benoror.com/#chat](https://benoror.com/#chat)
 
 ![Github Stats](https://github-stats-extended.vercel.app/api?username=benoror&count_private=true&hide=contribs&show_icons=true&theme=nord&show=prs_merged_percentage,issues_authored,issues_commented)
 
@@ -31,14 +32,14 @@ Full list: 💼 [portfolio.benoror.com](https://portfolio.benoror.com)
 
 ### Open Source
 
-[![Readme Card](https://github-stats-extended.vercel.app/api/pin/?username=benoror&card_width=384&description_lines_count=2&repo=obsidianos_work&show=prs_reviewed,issues_commented)](https://github.com/benoror/obsidianos_work)
+[![Readme Card](https://github-stats-extended.vercel.app/api/pin/?username=benoror&card_width=384&description_lines_count=2&repo=wabridge&show=prs_reviewed,issues_commented)](https://github.com/benoror/wabridge)
 [![Readme Card](https://github-stats-extended.vercel.app/api/pin/?username=benoror&card_width=384&description_lines_count=2&repo=inbundly&show=prs_reviewed,issues_commented)](https://github.com/benoror/inbundly)
+[![Readme Card](https://github-stats-extended.vercel.app/api/pin/?username=benoror&card_width=384&description_lines_count=2&repo=obsidianos_work&show=prs_reviewed,issues_commented)](https://github.com/benoror/obsidianos_work)
 [![Readme Card](https://github-stats-extended.vercel.app/api/pin/?username=benoror&repo=dotfiles&card_width=384&description_lines_count=2&show=prs_reviewed,issues_commented)](https://dotfiles.benoror.com)
-[![Readme Card](https://github-stats-extended.vercel.app/api/pin/?username=benoror&repo=better-npm-run&card_width=384&description_lines_count=2&show=prs_reviewed,issues_commented)](https://github.com/benoror/better-npm-run)
 [![Readme Card](https://github-stats-extended.vercel.app/api/pin/?username=benoror&repo=gpg.nvim&card_width=384&description_lines_count=2&show=prs_reviewed,issues_commented)](https://github.com/benoror/gpg.nvim)
+[![Readme Card](https://github-stats-extended.vercel.app/api/pin/?username=benoror&repo=better-npm-run&card_width=384&description_lines_count=2&show=prs_reviewed,issues_commented)](https://github.com/benoror/better-npm-run)
 [![Readme Card](https://github-stats-extended.vercel.app/api/pin/?username=Sundly&repo=sundly&card_width=384&description_lines_count=2&show=prs_reviewed,issues_commented)](https://github.com/Sundly/sundly)
-[![Readme Card](https://github-stats-extended.vercel.app/api/pin/?username=benoror&repo=ember-postgrest-dynamic-ui&card_width=384&description_lines_count=2&show=prs_reviewed,issues_commented)](https://github.com/benoror/ember-postgrest-dynamic-ui)
-[![Readme Card](https://github-stats-extended.vercel.app/api/pin/?username=benoror&repo=taxi-driver&card_width=384&description_lines_count=2&show=prs_reviewed,issues_commented)](https://github.com/benoror/taxi-driver)
+[![Readme Card](https://github-stats-extended.vercel.app/api/pin/?username=benoror&repo=gbadev&card_width=384&description_lines_count=2&show=prs_reviewed,issues_commented)](https://github.com/benoror/gbadev)
 
 ## About this codebase
 
@@ -56,7 +57,7 @@ See [links between the three deployments](docs/deployment-links.md) for local de
     - 💼 [`portfolio/`](apps/web/app/portfolio) — Portfolio — [portfolio.benoror.com](https://portfolio.benoror.com)
     - 🧵 [`feed`](apps/web/app/feed) — Activity Feed — [feed.benoror.com](https://feed.benoror.com)
 - 📑 [`resume/`](apps/resume) — Résumé — [resume.benoror.com](http://resume.benoror.com/)
-- 📝 [`notes/`](apps/notes) — Obsidian Notes Vaults — [notes.benoror.com](http://notes.benoror.com/)
+- 📝 [`notes/`](apps/notes) - Wiki (Obsidian vaults) - [notes.benoror.com](https://notes.benoror.com/)
 
 ### `packages/`
 

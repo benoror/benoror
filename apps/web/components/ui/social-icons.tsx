@@ -1,7 +1,7 @@
 "use client"
 
 import { navigationHref } from "@workspace/data/shared/navigation"
-import { Mail, Rss } from "lucide-react"
+import { BookOpen, Mail, Rss } from "lucide-react"
 import { HOME, LINKS } from "@workspace/data/shared/profile"
 import { shortURL } from "@workspace/utils/url"
 import { useAppTheme } from "@/hooks/use-app-theme"
@@ -95,6 +95,14 @@ export function SocialIcons({
         link={LINKS.linkedin.url}
         text={shortURL(LINKS.linkedin.url)}
         legend={LINKS.linkedin.legend}
+        className={iconClassName}
+        tooltipClassName={tooltipClassName}
+      />
+      <IconLink
+        icon={<BookOpen aria-hidden="true" className="h-6 w-6 block shrink-0" />}
+        link={LINKS.goodreads.url}
+        text={shortURL(LINKS.goodreads.url)}
+        legend={LINKS.goodreads.legend}
         className={iconClassName}
         tooltipClassName={tooltipClassName}
       />

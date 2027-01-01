@@ -22,7 +22,7 @@ I led engineering at [Apptegy](https://www.apptegy.com), was CTO at [HealthTree]
 - 🧵 Feed: [feed.benoror.com](https://feed.benoror.com) [<img src="https://rss.com/blog/wp-content/uploads/2023/12/1024px-Feed-icon.svg_.png" height="14">](https://feed.benoror.com/feed.rss) [feed.rss](https://feed.benoror.com/feed.rss)
 - 🎙️ Podcast: [podcast.benoror.com](https://podcast.benoror.com)
 - 🧰 Dotfiles: [dotfiles.benoror.com](https://dotfiles.benoror.com)
-- 💬 Site chatbot: ask questions about my background, projects, and writing on [benoror.com](https://benoror.com)
+- 💬 Site chatbot: ask questions about my background, projects, and writing on [benoror.com/#chat](https://benoror.com/#chat)
 
 ![Github Stats](https://github-stats-extended.vercel.app/api?username=benoror&count_private=true&hide=contribs&show_icons=true&theme=nord&show=prs_merged_percentage,issues_authored,issues_commented)
 

@@ -1,4 +1,5 @@
-import { HOME, LINKS, PERSONAL } from "@workspace/data/shared/profile"
+import { BASE_RESUME_DOCUMENT } from "@workspace/data/resume"
+import { LINKS, PERSONAL } from "@workspace/data/shared/profile"
 
 export const PERSON_IMAGE_URL = `${LINKS.website.url}/images/ben/ben-bw.jpeg`
 export const PERSON_JOB_TITLE = "Engineering Leader & Builder"
@@ -31,7 +32,7 @@ export function buildResumePersonJsonLd(mainEntityOfPage = LINKS.resume.url): Pe
     url: LINKS.website.url,
     mainEntityOfPage,
     image: PERSON_IMAGE_URL,
-    email: `mailto:${HOME.public_email}`,
+    email: `mailto:${BASE_RESUME_DOCUMENT.about.public_email}`,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Monterrey",

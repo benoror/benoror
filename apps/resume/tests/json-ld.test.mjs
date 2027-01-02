@@ -13,7 +13,7 @@ test("resume Person JSON-LD includes required fields and omits private details",
   assert.equal(person.url, "https://www.benoror.com")
   assert.equal(person.mainEntityOfPage, "https://resume.benoror.com")
   assert.equal(person.image, "https://www.benoror.com/images/ben/ben-bw.jpeg")
-  assert.equal(person.email, "mailto:hello@benoror.com")
+  assert.equal(person.email, "mailto:resume@benoror.com")
   assert.deepEqual(person.address, {
     "@type": "PostalAddress",
     addressLocality: "Monterrey",
@@ -29,6 +29,8 @@ test("resume Person JSON-LD includes required fields and omits private details",
 
   const serialized = serializeJsonLd(person)
   assert.ok(!serialized.includes(PERSONAL.private_email))
+  assert.ok(!serialized.includes("hello@benoror.com"))
+  assert.ok(!serialized.includes("benoror+cv@gmail.com"))
   assert.ok(!serialized.includes("worksFor"))
   assert.ok(!serialized.includes("laloma"))
 })
